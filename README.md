@@ -5,7 +5,7 @@
 > Region labels can share station data and are not independent confirmations.
 > See the [2026-09-17 shared-support claim correction](docs/INCIDENT_2026-09-17_shared_support_claims.md).
 
-**Last Update**: 2026-11-27
+**Last Update**: 2026-11-28
 
 ## Current Status
 
@@ -20,7 +20,7 @@
 | Tier | Count |
 |------|-------|
 | NORMAL (0) | 11 |
-| WATCH (1) | 2 |
+| WATCH (1) | 1 |
 | ELEVATED (2) | 1 |
 | CRITICAL (3) | 0 |
 

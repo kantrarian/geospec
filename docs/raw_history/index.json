@@ -1,34 +1,34 @@
 {
  "build": {
   "mode": "STAGED_FOR_THE_NEXT_COMMIT",
-  "parent_commit": "583a82409ec6faf474c0eda73d2fdaae0a27f25c"
+  "parent_commit": "16e7c107fcc320b711a3b7eaec26d987466a9596"
  },
  "dates": {
   "first": "2025-10-18",
-  "last": "2026-11-27"
+  "last": "2026-11-28"
  },
  "documentation": "docs/JSON_SCHEMA.md (meanings only; reports record no unit)",
  "files": {
-  "anchorage.json": "fed8b1a35d7b112a02cfac655b864a0fdc9f3881f3cfc83ba9d7bea3b7697093",
-  "campi_flegrei.json": "9581edc516b6ae59e54310e568071ff045281fbe0a13e89b66c96d6946a02c56",
-  "cascadia.json": "d4f873769dab709207b74fe9d13296092ccdbed075f3f24a0dea3a084e19cd9e",
-  "hualien.json": "46fe7a4555d71f544e5619381160f33d8f077cec48047f19603ff5be066605be",
-  "istanbul_marmara.json": "895aeeb33e9314b7aa4a2b64001d4c1d71dd2aa0ba5ed3cb0c87995ae4efd89c",
-  "kaikoura.json": "3fea5a06f8b21411b4403187068de9899043f98562f58188eef503ea90fdff53",
-  "kumamoto.json": "70a8394fa3eb9267a0510a6d938703f3af0fa88fa6b6dd719929a9a676fa9149",
-  "mexico_guerrero.json": "0465cd0f6519de3b5cf92abd2b56bd431f9b27af0243beb6a9210b8c582f5495",
-  "norcal_hayward.json": "d0e2654679a74f219489d87528204eec6d1a64977b3ca94f516efb7fec3215a4",
-  "ridgecrest.json": "2da6402a6ef93afe6fe053c5735afa91af6fb3aa34b93db1833a7598e492859f",
-  "socal_saf_coachella.json": "17a4796c5cb1cecd11e6d22e1f47a11c1a52675cf9e453cdeccbc42c3ac82cda",
-  "socal_saf_mojave.json": "12ba0bfb91c9d4eb5f4a3ba0477802217e300fbe4b9c15ea3a75d2121bb79d1f",
-  "tokyo_kanto.json": "0727e5b730eef5ea450eaaed62530fc0e9ec7ae735c5fe771d32853b789e3786",
-  "turkey_kahramanmaras.json": "9aeee4910e1edcdb2c64e1417c05270970ae1621e93bb1b2e51acfbf7818094b"
+  "anchorage.json": "428272e3dbcf8edc66383297cb563ff4b9329e2ef5e92367eedeb6bbbdea27f6",
+  "campi_flegrei.json": "44faaf52879d97ae9d0fdc9b9486267e2b1d1f4e596d7b7fad29535393a608f7",
+  "cascadia.json": "e2e342d81e5bf709e539b95ccf076323fe62a27f2a0528cae87b1191543f9f46",
+  "hualien.json": "5c4da6e5d3d9fedb7998cea6aea7257c5319a5c0de2b225126c56185474299bf",
+  "istanbul_marmara.json": "69766c8b12e5024b407558fcb398803ea075a5d4b145c326dc50de32471c2937",
+  "kaikoura.json": "6711c2d71f346d6fbd867d95c12c957a69eb0af5b23c3b71c3ec8c4eff97716d",
+  "kumamoto.json": "3325df101eba7a3cd327f6bbc99ec6bf40a222634c2832a9c87e7083a10419cc",
+  "mexico_guerrero.json": "eb0895c151b401e51d25e7bc01effea7d70d7f55dd9f8bfe7668f6eb8d58a882",
+  "norcal_hayward.json": "0a58052dbfd0da83e96010ace0cf0c746fe98d406034146aadb2154b489942a7",
+  "ridgecrest.json": "c7754ea9d837995425ca434380853ac808b9da774b060e905a0e071df18d4a92",
+  "socal_saf_coachella.json": "40cc80b29f1394252a2bfc6c063d8ba762452e588e680cfedb7d981e6f951860",
+  "socal_saf_mojave.json": "a659227cfd1275db699cb665e00ebb1f14cf3d6d4d6efa890e9135d8d4bbc4ee",
+  "tokyo_kanto.json": "42d382747ca91e226225f2c18342546dd0e33afb61cd7cc6b3bb3fe2d9a966a9",
+  "turkey_kahramanmaras.json": "8a3ff3a88d19f603ac92abc42e48ea184d596c8c9b21d26dc03b2a7be910ce99"
  },
  "inputs": {
   "capsule_sha256": "a4f61f64379d7b8b2cb18f54c74ca40548bd3cd94ef463ec60ba870b3cf26d4e",
-  "data_csv_sha256": "edc7080b8c89d9027c385cc990605750b863baaa7b9ecbc4b71a286e577477c3",
-  "journal_entries": 87,
-  "journal_sha256": "d0c7e6a80a098d226b0f4d81d1fbd3b0501f0ae766de8466e0d0fdbcb1792b32",
+  "data_csv_sha256": "5a041b9abbde03b9ef33fb1e3872f493957dc8cab4e9aaf29479d557660ea83b",
+  "journal_entries": 88,
+  "journal_sha256": "ac5626e97ebc84be85d31f9c5d8498d908ebc5da37fd8cc43ce6fea74f8c0927",
   "undated_unparseable_capsule_records": [
    {
     "byte_length": 0,
@@ -57,8 +57,8 @@
   }
  },
  "preservation": {
-  "compared": 4256,
-  "equal": 3944,
+  "compared": 4270,
+  "equal": 3958,
   "mismatch_reasons": {
    "CSV_EQUALS_A_SUPERSEDED_REVISION": 45,
    "CSV_EQUALS_NO_RETAINED_REVISION": 36,
@@ -8660,6 +8660,66 @@
      },
      "state": "RETROSPECTIVE_RECONSTRUCTION_NOT_ISSUED",
      "value": 0.20170810588612323
+    },
+    {
+     "components": {
+      "lambda_geo": {
+       "admission": {
+        "basis": "METHOD_SET",
+        "code": "NO_REGISTERED_FRESHNESS_POLICY",
+        "included": false,
+        "reason": "NO_REGISTERED_FRESHNESS_POLICY: lambda_geo_baselines.json:norcal_hayward: lambda_geo has no registered baseline-age bound; qualification unknown",
+        "state": "NOT_QUALIFIED",
+        "weight": null
+       },
+       "base_weight": 0.4,
+       "calibration": {
+        "baseline_provenance": {
+         "calibrated_on": "2026-11-25",
+         "calibration_sha256": "0a2aa11678bea273f3f9449a58feb5dd639fffe50a0d65f54930ca054e804ae4",
+         "n_days": 90,
+         "quality": "good",
+         "source": "lambda_geo_baselines.json:norcal_hayward",
+         "window_end": "2026-10-26",
+         "window_start": "2026-07-28"
+        },
+        "calibration": {
+         "eligible_for_tiering": false,
+         "reason": "NO_REGISTERED_FRESHNESS_POLICY: lambda_geo_baselines.json:norcal_hayward: lambda_geo has no registered baseline-age bound; qualification unknown",
+         "rule_version": "calibration-eligibility-v3",
+         "status": "missing"
+        }
+       },
+       "effective_weight": 1.0,
+       "raw_value": 2.4001433121111573,
+       "recorded_score": 0.315050159238905,
+       "station": null,
+       "warnings": [
+        "CALIBRATION_MISSING",
+        "NOT_ADMITTED_NOT_QUALIFIED",
+        "REPEATS_PREVIOUS_MEASURED_VALUE"
+       ]
+      }
+     },
+     "csv": {
+      "agreement": "no_data",
+      "methods": "0",
+      "risk": "0.0000",
+      "tier": "-1"
+     },
+     "date": "2026-11-28",
+     "original_state": "NO_QUALIFIED_METHOD",
+     "rule": "retained-component-weighted-mean-v1",
+     "source": {
+      "kind": "REVISION_CURRENT",
+      "path": "docs/ensemble/2026-11-28/20261130T120830618934Z-00ea4f9c.json",
+      "reason": null,
+      "run_id": "20261130T120830618934Z-00ea4f9c",
+      "sha256": "b868417389ca2ee217df5b84862e43b44acaf0ce10db862b016410b8584d17f9",
+      "supersedes": null
+     },
+     "state": "RETROSPECTIVE_RECONSTRUCTION_NOT_ISSUED",
+     "value": 0.315050159238905
     }
    ],
    "ridgecrest": [

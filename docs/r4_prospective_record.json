@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T07:09:01.150991",
+ "generated": "2026-12-01T07:04:45.686586",
  "config": {
   "spec": "AMENDMENT_2026-07-29_prospective_arm (R4)",
   "start_date": "2026-07-29",
@@ -15,36 +15,36 @@
  },
  "period": {
   "start": "2026-07-29",
-  "end": "2026-11-30"
+  "end": "2026-12-01"
  },
  "molchan": {
   "per_region": {
    "ridgecrest": {
-    "scoreable_days": 122,
+    "scoreable_days": 123,
     "alarm_days": 0,
     "excluded_days": 0,
     "tau": 0.0
    },
    "socal_saf_mojave": {
-    "scoreable_days": 122,
+    "scoreable_days": 123,
     "alarm_days": 0,
     "excluded_days": 0,
     "tau": 0.0
    },
    "socal_saf_coachella": {
-    "scoreable_days": 122,
+    "scoreable_days": 123,
     "alarm_days": 0,
     "excluded_days": 0,
     "tau": 0.0
    },
    "norcal_hayward": {
-    "scoreable_days": 122,
+    "scoreable_days": 123,
     "alarm_days": 0,
     "excluded_days": 0,
     "tau": 0.0
    },
    "cascadia": {
-    "scoreable_days": 122,
+    "scoreable_days": 123,
     "alarm_days": 0,
     "excluded_days": 0,
     "tau": 0.0
@@ -52,35 +52,35 @@
    "tokyo_kanto": {
     "scoreable_days": 0,
     "alarm_days": 0,
-    "excluded_days": 122,
+    "excluded_days": 123,
     "tau": null
    },
    "istanbul_marmara": {
-    "scoreable_days": 122,
+    "scoreable_days": 123,
     "alarm_days": 0,
     "excluded_days": 0,
     "tau": 0.0
    },
    "turkey_kahramanmaras": {
-    "scoreable_days": 122,
+    "scoreable_days": 123,
     "alarm_days": 4,
     "excluded_days": 0,
-    "tau": 0.03278688524590164
+    "tau": 0.032520325203252036
    },
    "campi_flegrei": {
     "scoreable_days": 0,
     "alarm_days": 0,
-    "excluded_days": 122,
+    "excluded_days": 123,
     "tau": null
    },
    "kaikoura": {
-    "scoreable_days": 122,
+    "scoreable_days": 123,
     "alarm_days": 0,
     "excluded_days": 0,
     "tau": 0.0
    },
    "anchorage": {
-    "scoreable_days": 1,
+    "scoreable_days": 2,
     "alarm_days": 0,
     "excluded_days": 121,
     "tau": 0.0
@@ -88,26 +88,26 @@
    "kumamoto": {
     "scoreable_days": 0,
     "alarm_days": 0,
-    "excluded_days": 122,
+    "excluded_days": 123,
     "tau": null
    },
    "hualien": {
     "scoreable_days": 0,
     "alarm_days": 0,
-    "excluded_days": 122,
+    "excluded_days": 123,
     "tau": null
    },
    "mexico_guerrero": {
     "scoreable_days": 0,
     "alarm_days": 0,
-    "excluded_days": 122,
+    "excluded_days": 123,
     "tau": null
    }
   },
   "pooled": {
-   "scoreable_days": 977,
+   "scoreable_days": 986,
    "alarm_days": 4,
-   "tau": 0.0040941658137154556,
+   "tau": 0.004056795131845842,
    "admissible_mainshocks": 0,
    "hits": 0,
    "misses": 0,
@@ -138,8 +138,8 @@
   {
    "region": "tokyo_kanto",
    "onset": "2026-11-12",
-   "end": "2026-11-28",
-   "n_days": 17,
+   "end": "2026-11-29",
+   "n_days": 18,
    "fresh": true,
    "alarm_dates": [
     "2026-11-12",
@@ -158,7 +158,8 @@
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
-    "2026-11-28"
+    "2026-11-28",
+    "2026-11-29"
    ],
    "excluded": true,
    "left_censored": false,

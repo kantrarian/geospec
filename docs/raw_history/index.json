@@ -1,34 +1,34 @@
 {
  "build": {
   "mode": "STAGED_FOR_THE_NEXT_COMMIT",
-  "parent_commit": "8f42e7aeb629784379d9b0abb4fef56b664b296e"
+  "parent_commit": "1970cd926699c71f483da0512b0b76083be6537d"
  },
  "dates": {
   "first": "2025-10-18",
-  "last": "2026-12-01"
+  "last": "2026-12-02"
  },
  "documentation": "docs/JSON_SCHEMA.md (meanings only; reports record no unit)",
  "files": {
-  "anchorage.json": "d244ccec077878c9ec96edede3a80436fcb795b4aae557bdadf925bfe0d8ac5c",
-  "campi_flegrei.json": "80453118a6445b3ab8aa8213791c3ff3caa3d3f0e4de9016c84ab94a48117892",
-  "cascadia.json": "78127f4844c8f27b0bde96e50c9636e2a22c80075abbb748b7f21375fe845c5f",
-  "hualien.json": "7946f5d9faa5acc54d7527b293f6c0a4ed40e277dce2e93a57c99ee2e3405fbb",
-  "istanbul_marmara.json": "fa6d58524dae77fea2dc1050c8b796a0f173c761181c0b5506898807616ecda7",
-  "kaikoura.json": "0600d5f22531bee03d18d70a635115cde953f37b999302c96bb54c63657eb738",
-  "kumamoto.json": "9705b9f46e5f61155eb2dc87b6151af728bdcdc0d25dadff5583f9b53ccba0bb",
-  "mexico_guerrero.json": "583986cede9e7aa92b575de833e034ce137e6c8507eb68f709c0ea5f75576dbf",
-  "norcal_hayward.json": "878b796092dafb23e73013e01526f8899c1f317f8ecbe77d691ea925e48513de",
-  "ridgecrest.json": "1b5990f3680e65494f2c6d0948a8839225d1a26b62da42152439023903d83125",
-  "socal_saf_coachella.json": "d72eea277364b8d44cb71d76b504d88efdc1133a40a3206e15a99527e07927e3",
-  "socal_saf_mojave.json": "3299c70d2306bf6d470a4b384b4ee72757b5aeb64170aa3cadf64915c60b76b2",
-  "tokyo_kanto.json": "288f8aab304cc23fb94d6b0cb1e71805a25b98895793cca25c4fd2e39f58c4cd",
-  "turkey_kahramanmaras.json": "d17cfdfe6651ba13b2568f62ca06d781f0e419922a7a4b962e68c4ecb2c09a67"
+  "anchorage.json": "c76ce2545b4ba0ceacd5f9eb96174b2397335d3f97aa25bf0606c64b16d7ab76",
+  "campi_flegrei.json": "edc72971e1f165285dcc6c1e9aac373d982a597f535082300062b79a1f5efebc",
+  "cascadia.json": "905702241bf746ea038ff7c1e71cd1b993265af12a2b8d62b854a7bc02037b3d",
+  "hualien.json": "3257965bb210aadbcac4efa927b9b8b86b778aa814c4bc2eecbfe24b090c2505",
+  "istanbul_marmara.json": "cf166b17c46a9f4b0cde6ecd4a4b716805ccda21e79750b3f3b214daebfd9b2f",
+  "kaikoura.json": "504f2fbaec1c4635ffe1d010d2685275b3bfb7e7d4d9ebb756f8c3ba13109c19",
+  "kumamoto.json": "9cb14535c4a9756a424ab44b81a4805bc68e1a1292c453c6248dfe4e235714ec",
+  "mexico_guerrero.json": "8fbb3c3b6cd41bedae28a34d1be63b4c849b4a67ca1aeee1d31ed51a3a070102",
+  "norcal_hayward.json": "572788103f1e172c75a460ab7c214aae408f713abe88bee5038a93ed76e46a92",
+  "ridgecrest.json": "12356a740acfd27009a739eec4a820890044105743858eedc2cccc7467db94a1",
+  "socal_saf_coachella.json": "6f030053c7b338027ec81a670a96fc5cf04402e9cee02a58aeba63334aee4b70",
+  "socal_saf_mojave.json": "cffdd7328c9f3a1cbdea668b69715fc9e95e1a3045fee7fd7d844176b1fdca80",
+  "tokyo_kanto.json": "6f2cf24193dea75a06e3ae1f0a985edee942f0c6b1ea5eb0537331b3f0d7def5",
+  "turkey_kahramanmaras.json": "5f317f16e595e3ca1f944a79267186d47a34fe19af2926c552d7bff547e89beb"
  },
  "inputs": {
   "capsule_sha256": "a4f61f64379d7b8b2cb18f54c74ca40548bd3cd94ef463ec60ba870b3cf26d4e",
-  "data_csv_sha256": "292dbb5da19a60cc7c7b3e55b0414ac5a564322fff66a9447f0f0e9f0bd057f5",
-  "journal_entries": 91,
-  "journal_sha256": "b3299d14b92db7c2efebcf2dcc1d4d34e9484e715165fb9540566877cab12175",
+  "data_csv_sha256": "a301a7b54a7644349556663fb02cbf7afb89c4c4b6d895487e46a68ab1d147d7",
+  "journal_entries": 92,
+  "journal_sha256": "7c2cc3fbfe22647a2fa544d139cae756b94cfbdac9a24ac7aea5e3ffc91d4575",
   "undated_unparseable_capsule_records": [
    {
     "byte_length": 0,
@@ -57,8 +57,8 @@
   }
  },
  "preservation": {
-  "compared": 4312,
-  "equal": 4000,
+  "compared": 4326,
+  "equal": 4014,
   "mismatch_reasons": {
    "CSV_EQUALS_A_SUPERSEDED_REVISION": 45,
    "CSV_EQUALS_NO_RETAINED_REVISION": 36,

@@ -9,12 +9,12 @@
       "lookback_end_days": 21,
       "region_buffer_km": 100
     },
-    "last_validation_run": "2026-12-10T07:09:07.024648",
+    "last_validation_run": "2026-12-11T07:10:22.984686",
     "last_run_stats": {
-      "total_predictions": 6,
+      "total_predictions": 5,
       "hits": 0,
       "false_alarms": 0,
-      "pending": 6,
+      "pending": 5,
       "events_matched": 0,
       "hit_rate": 0.0,
       "precision": 0.0
@@ -26,7 +26,7 @@
     "total_false_alarms": 22,
     "hit_rate": 0.0,
     "unique_events_predicted": 0,
-    "last_updated": "2026-12-10T07:09:07.024648"
+    "last_updated": "2026-12-11T07:10:22.984686"
   },
   "events": [
     {

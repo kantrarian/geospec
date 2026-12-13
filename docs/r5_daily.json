@@ -12,7 +12,7 @@
   "max_leverage": 0.5,
   "envelope_factor": 1.5
  },
- "updated": "2026-12-12T07:04:16.639105",
+ "updated": "2026-12-13T07:07:40.560055",
  "days": {
   "2026-07-28": {
    "ridgecrest": {
@@ -25897,6 +25897,212 @@
     "raw_ratio": 1.1283840302,
     "api7": 44.17356041,
     "r30": 169.6,
+    "beta": [
+     -0.81072156512,
+     0.0004087031656,
+     -0.0037747088779
+    ],
+    "n_fit": 344,
+    "fitted_date": "2026-12-10",
+    "r5_computed": true,
+    "r5_active": false
+   }
+  },
+  "2026-12-11": {
+   "ridgecrest": {
+    "stat": 0.3678230817,
+    "residual_percentile": 0.78632478632,
+    "residual_rank_index": 276,
+    "raw_ratio": 0.46568055351,
+    "api7": 23.102262961,
+    "r30": 70.7,
+    "beta": [
+     -1.6208548072,
+     0.013320672668,
+     0.000990398108
+    ],
+    "n_fit": 351,
+    "fitted_date": "2026-12-10",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "socal_saf_mojave": {
+    "stat": 0.17713818833,
+    "residual_percentile": 0.45738636364,
+    "residual_rank_index": 161,
+    "raw_ratio": 0.14733546115,
+    "api7": 34.778421502,
+    "r30": 112.8,
+    "beta": [
+     -1.3777858577,
+     0.00745799995,
+     -0.0049085243875
+    ],
+    "n_fit": 352,
+    "fitted_date": "2026-12-10",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "socal_saf_coachella": {
+    "stat": 0.1,
+    "residual_percentile": 0.16761363636,
+    "residual_rank_index": 59,
+    "raw_ratio": 0.1,
+    "api7": 7.081748765,
+    "r30": 19.5,
+    "beta": [
+     -1.7258651359,
+     0.013637996693,
+     -0.0059600602637
+    ],
+    "n_fit": 352,
+    "fitted_date": "2026-12-10",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "norcal_hayward": {
+    "stat": 1.2815368192,
+    "residual_percentile": 0.9375,
+    "residual_rank_index": 330,
+    "raw_ratio": 1.5567518026,
+    "api7": 31.558854391,
+    "r30": 197.0,
+    "beta": [
+     -2.3480206951,
+     -0.005750842304,
+     0.0094681537404
+    ],
+    "n_fit": 352,
+    "fitted_date": "2026-12-10",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "cascadia": {
+    "stat": 0.55257798352,
+    "residual_percentile": 1.0,
+    "residual_rank_index": 353,
+    "raw_ratio": 1.132114798,
+    "api7": 102.24877272,
+    "r30": 283.2,
+    "beta": [
+     -2.0180718658,
+     -0.00264542887,
+     0.0022766773473
+    ],
+    "n_fit": 353,
+    "fitted_date": "2026-12-11",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "tokyo_kanto": {
+    "stat": 0.35643557633,
+    "residual_percentile": 0.75568181818,
+    "residual_rank_index": 266,
+    "raw_ratio": 0.33878121731,
+    "api7": 38.7609022,
+    "r30": 99.7,
+    "beta": [
+     -1.6645304105,
+     0.00065977858997,
+     0.000133280114
+    ],
+    "n_fit": 352,
+    "fitted_date": "2026-12-10",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "istanbul_marmara": {
+    "stat": 0.1,
+    "residual_percentile": 0.69515669516,
+    "residual_rank_index": 244,
+    "raw_ratio": 0.1,
+    "api7": 42.668533441,
+    "r30": 131.1,
+    "beta": [
+     -2.2435356112,
+     0.00062720666102,
+     -0.00036499557039
+    ],
+    "n_fit": 351,
+    "fitted_date": "2026-12-10",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "campi_flegrei": {
+    "stat": 0.1466123547,
+    "residual_percentile": 0.31339031339,
+    "residual_rank_index": 110,
+    "raw_ratio": 0.27511740689,
+    "api7": 25.19760309,
+    "r30": 126.8,
+    "beta": [
+     -1.7675061695,
+     -0.0057786031176,
+     0.0086038385578
+    ],
+    "n_fit": 351,
+    "fitted_date": "2026-12-11",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "kaikoura": {
+    "stat": 0.12480288023,
+    "residual_percentile": 0.74212034384,
+    "residual_rank_index": 259,
+    "raw_ratio": 0.13241419511,
+    "api7": 14.044650041,
+    "r30": 49.6,
+    "beta": [
+     -2.0294854632,
+     0.001173826315,
+     -0.00077434380939
+    ],
+    "n_fit": 349,
+    "fitted_date": "2026-12-10",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "anchorage": {
+    "stat": 0.1,
+    "residual_percentile": 0.48011363636,
+    "residual_rank_index": 169,
+    "raw_ratio": 0.11403185385,
+    "api7": 14.077255654,
+    "r30": 51.1,
+    "beta": [
+     -2.1709228097,
+     -0.0082538854584,
+     0.0059255991912
+    ],
+    "n_fit": 352,
+    "fitted_date": "2026-12-11",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "kumamoto": {
+    "stat": 0.1,
+    "residual_percentile": 0.045584045584,
+    "residual_rank_index": 16,
+    "raw_ratio": 0.1,
+    "api7": 119.81446454,
+    "r30": 267.2,
+    "beta": [
+     -1.6202464154,
+     -0.0073442794903,
+     0.0049555519902
+    ],
+    "n_fit": 351,
+    "fitted_date": "2026-12-10",
+    "r5_computed": true,
+    "r5_active": false
+   },
+   "mexico_guerrero": {
+    "stat": 1.2814020812,
+    "residual_percentile": 0.92441860465,
+    "residual_rank_index": 318,
+    "raw_ratio": 1.1283840302,
+    "api7": 41.348279553,
+    "r30": 166.4,
     "beta": [
      -0.81072156512,
      0.0004087031656,

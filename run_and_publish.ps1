@@ -6,7 +6,12 @@ param(
     [string]$Date = "auto",
     # cayley 2026-11-02 (codex afb97398): the caller's EXPECTED scored day, passed to the runner as an ASSERTION
     # (--expect-date); it never sets the day and never selects the --date historical replay. Empty = no assertion.
-    [string]$ExpectDate = ""
+    [string]$ExpectDate = "",
+    # cayley 2026-12-20 (codex 8dc76c2e9; incident agent-framework a71f60c11): the most seconds step [2b] may spend
+    # on the THD recalibration before it is stopped and the run continues on the baselines already on disk. This is
+    # a budget inside the launcher's own window, not a quality setting: it must leave the rest of the run (scoring,
+    # public commit, hosted publication) enough time. THE VALUE IS AN OWNER/CODEX DECISION -- see the delivery note.
+    [int]$ThdRecalBudgetSeconds = 1200
 )
 
 $ErrorActionPreference = "Stop"
@@ -91,9 +96,16 @@ if ($ThdNewest) {
 }
 if ($ThdNeedsRecal) {
     Write-Host "  [2b] Recalibrating seismic_thd baselines (90d window ending today-30d, R3, incident 2026-07-31)..." -ForegroundColor Yellow
-    python -m src.run_thd_recal --force
+    # Bounded (cayley 2026-12-20): the wrapper stops the recalibration's whole process tree at the budget, renames
+    # aside any incomplete new file, and reports the newest complete baseline with its actual age. Every nonzero
+    # exit -- failed, stopped at the budget (124), not confirmed stopped (125), prior file changed (126) -- takes
+    # the same "continuing" branch a failed recalibration always took.
+    $ThdBoundArgs = @("-m", "src.thd_recal_bounded_cayley_20261220", "--budget-seconds", "$ThdRecalBudgetSeconds")
+    if ($ExpectDate) { $ThdBoundArgs += @("--scored-day", $ExpectDate) }
+    $ThdBoundArgs += @("--", "python", "-m", "src.run_thd_recal", "--force")
+    python @ThdBoundArgs
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "  THD recalibration failed; continuing (staleness guard keeps stale baselines fail-safe)" -ForegroundColor Red
+        Write-Host "  THD recalibration did not complete (exit $LASTEXITCODE); continuing (staleness guard keeps stale baselines fail-safe)" -ForegroundColor Red
     }
 } else {
     Write-Host "  [2b] THD baselines fresh (<7d), skipping recalibration" -ForegroundColor Green

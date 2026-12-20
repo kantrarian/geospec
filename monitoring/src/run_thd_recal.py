@@ -246,8 +246,17 @@ def run_recal(stations, end_date=None, dry_run=False):
         return None
     out["_recal_attempts"] = attempts
     path = BASELINE_DIR / f"thd_baselines_{end_date.strftime('%Y%m%d')}.json"
-    with open(path, "w") as f:
+    # cayley 2026-12-20 (codex 8dc76c2e9): never expose a half-written file under a selectable name. The loader and
+    # the daily script both pick `thd_baselines_*.json` newest-first by NAME, and the script's staleness trigger
+    # reads that file's modification time -- so a file truncated by a kill would be skipped by the loader yet make
+    # the baselines look fresh for a week. Write beside it under a name the glob cannot match, then rename.
+    import os as _os
+    partial = path.with_name(path.name + ".partial-%d" % _os.getpid())
+    with open(partial, "w") as f:
         json.dump(out, f, indent=2)
+        f.flush()
+        _os.fsync(f.fileno())
+    _os.replace(partial, path)
     logger.info(f"Wrote {len(out)} rolling THD baselines to {path.name} (loaded newest-first next run)")
     return path
 

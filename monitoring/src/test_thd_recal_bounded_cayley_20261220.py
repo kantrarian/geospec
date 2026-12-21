@@ -58,7 +58,7 @@ with open(pidfile + ".tmp", "w") as fh:
     json.dump(pids, fh)
 os.replace(pidfile + ".tmp", pidfile)
 final = os.path.join(bdir, name)
-text = payload
+text = open(payload[1:], encoding="utf-8").read() if payload.startswith("@") else payload
 if mode == "hang_truncated":            # the pre-patch writer, killed mid-write: half a file under the final name
     with open(final, "w") as fh:
         fh.write(text[: len(text) // 2]); fh.flush(); os.fsync(fh.fileno())
@@ -86,6 +86,9 @@ elif mode == "fail":
 elif mode == "change_prior":
     with open(os.path.join(bdir, payload), "ab") as fh:
         fh.write(b" ")
+    sys.exit(0)
+elif mode == "touch_prior":             # same bytes, new modification time: the daily script's trigger reads mtime
+    os.utime(os.path.join(bdir, payload), (1800000000, 1800000000))
     sys.exit(0)
 else:
     sys.exit(99)
@@ -178,6 +181,9 @@ class SlowCalibration(Base):
         # stopped at the budget, with time left for the rest of the run
         self.assertEqual(status, W.EXIT_TIMEOUT)
         self.assertEqual(r["outcome"], "BUDGET_REACHED")
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
+                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_WITH_DATED_PRIOR"))
+        self.assertEqual(set(r["continuation"]["checks"].values()), {True})
         self.assertGreaterEqual(self.elapsed, BUDGET)
         self.assertLess(self.elapsed, BUDGET + ALLOWANCE)
         # the whole tree, not just the direct child
@@ -232,6 +238,8 @@ class SlowCalibration(Base):
         self.assertEqual(self.selectable(), [])                     # the truncated file did not become the baseline
         self.assertEqual(len(r["rejected_files"]), 1)
         self.assertIsNone(r["prior"]["newest_complete_file"])       # nothing invented
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
+                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NO_DATED_PRIOR"))
         self.assertIsNone(r["prior"]["in_force_for_scored_day"]["name"])
         self.assertIn("NO_DATED_FILE_ON_OR_BEFORE_THE_SCORED_DAY", r["prior"]["in_force_for_scored_day"]["note"])
         # the selector falls back to the built-in default, exactly as it would with an empty directory
@@ -245,6 +253,8 @@ class SlowCalibration(Base):
         self.assert_tree_gone()
         self.assertEqual(r["prior"]["newest_complete_file"]["name"], "thd_baselines_20261219.json")
         self.assertIsNone(r["prior"]["in_force_for_scored_day"]["name"])     # newest complete is NOT what is in force
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
+                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NO_DATED_PRIOR"))
         self.assertEqual(SB.baseline_as_of("TUC", "IU", "2026-12-18", bdir=self.bdir),
                          SB._BUILTIN_BASELINES.get("IU.TUC"))
 
@@ -274,6 +284,21 @@ class SlowCalibration(Base):
         self.assertEqual(SB.baseline_as_of("TUC", "IU", "2026-12-18", bdir=self.bdir).mean_thd, 0.371)
         self.assertEqual(SB.baseline_as_of("TUC", "IU", "2026-12-19", bdir=self.bdir).mean_thd, 0.371)
         self.assertEqual(SB.baseline_as_of("TUC", "IU", "2026-12-20", bdir=self.bdir).mean_thd, 0.402)
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
+                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_WITH_DATED_PRIOR"))
+        self.assertIs(r["continuation"]["checks"]["effective_baseline_unchanged"], True)
+
+    def test_budget_reached_is_not_safe_when_the_baseline_in_force_changed_under_it(self):
+        # the same run, judged for a scored day the new file IS in force for: stopped at the budget, tree reaped,
+        # exit 124 -- and still a HALT, because the baseline for that day changed without a completed recalibration
+        self.put_prior()
+        status, r = self.run_bounded("hang_after_complete", scored_day="2026-12-20")
+        self.assertEqual(status, W.EXIT_TIMEOUT)
+        self.assert_tree_gone()
+        self.assertEqual(r["prior_before"]["in_force_for_scored_day"]["name"], PRIOR_NAME)
+        self.assertEqual(r["prior"]["in_force_for_scored_day"]["name"], NEW_NAME)
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
+                         ("HALT", "EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION"))
 
 
 class OrdinaryEndings(Base):
@@ -281,6 +306,7 @@ class OrdinaryEndings(Base):
         self.put_prior()
         status, r = self.run_bounded("ok_complete", grandchild=False)
         self.assertEqual((status, r["outcome"], r["child_exit_status"]), (0, "CHILD_EXITED", 0))
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]), ("CONTINUE", "COMPLETED_WITH_DATED_PRIOR"))
         self.assertLess(self.elapsed, BUDGET)
         self.assertEqual(r["new_complete_files"], [NEW_NAME])
         self.assertEqual(r["leftovers_after"], [])
@@ -290,6 +316,8 @@ class OrdinaryEndings(Base):
         sha = _sha(prior)
         status, r = self.run_bounded("fail", grandchild=False)
         self.assertEqual((status, r["outcome"]), (3, "CHILD_EXITED"))
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
+                         ("CONTINUE", "CHILD_FAILED_IN_TIME_WITH_DATED_PRIOR"))
         self.assertEqual(self.selectable(), [PRIOR_NAME])
         self.assertEqual(_sha(prior), sha)
 
@@ -308,35 +336,266 @@ class OrdinaryEndings(Base):
         status, r = self.run_bounded("change_prior", grandchild=False, payload=PRIOR_NAME)
         self.assertEqual(status, W.EXIT_PRIOR_CHANGED)
         self.assertIs(r["prior_file_changed"], True)
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
+                         ("HALT", "PREEXISTING_FILE_CHANGED_OR_MISSING"))
         rec = [x for x in r["baseline_files"] if x["name"] == PRIOR_NAME][0]
         self.assertEqual((rec["state"], rec["sha256_before"]), ("PRIOR_FILE_CHANGED", sha))
         self.assertEqual(_sha(prior), rec["sha256_after"])           # the wrapper did not touch it
         self.assertEqual(self.selectable(), [PRIOR_NAME])
+
+    def test_completed_recalibration_may_bring_in_its_own_new_file(self):
+        self.put_prior()
+        status, r = self.run_bounded("ok_complete", grandchild=False, scored_day="2026-12-20")
+        self.assertEqual(status, 0)
+        self.assertEqual(r["prior"]["in_force_for_scored_day"]["name"], NEW_NAME)
+        self.assertIs(r["continuation"]["checks"]["effective_baseline_unchanged"], False)
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]), ("CONTINUE", "COMPLETED_WITH_DATED_PRIOR"))
+
+    def test_changed_modification_time_alone_is_a_halt(self):
+        prior = self.put_prior()
+        sha = _sha(prior)
+        status, r = self.run_bounded("touch_prior", grandchild=False, payload=PRIOR_NAME)
+        self.assertEqual(_sha(prior), sha)                           # the bytes really are the same
+        self.assertEqual(status, W.EXIT_PRIOR_CHANGED)
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]), ("HALT", "PREEXISTING_FILE_MTIME_CHANGED"))
+
+    def test_tree_not_confirmed_gone_is_125_and_a_halt(self):
+        self.put_prior()
+        real = W._group
+
+        def stubborn():
+            g = real()
+            g.counts = lambda: (1, 2)                                # the job never reports empty
+            return g
+
+        with mock.patch.object(W, "_group", stubborn), mock.patch.object(W, "REAP_WAIT_SECONDS", 0.5):
+            status, r = self.run_bounded("hang_nothing")
+        self.assertEqual(status, W.EXIT_NOT_REAPED)
+        self.assertIs(r["kill_group"]["tree_reaped"], False)
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]), ("HALT", "TREE_NOT_CONFIRMED_GONE"))
 
     def test_kill_group_unavailable_starts_nothing_and_changes_nothing(self):
         # e.g. the host refuses a nested job: the recalibration must not run unbounded as a fallback
         prior = self.put_prior()
         sha, mtime_ns = _sha(prior), prior.stat().st_mtime_ns
         with mock.patch.object(W, "_group", side_effect=OSError("AssignProcessToJobObject failed: 5")):
-            with self.assertRaises(OSError):
-                W.run_bounded(self.argv("ok_complete", grandchild=False), BUDGET, self.bdir, lambda: NOW)
+            status, r = W.run_bounded(self.argv("ok_complete", grandchild=False), BUDGET, self.bdir, lambda: NOW,
+                                      scored_day="2026-12-18")
+        self.assertEqual((status, r["outcome"]), (W.EXIT_NOT_STARTED, "NOT_STARTED"))
+        self.assertIn("AssignProcessToJobObject failed: 5", r["not_started_reason"])
         self.assertFalse(self.pidfile.exists())                      # the child was never started
         self.assertEqual(self.selectable(), [PRIOR_NAME])
         self.assertEqual((_sha(prior), prior.stat().st_mtime_ns), (sha, mtime_ns))
-        # and through the command line that is an ordinary nonzero exit, which the daily script treats as "continue"
-        out = subprocess.run([sys.executable, "-c",
-                              "import sys; sys.path.insert(0, %r); import thd_recal_bounded_cayley_20261220 as W\n"
-                              "def boom(): raise OSError('no job')\n"
-                              "W._group = boom\n"
-                              "raise SystemExit(W.main(['--budget-seconds', '2', '--baseline-dir', %r, '--', sys.executable, '-c', 'pass']))"
-                              % (str(HERE), str(self.bdir))], capture_output=True, text=True)
-        self.assertNotEqual(out.returncode, 0)
-        self.assertEqual(self.selectable(), [PRIOR_NAME])
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
+                         ("CONTINUE", "NOT_STARTED_KILL_GROUP_UNAVAILABLE_WITH_DATED_PRIOR"))
 
     def test_budget_must_be_positive(self):
         for bad in (0, -1, None, "5"):
             with self.assertRaises(ValueError):
                 W.run_bounded(self.argv("fail", grandchild=False), bad, self.bdir, lambda: NOW)
+
+
+class Classification(unittest.TestCase):
+    """classify() is pure; every row is a decision a reader can recompute from a receipt."""
+    U = dict(name=PRIOR_NAME, state="UNCHANGED", mtime_unchanged=True)
+    P = (PRIOR_NAME, "aa")
+    N = (NEW_NAME, "bb")
+
+    def decide(self, outcome, child, reaped, records, before, after):
+        c = W.classify(outcome, child, reaped, records, before, after)
+        return c["decision"], c["class"]
+
+    def test_table(self):
+        U, P, N = self.U, self.P, self.N
+        newc = dict(name=NEW_NAME, state="NEW_COMPLETE")
+        rows = [
+            (("BUDGET_REACHED", None, True, [U], P, P), ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_WITH_DATED_PRIOR")),
+            (("BUDGET_REACHED", None, True, [], None, None), ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NO_DATED_PRIOR")),
+            (("BUDGET_REACHED", None, False, [U], P, P), ("HALT", "TREE_NOT_CONFIRMED_GONE")),
+            (("BUDGET_REACHED", None, None, [U], P, P), ("HALT", "TREE_NOT_CONFIRMED_GONE")),
+            (("BUDGET_REACHED", None, True, [U, newc], P, N), ("HALT", "EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION")),
+            (("CHILD_EXITED", 0, True, [U, newc], P, N), ("CONTINUE", "COMPLETED_WITH_DATED_PRIOR")),
+            (("CHILD_EXITED", 0, True, [U], P, N), ("HALT", "EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION")),
+            (("CHILD_EXITED", 3, True, [U, newc], P, N), ("HALT", "EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION")),
+            (("CHILD_EXITED", 3, True, [U], P, P), ("CONTINUE", "CHILD_FAILED_IN_TIME_WITH_DATED_PRIOR")),
+            (("CHILD_EXITED", 0, False, [U], P, P), ("HALT", "TREE_NOT_CONFIRMED_GONE")),
+            (("CHILD_EXITED", 0, True, [dict(name=PRIOR_NAME, state="PRIOR_FILE_CHANGED")], P, P), ("HALT", "PREEXISTING_FILE_CHANGED_OR_MISSING")),
+            (("CHILD_EXITED", 0, True, [dict(name=PRIOR_NAME, state="PRIOR_FILE_MISSING")], P, None), ("HALT", "PREEXISTING_FILE_CHANGED_OR_MISSING")),
+            (("CHILD_EXITED", 0, True, [dict(U, mtime_unchanged=False)], P, P), ("HALT", "PREEXISTING_FILE_MTIME_CHANGED")),
+            (("NOT_STARTED", None, None, [U], P, P), ("CONTINUE", "NOT_STARTED_KILL_GROUP_UNAVAILABLE_WITH_DATED_PRIOR")),
+            (("NOT_STARTED", None, None, [dict(U, mtime_unchanged=False)], P, P), ("HALT", "PREEXISTING_FILE_MTIME_CHANGED")),
+            (("SOMETHING_NEW", 0, True, [U], P, P), ("HALT", "TREE_NOT_CONFIRMED_GONE")),
+        ]
+        for args, want in rows:
+            with self.subTest(args=args[:3], after=args[5]):
+                self.assertEqual(self.decide(*args), want)
+
+
+POWERSHELL = shutil.which("pwsh") or shutil.which("powershell")
+HARNESS = r"""$ErrorActionPreference = "Stop"
+$ThdNeedsRecal = $true
+$ThdRecalBudgetSeconds = __BUDGET__
+$ExpectDate = "__SCORED_DAY__"
+function python {
+    $own = @(); $i = 0
+    while ($i -lt $args.Count -and $args[$i] -ne "--") { $own += $args[$i]; $i++ }
+    if ("__KIND__" -eq "real") {
+        # the script's own arguments to the real wrapper; only the baseline directory, the clock and the child are stood in
+        $own = $own[2..($own.Count - 1)]
+        & "__PY__" -B "__WRAPPER__" @own --baseline-dir "__BDIR__" --now-utc 2026-12-20T12:20:00Z -- "__PY__" "__STANDIN__" "__MODE__" "__BDIR__" "__NAME__" "__PIDFILE__" "__GRAND__" "__PAYLOAD__"
+        return
+    }
+    $receipt = $null; $token = $null
+    for ($j = 0; $j -lt $own.Count; $j++) {
+        if ($own[$j] -eq "--receipt") { $receipt = $own[$j + 1] }
+        if ($own[$j] -eq "--run-token") { $token = $own[$j + 1] }
+    }
+    if (Test-Path -LiteralPath "__TEMPLATE__") {
+        $text = [System.IO.File]::ReadAllText("__TEMPLATE__")
+        [System.IO.File]::WriteAllText($receipt, $text.Replace("@@TOKEN@@", $token))
+    }
+    $global:LASTEXITCODE = __SYNTH_EXIT__
+}
+__BLOCK__
+[System.IO.File]::WriteAllText("__SENTINEL__", "SCORING_REACHED")
+exit 0
+"""
+
+
+@unittest.skipUnless(WINDOWS and POWERSHELL, "needs Windows PowerShell; the host is Windows")
+class CallerGate(Base):
+    """The daily script's own [2b] text, executed unedited, followed by a scoring sentinel (codex a89d024c9).
+
+    The text between THD-RECAL-STEP-BEGIN and THD-RECAL-STEP-END is cut from run_and_publish.ps1 and run with a
+    stand-in `python`. In the "real" cases the stand-in passes the script's own arguments to the real wrapper (with
+    a temporary baseline directory and a stand-in recalibration); in the "synthetic" cases it writes a prepared
+    receipt, or none, and sets the exit code -- for outcomes that cannot be produced on demand, and for receipts
+    that lie. Exit 20 and no sentinel = halted before scoring."""
+
+    def setUp(self):
+        super().setUp()
+        text = (HERE.parent.parent / "run_and_publish.ps1").read_text(encoding="utf-8")
+        a, b = text.index("# THD-RECAL-STEP-BEGIN"), text.index("# THD-RECAL-STEP-END")
+        self.block = text[a:b]
+        self.assertIn("exit 20", self.block)
+        self.sentinel = self.tmp / "SCORING_REACHED.txt"
+        self.payload = self.tmp / "payload.json"
+        self.payload.write_text(json.dumps(NEW, indent=2), encoding="utf-8")
+
+    def harness(self, kind, mode="", scored_day="2026-12-18", grandchild=True, payload=None, template=None,
+                synth_exit=0, budget=4):
+        tpl = self.tmp / "template.json"
+        if template is not None:
+            tpl.write_text(template, encoding="utf-8")
+        elif tpl.exists():
+            tpl.unlink()
+        sub = {"__BUDGET__": str(budget), "__SCORED_DAY__": scored_day, "__KIND__": kind, "__PY__": sys.executable,
+               "__WRAPPER__": str(HERE / "thd_recal_bounded_cayley_20261220.py"), "__BDIR__": str(self.bdir),
+               "__STANDIN__": str(self.standin), "__MODE__": mode, "__NAME__": NEW_NAME,
+               "__PIDFILE__": str(self.pidfile), "__GRAND__": "1" if grandchild else "0",
+               "__PAYLOAD__": ("@" + str(self.payload)) if payload is None else payload,
+               "__TEMPLATE__": str(tpl), "__SYNTH_EXIT__": str(synth_exit), "__SENTINEL__": str(self.sentinel),
+               "__BLOCK__": self.block}
+        body = HARNESS
+        for k, v in sub.items():
+            body = body.replace(k, v)
+        path = self.tmp / "harness.ps1"
+        path.write_text(body, encoding="utf-8-sig")
+        if self.sentinel.exists():
+            self.sentinel.unlink()
+        out = subprocess.run([POWERSHELL, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(path)],
+                             capture_output=True, text=True)
+        if self.pidfile.exists():
+            self.pids = json.loads(self.pidfile.read_text())
+            self._started.extend(self.pids.values())
+        return out.returncode, self.sentinel.exists(), out.stdout + out.stderr
+
+    def assert_halted(self, got, needle):
+        rc, reached, text = got
+        self.assertEqual((rc, reached), (20, False), text)
+        self.assertIn("HALTING before scoring and publication", text)
+        self.assertIn(needle, text)
+
+    def assert_reached(self, got, needle):
+        rc, reached, text = got
+        self.assertEqual((rc, reached), (0, True), text)
+        self.assertIn(needle, text)
+
+    # ---- real wrapper under the script's own arguments ----
+    def test_124_with_cleanup_and_unchanged_prior_reaches_scoring(self):
+        prior = self.put_prior()
+        sha, mtime_ns = _sha(prior), prior.stat().st_mtime_ns
+        got = self.harness("real", "hang_truncated")
+        self.assert_reached(got, "exit 124, BUDGET_REACHED_TREE_REAPED_WITH_DATED_PRIOR")
+        self.assert_tree_gone()
+        self.assertEqual((_sha(prior), prior.stat().st_mtime_ns), (sha, mtime_ns))
+        self.assertEqual(self.selectable(), [PRIOR_NAME])
+
+    def test_126_changed_prior_never_reaches_scoring(self):
+        self.put_prior()
+        self.assert_halted(self.harness("real", "change_prior", grandchild=False, payload=PRIOR_NAME), "exit 126")
+
+    def test_126_changed_mtime_never_reaches_scoring(self):
+        self.put_prior()
+        self.assert_halted(self.harness("real", "touch_prior", grandchild=False, payload=PRIOR_NAME), "exit 126")
+
+    def test_124_with_a_changed_baseline_in_force_never_reaches_scoring(self):
+        self.put_prior()
+        got = self.harness("real", "hang_after_complete", scored_day="2026-12-20")
+        self.assert_halted(got, "RECEIPT_SAYS_HALT:EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION")
+        self.assertIn("exit 124", got[2])
+
+    def test_completed_and_failed_in_time_reach_scoring(self):
+        self.put_prior()
+        self.assert_reached(self.harness("real", "fail", grandchild=False), "exit 3, CHILD_FAILED_IN_TIME_WITH_DATED_PRIOR")
+        self.assert_reached(self.harness("real", "ok_complete", grandchild=False), "completed (COMPLETED_WITH_DATED_PRIOR)")
+
+    # ---- prepared receipts ----
+    GOOD = json.dumps({"schema": "geospec.thd-recal-bounded.v2", "run_token": "@@TOKEN@@", "exit_status": 124,
+                       "continuation": {"decision": "CONTINUE", "class": "BUDGET_REACHED_TREE_REAPED_WITH_DATED_PRIOR"}})
+
+    def variant(self, **change):
+        d = json.loads(self.GOOD)
+        for k, v in change.items():
+            if k == "decision":
+                d["continuation"]["decision"] = v
+            elif v is None:
+                d.pop(k)
+            else:
+                d[k] = v
+        return json.dumps(d)
+
+    def test_prepared_receipt_can_pass(self):
+        # without this the halts below could all be the harness failing for some other reason
+        self.assert_reached(self.harness("synthetic", template=self.GOOD, synth_exit=124), "exit 124")
+
+    def test_125_never_reaches_scoring_even_if_the_receipt_says_continue(self):
+        honest = self.variant(exit_status=125, decision="HALT")
+        lying = self.variant(exit_status=125)
+        self.assert_halted(self.harness("synthetic", template=honest, synth_exit=125), "exit 125")
+        self.assert_halted(self.harness("synthetic", template=lying, synth_exit=125), "EXIT_125_IS_NEVER_SAFE")
+
+    def test_126_never_reaches_scoring_even_if_the_receipt_says_continue(self):
+        self.assert_halted(self.harness("synthetic", template=self.variant(exit_status=126), synth_exit=126), "EXIT_126_IS_NEVER_SAFE")
+
+    def test_missing_or_invalid_receipt_never_implies_success(self):
+        cases = [
+            ("no receipt, exit 0", None, 0, "NO_RECEIPT"),
+            ("no receipt, exit 124", None, 124, "NO_RECEIPT"),
+            ("not JSON", "{ this is not json", 0, "RECEIPT_UNREADABLE"),
+            ("empty file", "", 0, "RECEIPT_"),
+            ("another run's token", self.GOOD.replace("@@TOKEN@@", "0" * 32), 124, "RECEIPT_TOKEN_MISMATCH"),
+            ("no token", self.variant(run_token=None), 124, "RECEIPT_TOKEN_MISMATCH"),
+            ("exit status differs", self.variant(exit_status=0), 124, "RECEIPT_EXIT_STATUS_MISMATCH"),
+            ("says 0, script saw 0, but no decision", json.dumps({"schema": "geospec.thd-recal-bounded.v2", "run_token": "@@TOKEN@@", "exit_status": 0}), 0, "RECEIPT_SAYS_HALT"),
+            ("old schema", self.variant(schema="geospec.thd-recal-bounded.v1"), 124, "RECEIPT_SCHEMA_UNKNOWN"),
+            ("decision in the wrong case", self.variant(decision="continue"), 124, "RECEIPT_SAYS_HALT"),
+            ("decision HALT", self.variant(decision="HALT"), 124, "RECEIPT_SAYS_HALT"),
+            ("a JSON list", "[]", 0, "RECEIPT_"),
+        ]
+        for label, template, code, needle in cases:
+            with self.subTest(label):
+                self.assert_halted(self.harness("synthetic", template=template, synth_exit=code), needle)
 
 
 class Controls(Base):
@@ -452,7 +711,7 @@ class DailyScriptCallsTheBoundedStep(unittest.TestCase):
         self.assertEqual(len(lines), 1, lines)
         self.assertIn('"--", "python", "-m", "src.run_thd_recal", "--force"', lines[0])
         self.assertNotIn("python -m src.run_thd_recal", self.text.replace("# ", ""))
-        self.assertIn('"src.thd_recal_bounded_cayley_20261220", "--budget-seconds", "$ThdRecalBudgetSeconds"', self.text)
+        self.assertIn('"src.thd_recal_bounded_cayley_20261220", "--budget-seconds", "$ThdRecalBudgetSeconds", "--run-token", $ThdToken, "--receipt", $ThdReceiptPath', self.text)
         self.assertIn("[int]$ThdRecalBudgetSeconds", self.text)
 
     def test_script_still_parses(self):

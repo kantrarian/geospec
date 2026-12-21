@@ -21,12 +21,21 @@ What it does, in order:
 
 It never writes a baseline, never edits one, never deletes anything, and never changes a modification time.
 
-Exit status: the child's own status when it ended in time (0 = done); 124 the budget was reached and the tree was
-reaped; 125 the budget was reached and the tree could NOT be confirmed reaped; 126 a file that existed before the
-run changed. Every nonzero status is "recalibration failed; continue" for the daily script.
+Exit status: the child's own status when it ended in time (0 = done); 123 the kill group could not be set up and
+the child never ran; 124 the budget was reached and the tree was reaped; 125 the tree could NOT be confirmed
+reaped; 126 a file that existed before the run changed (bytes, modification time, or presence).
+
+The exit status alone never tells the caller to go on (codex a89d024c9). The receipt carries `continuation`:
+decision CONTINUE or HALT, a class, and the checks behind it. CONTINUE requires ALL of: the tree confirmed gone (or
+never started); every pre-existing dated file byte-identical with the same modification time; and the baseline in
+force for the scored day (the newest complete file when no scored day is given) the same before and after -- except
+that a recalibration that ENDED WITH STATUS 0 may bring in its own new complete file. 125 and 126 are always HALT.
+The caller must also match `run_token` and `exit_status` against what it passed and saw; a missing, unreadable,
+stale or mismatched receipt is a halt.
 
 usage: python -m src.thd_recal_bounded_cayley_20261220 --budget-seconds N [--scored-day YYYY-MM-DD]
-           [--receipt PATH] [--baseline-dir DIR] [--now-utc YYYY-MM-DDTHH:MM:SSZ] -- <child argv...>
+           [--receipt PATH] [--run-token TEXT] [--baseline-dir DIR] [--now-utc YYYY-MM-DDTHH:MM:SSZ]
+           -- <child argv...>
   --baseline-dir and --now-utc exist for tests; production passes neither.
 """
 from __future__ import annotations
@@ -43,11 +52,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-SCHEMA = "geospec.thd-recal-bounded.v1"
+SCHEMA = "geospec.thd-recal-bounded.v2"
 GLOB = "thd_baselines_*.json"
 PARTIAL_MARK = ".partial-"       # run_thd_recal writes `<final name>.partial-<pid>` and renames it when complete
 REJECT_MARK = ".rejected-"       # this wrapper's own rename of an incomplete selectable file
-EXIT_TIMEOUT, EXIT_NOT_REAPED, EXIT_PRIOR_CHANGED = 124, 125, 126
+EXIT_NOT_STARTED, EXIT_TIMEOUT, EXIT_NOT_REAPED, EXIT_PRIOR_CHANGED = 123, 124, 125, 126
 REAP_WAIT_SECONDS = 20.0
 
 
@@ -368,75 +377,149 @@ def reconcile(bdir, before, stamp):
 # ----------------------------------------------------------------------------------------------------------------
 # run
 # ----------------------------------------------------------------------------------------------------------------
+def _effective(report):
+    """The identity of the baseline a run would use: the scored-day selection when a scored day was given, else the
+    newest complete file. (name, sha256) or None."""
+    pick = report.get("in_force_for_scored_day") if report.get("scored_day") is not None else report.get("newest_complete_file")
+    if not pick or not pick.get("name"):
+        return None
+    return (pick["name"], pick["sha256"])
+
+
+def classify(outcome, child_status, reaped, records, before_effective, after_effective):
+    """The continuation decision. Pure: every input is in the receipt, so a reader can recompute it.
+
+    Returns dict(decision, class, checks, reasons). Anything not explicitly classified safe is HALT."""
+    pre = [r for r in records if r["state"] in ("UNCHANGED", "PRIOR_FILE_CHANGED", "PRIOR_FILE_MISSING")]
+    bytes_ok = all(r["state"] == "UNCHANGED" for r in pre)
+    mtime_ok = all(r.get("mtime_unchanged") is True for r in pre if r["state"] == "UNCHANGED")
+    new_complete = [r["name"] for r in records if r["state"] == "NEW_COMPLETE"]
+    tree_ok = (outcome == "NOT_STARTED") or (reaped is not False and outcome in ("CHILD_EXITED", "BUDGET_REACHED")
+                                             and (outcome != "BUDGET_REACHED" or reaped is True))
+    same_effective = before_effective == after_effective
+    completed = outcome == "CHILD_EXITED" and child_status == 0
+    # a completed recalibration may change the effective baseline, but only to a file it has just written whole
+    effective_ok = same_effective or (completed and after_effective is not None and after_effective[0] in new_complete)
+    checks = dict(tree_confirmed_gone=bool(tree_ok), preexisting_bytes_unchanged=bool(bytes_ok),
+                  preexisting_mtime_unchanged=bool(mtime_ok), effective_baseline_unchanged=bool(same_effective),
+                  effective_baseline_acceptable=bool(effective_ok))
+    reasons = []
+    if not tree_ok:
+        reasons.append("TREE_NOT_CONFIRMED_GONE")
+    if not bytes_ok:
+        reasons.append("PREEXISTING_FILE_CHANGED_OR_MISSING")
+    if not mtime_ok:
+        reasons.append("PREEXISTING_FILE_MTIME_CHANGED")
+    if not effective_ok:
+        reasons.append("EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION")
+    if reasons:
+        return dict(decision="HALT", checks=checks, reasons=reasons, **{"class": reasons[0]})
+    prior = "WITH_DATED_PRIOR" if after_effective is not None else "NO_DATED_PRIOR"
+    if outcome == "NOT_STARTED":
+        cls = "NOT_STARTED_KILL_GROUP_UNAVAILABLE_" + prior
+    elif outcome == "BUDGET_REACHED":
+        cls = "BUDGET_REACHED_TREE_REAPED_" + prior
+    elif completed:
+        cls = "COMPLETED_" + prior
+    elif outcome == "CHILD_EXITED":
+        cls = "CHILD_FAILED_IN_TIME_" + prior
+    else:   # an outcome this function does not know is never safe
+        return dict(decision="HALT", checks=checks, reasons=["UNCLASSIFIED_OUTCOME"], **{"class": "UNCLASSIFIED_OUTCOME"})
+    return dict(decision="CONTINUE", checks=checks, reasons=[], **{"class": cls})
+
+
 def run_bounded(child_argv, budget_seconds, bdir, now_utc_fn, scored_day=None, cwd=None,
-                monotonic=time.monotonic, sleep=time.sleep):
+                monotonic=time.monotonic, sleep=time.sleep, run_token=None):
     """Run `child_argv` under the budget and return (exit status, receipt). See the module docstring."""
     if not (isinstance(budget_seconds, (int, float)) and budget_seconds > 0):
         raise ValueError("BUDGET_NOT_POSITIVE: %r" % (budget_seconds,))
     before = snapshot(bdir)
     left_before = leftovers(bdir)
     started_utc = now_utc_fn()
-    group = _group()
+    prior_before = prior_report(bdir, started_utc, scored_day)
     t0 = monotonic()
-    proc = group.start(list(child_argv), cwd)
     outcome, child_status, reaped = None, None, None
     active_at_budget = total_processes = None
+    method, not_started_reason = None, None
+    group = proc = None
     try:
+        group = _group()
+        method = group.method
+        proc = group.start(list(child_argv), cwd)
+    except OSError as exc:
+        # nothing ran: _WindowsJob.start kills a child it could not assign while it is still suspended
+        outcome, not_started_reason = "NOT_STARTED", "%s: %s" % (type(exc).__name__, exc)
+        if group is not None:
+            group.close()
+            group = None
+    if outcome is None:
         try:
-            child_status = proc.wait(timeout=budget_seconds)
-            outcome = "CHILD_EXITED"
-        except subprocess.TimeoutExpired:
-            outcome = "BUDGET_REACHED"
-            active_at_budget, _ = group.counts()
-            group.terminate()
-            deadline = monotonic() + REAP_WAIT_SECONDS
-            while True:
-                active, total_processes = group.counts()
-                if active == 0:
-                    reaped = True
-                    break
-                if monotonic() >= deadline:
-                    reaped = False
-                    break
-                sleep(0.05)
             try:
-                proc.wait(timeout=5)
+                child_status = proc.wait(timeout=budget_seconds)
+                outcome = "CHILD_EXITED"
             except subprocess.TimeoutExpired:
-                reaped = False
-        else:
-            # the child ended in time; anything it left running would outlive the step, so the group is ended too
-            active, total_processes = group.counts()
-            if active:
-                active_at_budget = active
+                outcome = "BUDGET_REACHED"
+                active_at_budget, _ = group.counts()
                 group.terminate()
                 deadline = monotonic() + REAP_WAIT_SECONDS
-                while group.counts()[0] and monotonic() < deadline:
+                while True:
+                    active, total_processes = group.counts()
+                    if active == 0:
+                        reaped = True
+                        break
+                    if monotonic() >= deadline:
+                        reaped = False
+                        break
                     sleep(0.05)
-                reaped = group.counts()[0] == 0
-    finally:
-        group.close()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    reaped = False
+            else:
+                # the child ended in time; anything it left running would outlive the step, so the group is ended too
+                active, total_processes = group.counts()
+                if active:
+                    active_at_budget = active
+                    group.terminate()
+                    deadline = monotonic() + REAP_WAIT_SECONDS
+                    while group.counts()[0] and monotonic() < deadline:
+                        sleep(0.05)
+                    reaped = group.counts()[0] == 0
+                else:
+                    reaped = True
+        finally:
+            group.close()
     elapsed = round(monotonic() - t0, 3)
     ended_utc = now_utc_fn()
     records, prior_changed = reconcile(bdir, before, ended_utc.strftime("%Y%m%dT%H%M%SZ"))
-    if prior_changed:
+    mtime_changed = any(r["state"] == "UNCHANGED" and r.get("mtime_unchanged") is not True for r in records)
+    prior_after = prior_report(bdir, ended_utc, scored_day)
+    continuation = classify(outcome, child_status, reaped, records, _effective(prior_before), _effective(prior_after))
+    if prior_changed or mtime_changed:
         status = EXIT_PRIOR_CHANGED
-    elif outcome == "BUDGET_REACHED":
-        status = EXIT_TIMEOUT if reaped else EXIT_NOT_REAPED
+    elif outcome == "NOT_STARTED":
+        status = EXIT_NOT_STARTED
     elif reaped is False:
         status = EXIT_NOT_REAPED
+    elif outcome == "BUDGET_REACHED":
+        status = EXIT_TIMEOUT
     else:
         status = int(child_status)
+    if status in (EXIT_NOT_REAPED, EXIT_PRIOR_CHANGED) and continuation["decision"] != "HALT":
+        raise AssertionError("125/126 must classify as HALT: %r" % (continuation,))
     receipt = dict(
-        schema=SCHEMA, child_argv=list(child_argv), budget_seconds=budget_seconds, elapsed_seconds=elapsed,
+        schema=SCHEMA, run_token=run_token, child_argv=list(child_argv), budget_seconds=budget_seconds,
+        elapsed_seconds=elapsed,
         started_utc=started_utc.strftime("%Y-%m-%dT%H:%M:%SZ"), ended_utc=ended_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        outcome=outcome, child_exit_status=child_status, exit_status=status,
-        kill_group=dict(method=group.method, active_processes_when_ended=active_at_budget,
+        outcome=outcome, not_started_reason=not_started_reason, child_exit_status=child_status, exit_status=status,
+        continuation=continuation,
+        kill_group=dict(method=method, active_processes_when_ended=active_at_budget,
                         total_processes_ever=total_processes, tree_reaped=reaped),
-        baseline_files=records, prior_file_changed=prior_changed,
+        baseline_files=records, prior_file_changed=bool(prior_changed or mtime_changed),
         new_complete_files=[r["name"] for r in records if r["state"] == "NEW_COMPLETE"],
         rejected_files=[r["renamed_to"] for r in records if r["state"] == "NEW_INCOMPLETE_REJECTED"],
         leftovers_before=left_before, leftovers_after=leftovers(bdir),
-        prior=prior_report(bdir, ended_utc, scored_day),
+        prior_before=prior_before, prior=prior_after,
         note="read-only on every baseline that existed before the run; an incomplete new file is renamed aside, "
              "never deleted; no modification time is changed")
     return status, receipt
@@ -457,6 +540,7 @@ def main(argv=None):
     ap.add_argument("--budget-seconds", type=float, required=True)
     ap.add_argument("--scored-day")
     ap.add_argument("--receipt")
+    ap.add_argument("--run-token")
     ap.add_argument("--baseline-dir")
     ap.add_argument("--now-utc")
     ns = ap.parse_args(own)
@@ -470,13 +554,16 @@ def main(argv=None):
         bdir = SB.BASELINE_DIR
     fixed = _parse_now(ns.now_utc) if ns.now_utc else None
     now_fn = (lambda: fixed) if fixed is not None else (lambda: datetime.now(timezone.utc))
-    status, receipt = run_bounded(child, ns.budget_seconds, bdir, now_fn, scored_day=ns.scored_day)
+    status, receipt = run_bounded(child, ns.budget_seconds, bdir, now_fn, scored_day=ns.scored_day,
+                                  run_token=ns.run_token)
     text = json.dumps(receipt, sort_keys=True)
     print("THD_RECAL_BOUNDED " + text, flush=True)
     if ns.receipt:
         tmp = ns.receipt + PARTIAL_MARK + str(os.getpid())
         with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(receipt, indent=1, sort_keys=True) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
         os.replace(tmp, ns.receipt)
     return status
 

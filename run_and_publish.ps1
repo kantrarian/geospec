@@ -94,22 +94,60 @@ if ($ThdNewest) {
     $ThdAge = ((Get-Date) - $ThdNewest.LastWriteTime).TotalDays
     $ThdNeedsRecal = $ThdAge -gt 7
 }
+# THD-RECAL-STEP-BEGIN  (the offline caller test executes the text between these two markers, unedited)
 if ($ThdNeedsRecal) {
     Write-Host "  [2b] Recalibrating seismic_thd baselines (90d window ending today-30d, R3, incident 2026-07-31)..." -ForegroundColor Yellow
-    # Bounded (cayley 2026-12-20): the wrapper stops the recalibration's whole process tree at the budget, renames
-    # aside any incomplete new file, and reports the newest complete baseline with its actual age. Every nonzero
-    # exit -- failed, stopped at the budget (124), not confirmed stopped (125), prior file changed (126) -- takes
-    # the same "continuing" branch a failed recalibration always took.
-    $ThdBoundArgs = @("-m", "src.thd_recal_bounded_cayley_20261220", "--budget-seconds", "$ThdRecalBudgetSeconds")
+    # Bounded (cayley 2026-12-20; codex 8dc76c2e9, a89d024c9). The wrapper stops the recalibration's whole process
+    # tree at the budget, renames aside any incomplete new file, and writes a receipt. THE EXIT CODE ALONE NEVER
+    # LETS THE RUN GO ON: scoring is reached only when the receipt exists, parses, carries this call's token and the
+    # exit code this script saw, and classifies the outcome CONTINUE (tree confirmed gone; every pre-existing
+    # baseline byte-identical with the same modification time; the baseline in force for the scored day unchanged
+    # unless a recalibration completed). Anything else -- 125, 126, a missing or unreadable or stale receipt --
+    # HALTS HERE, before scoring and publication.
+    $ThdToken = [guid]::NewGuid().ToString("N")
+    $ThdReceiptPath = Join-Path ([System.IO.Path]::GetTempPath()) ("thd_recal_bounded_" + $ThdToken + ".json")
+    $ThdBoundArgs = @("-m", "src.thd_recal_bounded_cayley_20261220", "--budget-seconds", "$ThdRecalBudgetSeconds", "--run-token", $ThdToken, "--receipt", $ThdReceiptPath)
     if ($ExpectDate) { $ThdBoundArgs += @("--scored-day", $ExpectDate) }
     $ThdBoundArgs += @("--", "python", "-m", "src.run_thd_recal", "--force")
     python @ThdBoundArgs
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "  THD recalibration did not complete (exit $LASTEXITCODE); continuing (staleness guard keeps stale baselines fail-safe)" -ForegroundColor Red
+    $ThdExit = $LASTEXITCODE
+    $ThdDecision = "HALT"
+    $ThdClass = "NO_RECEIPT"
+    if (Test-Path -LiteralPath $ThdReceiptPath) {
+        try {
+            $ThdReceipt = Get-Content -LiteralPath $ThdReceiptPath -Raw | ConvertFrom-Json
+            if ([string]$ThdReceipt.schema -cne "geospec.thd-recal-bounded.v2") {
+                $ThdClass = "RECEIPT_SCHEMA_UNKNOWN"
+            } elseif ([string]$ThdReceipt.run_token -cne $ThdToken) {
+                $ThdClass = "RECEIPT_TOKEN_MISMATCH"
+            } elseif ([string]$ThdReceipt.exit_status -cne [string]$ThdExit) {
+                $ThdClass = "RECEIPT_EXIT_STATUS_MISMATCH"
+            } elseif ($ThdExit -eq 125 -or $ThdExit -eq 126) {
+                $ThdClass = "EXIT_" + $ThdExit + "_IS_NEVER_SAFE"
+            } elseif ([string]$ThdReceipt.continuation.decision -ceq "CONTINUE") {
+                $ThdDecision = "CONTINUE"
+                $ThdClass = [string]$ThdReceipt.continuation.class
+            } else {
+                $ThdClass = "RECEIPT_SAYS_HALT:" + [string]$ThdReceipt.continuation.class
+            }
+        } catch {
+            $ThdDecision = "HALT"
+            $ThdClass = "RECEIPT_UNREADABLE"
+        }
+    }
+    if ($ThdDecision -cne "CONTINUE") {
+        Write-Host "  [2b] THD recalibration step is NOT in a verified safe state (exit $ThdExit, $ThdClass). HALTING before scoring and publication." -ForegroundColor Red
+        exit 20
+    }
+    if ($ThdExit -ne 0) {
+        Write-Host "  THD recalibration did not complete (exit $ThdExit, $ThdClass); continuing on the baselines already on disk (staleness guard keeps stale baselines fail-safe)" -ForegroundColor Red
+    } else {
+        Write-Host "  [2b] THD recalibration completed ($ThdClass)" -ForegroundColor Green
     }
 } else {
     Write-Host "  [2b] THD baselines fresh (<7d), skipping recalibration" -ForegroundColor Green
 }
+# THD-RECAL-STEP-END
 
 try {
     if ($Date -eq "auto") {

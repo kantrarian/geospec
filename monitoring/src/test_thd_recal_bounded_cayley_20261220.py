@@ -289,6 +289,9 @@ class SlowCalibration(Base):
         self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
                          ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NOT_REFRESHED_WITH_DATED_PRIOR"))
         self.assertIs(r["continuation"]["checks"]["effective_baseline_unchanged"], True)
+        # r3: a complete file exists, but the step did not finish, so nothing is claimed as refreshed -- no station either
+        self.assertEqual((r["continuation"]["refreshed"], r["refresh"]["refreshed"], r["refresh"]["new_complete_files"]), (False, False, [NEW_NAME]))
+        self.assertEqual(r["refresh"]["stations"], dict(refreshed=[], carried_forward_or_unavailable=[]))
 
     def test_budget_reached_is_not_safe_when_the_baseline_in_force_changed_under_it(self):
         # the same run, judged for a scored day the new file IS in force for: stopped at the budget, tree reaped,

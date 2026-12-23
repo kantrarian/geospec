@@ -116,7 +116,7 @@ if ($ThdNeedsRecal) {
     if (Test-Path -LiteralPath $ThdReceiptPath) {
         try {
             $ThdReceipt = Get-Content -LiteralPath $ThdReceiptPath -Raw | ConvertFrom-Json
-            if ([string]$ThdReceipt.schema -cne "geospec.thd-recal-bounded.v2") {
+            if ([string]$ThdReceipt.schema -cne "geospec.thd-recal-bounded.v3") {
                 $ThdClass = "RECEIPT_SCHEMA_UNKNOWN"
             } elseif ([string]$ThdReceipt.run_token -cne $ThdToken) {
                 $ThdClass = "RECEIPT_TOKEN_MISMATCH"
@@ -139,10 +139,13 @@ if ($ThdNeedsRecal) {
         Write-Host "  [2b] THD recalibration step is NOT in a verified safe state (exit $ThdExit, $ThdClass). HALTING before scoring and publication." -ForegroundColor Red
         exit 20
     }
-    if ($ThdExit -ne 0) {
-        Write-Host "  THD recalibration did not complete (exit $ThdExit, $ThdClass); continuing on the baselines already on disk (staleness guard keeps stale baselines fail-safe)" -ForegroundColor Red
+    # A success is claimed ONLY when the receipt says a complete new baseline file was written (codex c2562ad2f item 2).
+    # Exit 0 alone is not that: a recalibration that writes nothing is NOT REFRESHED and the run goes on, on the prior.
+    Write-Host "  [2b] THD recalibration receipt retained at $ThdReceiptPath"
+    if ($ThdExit -eq 0 -and $ThdReceipt.continuation.refreshed -is [bool] -and $ThdReceipt.continuation.refreshed) {
+        Write-Host "  [2b] THD recalibration completed and REFRESHED ($ThdClass)" -ForegroundColor Green
     } else {
-        Write-Host "  [2b] THD recalibration completed ($ThdClass)" -ForegroundColor Green
+        Write-Host "  [2b] THD baselines NOT REFRESHED (exit $ThdExit, $ThdClass, basis $($ThdReceipt.continuation.calibration_basis)); continuing on the baselines already on disk (staleness guard keeps stale baselines fail-safe)" -ForegroundColor Red
     }
 } else {
     Write-Host "  [2b] THD baselines fresh (<7d), skipping recalibration" -ForegroundColor Green

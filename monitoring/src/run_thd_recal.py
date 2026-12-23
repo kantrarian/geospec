@@ -274,10 +274,20 @@ def main():
         age = _newest_baseline_age_days()
         if age is not None and age < RECAL_INTERVAL_DAYS:
             logger.info(f"THD recal skipped: newest baseline is {age}d old (< {RECAL_INTERVAL_DAYS}d cadence)")
-            return
+            return 0
     stations = args.stations or _calibratable_stations()
-    run_recal(stations, dry_run=args.dry_run)
+    written = run_recal(stations, dry_run=args.dry_run)
+    if not args.dry_run and written is None:
+        # cayley 2026-12-23 (codex c2562ad2f item 2): a recalibration that was asked to run and wrote no baseline file
+        # did NOT refresh anything. It used to exit 0, which a caller read as a completed recalibration. The prior
+        # file is untouched (run_recal keeps it); the status says so. A dry run and an --if-due skip still exit 0.
+        logger.error("THD recal NOT REFRESHED: no baseline file was written (exit %d)", EXIT_NOT_REFRESHED)
+        return EXIT_NOT_REFRESHED
+    return 0
+
+
+EXIT_NOT_REFRESHED = 3
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

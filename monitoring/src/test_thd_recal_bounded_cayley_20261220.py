@@ -83,6 +83,8 @@ elif mode == "ok_complete":
     sys.exit(0)
 elif mode == "fail":
     sys.exit(3)
+elif mode == "ok_nothing":              # exit 0 and no baseline file: what run_recal did before r3 when no station calibrated
+    sys.exit(0)
 elif mode == "change_prior":
     with open(os.path.join(bdir, payload), "ab") as fh:
         fh.write(b" ")
@@ -182,7 +184,7 @@ class SlowCalibration(Base):
         self.assertEqual(status, W.EXIT_TIMEOUT)
         self.assertEqual(r["outcome"], "BUDGET_REACHED")
         self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
-                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_WITH_DATED_PRIOR"))
+                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NOT_REFRESHED_WITH_DATED_PRIOR"))
         self.assertEqual(set(r["continuation"]["checks"].values()), {True})
         self.assertGreaterEqual(self.elapsed, BUDGET)
         self.assertLess(self.elapsed, BUDGET + ALLOWANCE)
@@ -239,7 +241,7 @@ class SlowCalibration(Base):
         self.assertEqual(len(r["rejected_files"]), 1)
         self.assertIsNone(r["prior"]["newest_complete_file"])       # nothing invented
         self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
-                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NO_DATED_PRIOR"))
+                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NOT_REFRESHED_NO_DATED_PRIOR"))
         self.assertIsNone(r["prior"]["in_force_for_scored_day"]["name"])
         self.assertIn("NO_DATED_FILE_ON_OR_BEFORE_THE_SCORED_DAY", r["prior"]["in_force_for_scored_day"]["note"])
         # the selector falls back to the built-in default, exactly as it would with an empty directory
@@ -254,7 +256,7 @@ class SlowCalibration(Base):
         self.assertEqual(r["prior"]["newest_complete_file"]["name"], "thd_baselines_20261219.json")
         self.assertIsNone(r["prior"]["in_force_for_scored_day"]["name"])     # newest complete is NOT what is in force
         self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
-                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NO_DATED_PRIOR"))
+                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NOT_REFRESHED_NO_DATED_PRIOR"))
         self.assertEqual(SB.baseline_as_of("TUC", "IU", "2026-12-18", bdir=self.bdir),
                          SB._BUILTIN_BASELINES.get("IU.TUC"))
 
@@ -285,7 +287,7 @@ class SlowCalibration(Base):
         self.assertEqual(SB.baseline_as_of("TUC", "IU", "2026-12-19", bdir=self.bdir).mean_thd, 0.371)
         self.assertEqual(SB.baseline_as_of("TUC", "IU", "2026-12-20", bdir=self.bdir).mean_thd, 0.402)
         self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
-                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_WITH_DATED_PRIOR"))
+                         ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NOT_REFRESHED_WITH_DATED_PRIOR"))
         self.assertIs(r["continuation"]["checks"]["effective_baseline_unchanged"], True)
 
     def test_budget_reached_is_not_safe_when_the_baseline_in_force_changed_under_it(self):
@@ -306,10 +308,50 @@ class OrdinaryEndings(Base):
         self.put_prior()
         status, r = self.run_bounded("ok_complete", grandchild=False)
         self.assertEqual((status, r["outcome"], r["child_exit_status"]), (0, "CHILD_EXITED", 0))
-        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]), ("CONTINUE", "COMPLETED_WITH_DATED_PRIOR"))
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]), ("CONTINUE", "COMPLETED_REFRESHED_WITH_DATED_PRIOR"))
         self.assertLess(self.elapsed, BUDGET)
         self.assertEqual(r["new_complete_files"], [NEW_NAME])
         self.assertEqual(r["leftovers_after"], [])
+
+    def test_exit_0_with_no_new_file_is_not_refreshed_and_continues_on_the_unchanged_prior(self):
+        """codex c2562ad2f item 2: the old wrapper called this COMPLETED_WITH_DATED_PRIOR."""
+        prior = self.put_prior()
+        sha, mtime_ns = _sha(prior), prior.stat().st_mtime_ns
+        status, r = self.run_bounded("ok_nothing", grandchild=False)
+        self.assertEqual((status, r["outcome"], r["child_exit_status"]), (0, "CHILD_EXITED", 0))
+        c = r["continuation"]
+        self.assertEqual((c["decision"], c["class"], c["refreshed"], c["calibration_basis"]),
+                         ("CONTINUE", "NOT_REFRESHED_CHILD_EXIT_0_NO_NEW_COMPLETE_FILE_WITH_DATED_PRIOR", False, "CARRIED_FORWARD_PRIOR_NOT_REFRESHED"))
+        self.assertEqual((r["new_complete_files"], r["refresh"]["refreshed"], r["refresh"]["stations"]["refreshed"]), ([], False, []))
+        self.assertEqual((_sha(prior), prior.stat().st_mtime_ns, self.selectable()), (sha, mtime_ns, [PRIOR_NAME]))
+
+    def test_a_real_refresh_names_its_stations(self):
+        self.put_prior()
+        status, r = self.run_bounded("ok_complete", grandchild=False)
+        c = r["continuation"]
+        self.assertEqual((status, c["class"], c["refreshed"], c["calibration_basis"]), (0, "COMPLETED_REFRESHED_WITH_DATED_PRIOR", True, "NEW_COMPLETE_FILE_WRITTEN"))
+        self.assertEqual((r["refresh"]["refreshed"], r["refresh"]["new_complete_files"]), (True, [NEW_NAME]))
+        self.assertTrue(r["refresh"]["stations"]["refreshed"])
+        self.assertTrue(all(x["disposition"] == "RECALIBRATED" and x["file"] == NEW_NAME for x in r["refresh"]["stations"]["refreshed"]))
+        self.assertTrue(all(x["disposition"] != "RECALIBRATED" for x in r["refresh"]["stations"]["carried_forward_or_unavailable"]))
+
+    def test_start_failure_with_a_possibly_live_child_is_a_halt(self):
+        """codex c2562ad2f ruling 2: 123 continues only for a CONFIRMED non-start."""
+        self.put_prior()
+
+        class Group:
+            method = "STAND_IN"
+
+            def start(self, argv, cwd):
+                raise W.NotStarted("resume failed and the kill could not be confirmed", no_live_child=False)
+
+            def close(self):
+                pass
+
+        with mock.patch.object(W, "_group", return_value=Group()):
+            status, r = W.run_bounded(self.argv("ok_complete", grandchild=False), BUDGET, self.bdir, lambda: NOW, scored_day="2026-12-18")
+        self.assertEqual((status, r["outcome"], r["no_live_child_confirmed"]), (W.EXIT_NOT_STARTED, "NOT_STARTED", False))
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]), ("HALT", "TREE_NOT_CONFIRMED_GONE"))
 
     def test_failed_in_time_passes_its_status_through(self):
         prior = self.put_prior()
@@ -317,7 +359,7 @@ class OrdinaryEndings(Base):
         status, r = self.run_bounded("fail", grandchild=False)
         self.assertEqual((status, r["outcome"]), (3, "CHILD_EXITED"))
         self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
-                         ("CONTINUE", "CHILD_FAILED_IN_TIME_WITH_DATED_PRIOR"))
+                         ("CONTINUE", "CHILD_FAILED_IN_TIME_NOT_REFRESHED_WITH_DATED_PRIOR"))
         self.assertEqual(self.selectable(), [PRIOR_NAME])
         self.assertEqual(_sha(prior), sha)
 
@@ -349,7 +391,7 @@ class OrdinaryEndings(Base):
         self.assertEqual(status, 0)
         self.assertEqual(r["prior"]["in_force_for_scored_day"]["name"], NEW_NAME)
         self.assertIs(r["continuation"]["checks"]["effective_baseline_unchanged"], False)
-        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]), ("CONTINUE", "COMPLETED_WITH_DATED_PRIOR"))
+        self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]), ("CONTINUE", "COMPLETED_REFRESHED_WITH_DATED_PRIOR"))
 
     def test_changed_modification_time_alone_is_a_halt(self):
         prior = self.put_prior()
@@ -387,7 +429,7 @@ class OrdinaryEndings(Base):
         self.assertEqual(self.selectable(), [PRIOR_NAME])
         self.assertEqual((_sha(prior), prior.stat().st_mtime_ns), (sha, mtime_ns))
         self.assertEqual((r["continuation"]["decision"], r["continuation"]["class"]),
-                         ("CONTINUE", "NOT_STARTED_KILL_GROUP_UNAVAILABLE_WITH_DATED_PRIOR"))
+                         ("CONTINUE", "NOT_STARTED_NO_LIVE_CHILD_NOT_REFRESHED_WITH_DATED_PRIOR"))
 
     def test_budget_must_be_positive(self):
         for bad in (0, -1, None, "5"):
@@ -401,33 +443,59 @@ class Classification(unittest.TestCase):
     P = (PRIOR_NAME, "aa")
     N = (NEW_NAME, "bb")
 
-    def decide(self, outcome, child, reaped, records, before, after):
-        c = W.classify(outcome, child, reaped, records, before, after)
+    def decide(self, outcome, child, reaped, records, before, after, no_live_child=None):
+        c = W.classify(outcome, child, reaped, records, before, after, no_live_child=no_live_child)
         return c["decision"], c["class"]
+
+    def test_refreshed_and_basis_are_never_a_success_claim_without_new_output(self):
+        U, P, N = self.U, self.P, self.N
+        newc = dict(name=NEW_NAME, state="NEW_COMPLETE")
+        c = W.classify("CHILD_EXITED", 0, True, [U, newc], P, P)
+        self.assertEqual((c["refreshed"], c["calibration_basis"]), (True, "NEW_COMPLETE_FILE_WRITTEN"))
+        for args, basis in [(("CHILD_EXITED", 0, True, [U], P, P), "CARRIED_FORWARD_PRIOR_NOT_REFRESHED"),
+                            (("CHILD_EXITED", 3, True, [U], P, P), "CARRIED_FORWARD_PRIOR_NOT_REFRESHED"),
+                            (("BUDGET_REACHED", None, True, [U], P, P), "CARRIED_FORWARD_PRIOR_NOT_REFRESHED"),
+                            (("BUDGET_REACHED", None, True, [], None, None), "DEGRADED_NO_DATED_PRIOR_NOT_CALIBRATED"),
+                            (("CHILD_EXITED", 0, True, [], None, None), "DEGRADED_NO_DATED_PRIOR_NOT_CALIBRATED")]:
+            with self.subTest(args=args[:3], basis=basis):
+                c = W.classify(*args)
+                self.assertEqual((c["decision"], c["refreshed"], c["calibration_basis"]), ("CONTINUE", False, basis))
+        # a HALT never carries refreshed=True, even when a new complete file exists
+        c = W.classify("CHILD_EXITED", 0, False, [U, newc], P, P)
+        self.assertEqual((c["decision"], c["refreshed"]), ("HALT", False))
 
     def test_table(self):
         U, P, N = self.U, self.P, self.N
         newc = dict(name=NEW_NAME, state="NEW_COMPLETE")
         rows = [
-            (("BUDGET_REACHED", None, True, [U], P, P), ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_WITH_DATED_PRIOR")),
-            (("BUDGET_REACHED", None, True, [], None, None), ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NO_DATED_PRIOR")),
+            (("BUDGET_REACHED", None, True, [U], P, P), ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NOT_REFRESHED_WITH_DATED_PRIOR")),
+            (("BUDGET_REACHED", None, True, [], None, None), ("CONTINUE", "BUDGET_REACHED_TREE_REAPED_NOT_REFRESHED_NO_DATED_PRIOR")),
             (("BUDGET_REACHED", None, False, [U], P, P), ("HALT", "TREE_NOT_CONFIRMED_GONE")),
             (("BUDGET_REACHED", None, None, [U], P, P), ("HALT", "TREE_NOT_CONFIRMED_GONE")),
             (("BUDGET_REACHED", None, True, [U, newc], P, N), ("HALT", "EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION")),
-            (("CHILD_EXITED", 0, True, [U, newc], P, N), ("CONTINUE", "COMPLETED_WITH_DATED_PRIOR")),
+            (("CHILD_EXITED", 0, True, [U, newc], P, N), ("CONTINUE", "COMPLETED_REFRESHED_WITH_DATED_PRIOR")),
             (("CHILD_EXITED", 0, True, [U], P, N), ("HALT", "EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION")),
             (("CHILD_EXITED", 3, True, [U, newc], P, N), ("HALT", "EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION")),
-            (("CHILD_EXITED", 3, True, [U], P, P), ("CONTINUE", "CHILD_FAILED_IN_TIME_WITH_DATED_PRIOR")),
+            (("CHILD_EXITED", 3, True, [U], P, P), ("CONTINUE", "CHILD_FAILED_IN_TIME_NOT_REFRESHED_WITH_DATED_PRIOR")),
             (("CHILD_EXITED", 0, False, [U], P, P), ("HALT", "TREE_NOT_CONFIRMED_GONE")),
             (("CHILD_EXITED", 0, True, [dict(name=PRIOR_NAME, state="PRIOR_FILE_CHANGED")], P, P), ("HALT", "PREEXISTING_FILE_CHANGED_OR_MISSING")),
             (("CHILD_EXITED", 0, True, [dict(name=PRIOR_NAME, state="PRIOR_FILE_MISSING")], P, None), ("HALT", "PREEXISTING_FILE_CHANGED_OR_MISSING")),
             (("CHILD_EXITED", 0, True, [dict(U, mtime_unchanged=False)], P, P), ("HALT", "PREEXISTING_FILE_MTIME_CHANGED")),
-            (("NOT_STARTED", None, None, [U], P, P), ("CONTINUE", "NOT_STARTED_KILL_GROUP_UNAVAILABLE_WITH_DATED_PRIOR")),
-            (("NOT_STARTED", None, None, [dict(U, mtime_unchanged=False)], P, P), ("HALT", "PREEXISTING_FILE_MTIME_CHANGED")),
+            (("NOT_STARTED", None, None, [U], P, P, True), ("CONTINUE", "NOT_STARTED_NO_LIVE_CHILD_NOT_REFRESHED_WITH_DATED_PRIOR")),
+            (("NOT_STARTED", None, None, [U], P, P, False), ("HALT", "TREE_NOT_CONFIRMED_GONE")),      # a child may be alive
+            (("NOT_STARTED", None, None, [U], P, P, None), ("HALT", "TREE_NOT_CONFIRMED_GONE")),       # not stated is not confirmed
+            (("NOT_STARTED", None, None, [dict(U, mtime_unchanged=False)], P, P, True), ("HALT", "PREEXISTING_FILE_MTIME_CHANGED")),
+            # r3 (codex c2562ad2f): a started child needs reaped is True; None used to pass for CHILD_EXITED
+            (("CHILD_EXITED", 0, None, [U], P, P), ("HALT", "TREE_NOT_CONFIRMED_GONE")),
+            (("CHILD_EXITED", 3, None, [U], P, P), ("HALT", "TREE_NOT_CONFIRMED_GONE")),
+            # r3: exit 0 with no new complete file is NOT a completed recalibration
+            (("CHILD_EXITED", 0, True, [U], P, P), ("CONTINUE", "NOT_REFRESHED_CHILD_EXIT_0_NO_NEW_COMPLETE_FILE_WITH_DATED_PRIOR")),
+            (("CHILD_EXITED", 0, True, [], None, None), ("CONTINUE", "NOT_REFRESHED_CHILD_EXIT_0_NO_NEW_COMPLETE_FILE_NO_DATED_PRIOR")),
+            (("CHILD_EXITED", 0, True, [U, newc], P, P), ("CONTINUE", "COMPLETED_REFRESHED_WITH_DATED_PRIOR")),
             (("SOMETHING_NEW", 0, True, [U], P, P), ("HALT", "TREE_NOT_CONFIRMED_GONE")),
         ]
         for args, want in rows:
-            with self.subTest(args=args[:3], after=args[5]):
+            with self.subTest(args=args[:3], after=args[5], no_live_child=args[6:]):
                 self.assertEqual(self.decide(*args), want)
 
 
@@ -526,7 +594,7 @@ class CallerGate(Base):
         prior = self.put_prior()
         sha, mtime_ns = _sha(prior), prior.stat().st_mtime_ns
         got = self.harness("real", "hang_truncated")
-        self.assert_reached(got, "exit 124, BUDGET_REACHED_TREE_REAPED_WITH_DATED_PRIOR")
+        self.assert_reached(got, "exit 124, BUDGET_REACHED_TREE_REAPED_NOT_REFRESHED_WITH_DATED_PRIOR")
         self.assert_tree_gone()
         self.assertEqual((_sha(prior), prior.stat().st_mtime_ns), (sha, mtime_ns))
         self.assertEqual(self.selectable(), [PRIOR_NAME])
@@ -545,14 +613,43 @@ class CallerGate(Base):
         self.assert_halted(got, "RECEIPT_SAYS_HALT:EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION")
         self.assertIn("exit 124", got[2])
 
+    def test_exit_0_without_new_output_reaches_scoring_but_is_reported_not_refreshed(self):
+        prior = self.put_prior()
+        sha, mtime_ns = _sha(prior), prior.stat().st_mtime_ns
+        got = self.harness("real", "ok_nothing", grandchild=False)
+        self.assert_reached(got, "NOT REFRESHED (exit 0, NOT_REFRESHED_CHILD_EXIT_0_NO_NEW_COMPLETE_FILE_WITH_DATED_PRIOR, basis CARRIED_FORWARD_PRIOR_NOT_REFRESHED)")
+        self.assertNotIn("completed and REFRESHED", got[2])
+        self.assertEqual((_sha(prior), prior.stat().st_mtime_ns, self.selectable()), (sha, mtime_ns, [PRIOR_NAME]))
+
+    def test_an_exit_0_receipt_that_does_not_say_refreshed_is_never_printed_as_a_success(self):
+        for name, cont in [("no refreshed field", {"decision": "CONTINUE", "class": "X"}), ("refreshed false", {"decision": "CONTINUE", "class": "X", "refreshed": False}),
+                           ("refreshed as text", {"decision": "CONTINUE", "class": "X", "refreshed": "true"})]:
+            with self.subTest(name):
+                t = json.dumps({"schema": "geospec.thd-recal-bounded.v3", "run_token": "@@TOKEN@@", "exit_status": 0, "continuation": cont})
+                got = self.harness("synthetic", template=t, synth_exit=0)
+                self.assert_reached(got, "NOT REFRESHED (exit 0, X")
+                self.assertNotIn("completed and REFRESHED", got[2])
+        t = json.dumps({"schema": "geospec.thd-recal-bounded.v3", "run_token": "@@TOKEN@@", "exit_status": 0,
+                        "continuation": {"decision": "CONTINUE", "class": "X", "refreshed": True}})
+        self.assert_reached(self.harness("synthetic", template=t, synth_exit=0), "completed and REFRESHED (X)")     # positive control
+        t = json.dumps({"schema": "geospec.thd-recal-bounded.v3", "run_token": "@@TOKEN@@", "exit_status": 124,
+                        "continuation": {"decision": "CONTINUE", "class": "X", "refreshed": True}})
+        got = self.harness("synthetic", template=t, synth_exit=124)                                                  # refreshed but nonzero exit
+        self.assert_reached(got, "NOT REFRESHED (exit 124, X")
+        self.assertNotIn("completed and REFRESHED", got[2])
+
+    def test_a_v2_receipt_is_refused(self):
+        t = self.GOOD.replace("geospec.thd-recal-bounded.v3", "geospec.thd-recal-bounded.v2")
+        self.assert_halted(self.harness("synthetic", template=t, synth_exit=124), "RECEIPT_SCHEMA_UNKNOWN")
+
     def test_completed_and_failed_in_time_reach_scoring(self):
         self.put_prior()
-        self.assert_reached(self.harness("real", "fail", grandchild=False), "exit 3, CHILD_FAILED_IN_TIME_WITH_DATED_PRIOR")
-        self.assert_reached(self.harness("real", "ok_complete", grandchild=False), "completed (COMPLETED_WITH_DATED_PRIOR)")
+        self.assert_reached(self.harness("real", "fail", grandchild=False), "exit 3, CHILD_FAILED_IN_TIME_NOT_REFRESHED_WITH_DATED_PRIOR")
+        self.assert_reached(self.harness("real", "ok_complete", grandchild=False), "completed and REFRESHED (COMPLETED_REFRESHED_WITH_DATED_PRIOR)")
 
     # ---- prepared receipts ----
-    GOOD = json.dumps({"schema": "geospec.thd-recal-bounded.v2", "run_token": "@@TOKEN@@", "exit_status": 124,
-                       "continuation": {"decision": "CONTINUE", "class": "BUDGET_REACHED_TREE_REAPED_WITH_DATED_PRIOR"}})
+    GOOD = json.dumps({"schema": "geospec.thd-recal-bounded.v3", "run_token": "@@TOKEN@@", "exit_status": 124,
+                       "continuation": {"decision": "CONTINUE", "class": "BUDGET_REACHED_TREE_REAPED_NOT_REFRESHED_WITH_DATED_PRIOR"}})
 
     def variant(self, **change):
         d = json.loads(self.GOOD)
@@ -587,7 +684,7 @@ class CallerGate(Base):
             ("another run's token", self.GOOD.replace("@@TOKEN@@", "0" * 32), 124, "RECEIPT_TOKEN_MISMATCH"),
             ("no token", self.variant(run_token=None), 124, "RECEIPT_TOKEN_MISMATCH"),
             ("exit status differs", self.variant(exit_status=0), 124, "RECEIPT_EXIT_STATUS_MISMATCH"),
-            ("says 0, script saw 0, but no decision", json.dumps({"schema": "geospec.thd-recal-bounded.v2", "run_token": "@@TOKEN@@", "exit_status": 0}), 0, "RECEIPT_SAYS_HALT"),
+            ("says 0, script saw 0, but no decision", json.dumps({"schema": "geospec.thd-recal-bounded.v3", "run_token": "@@TOKEN@@", "exit_status": 0}), 0, "RECEIPT_SAYS_HALT"),
             ("old schema", self.variant(schema="geospec.thd-recal-bounded.v1"), 124, "RECEIPT_SCHEMA_UNKNOWN"),
             ("decision in the wrong case", self.variant(decision="continue"), 124, "RECEIPT_SAYS_HALT"),
             ("decision HALT", self.variant(decision="HALT"), 124, "RECEIPT_SAYS_HALT"),
@@ -697,6 +794,34 @@ class WriterIsAtomic(unittest.TestCase):
         self.assertEqual(len(W.leftovers(self.tmp)), 1)
         self.assertEqual(_sha(prior), sha)
         self.assertEqual(SB.baseline_as_of("TUC", "IU", "2026-12-20", bdir=self.tmp).mean_thd, 0.371)
+
+
+class RecalCliStatus(unittest.TestCase):
+    """codex c2562ad2f item 2, at the child: the REAL `run_thd_recal` entry, with only the station list stood in (empty,
+    so nothing is fetched). A forced run that writes nothing must not exit 0; a dry run and a cadence skip still do."""
+
+    def cli(self, argv, stub):
+        code = ("import sys\nsys.path.insert(0, %r)\nimport src.run_thd_recal as R\n%s\nsys.argv = ['run_thd_recal'] + %r\n"
+                "rc = R.main()\nsys.exit(0 if rc is None else rc)\n" % (str(HERE.parent), stub, argv))
+        return subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, text=True, cwd=str(HERE.parent), timeout=120)
+
+    def test_forced_run_with_no_station_calibrated_exits_not_refreshed(self):
+        out = self.cli(["--force"], "R._calibratable_stations = lambda: []")
+        self.assertEqual(out.returncode, 3, out.stderr[-600:])
+        self.assertIn("NOT writing", out.stderr)
+        self.assertIn("NOT REFRESHED", out.stderr)
+
+    def test_dry_run_and_cadence_skip_still_exit_zero(self):
+        out = self.cli(["--force", "--dry-run"], "R._calibratable_stations = lambda: []")
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        out = self.cli(["--if-due"], "R._calibratable_stations = lambda: []\nR._newest_baseline_age_days = lambda: 1")
+        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        self.assertIn("skipped", out.stderr)
+
+    def test_entry_point_passes_the_status_to_the_process(self):
+        text = (HERE / "run_thd_recal.py").read_text(encoding="utf-8")
+        self.assertIn("sys.exit(main())", text)
+        self.assertNotIn("\n    main()\n", text)
 
 
 class DailyScriptCallsTheBoundedStep(unittest.TestCase):

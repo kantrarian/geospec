@@ -52,7 +52,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-SCHEMA = "geospec.thd-recal-bounded.v2"
+SCHEMA = "geospec.thd-recal-bounded.v3"
 GLOB = "thd_baselines_*.json"
 PARTIAL_MARK = ".partial-"       # run_thd_recal writes `<final name>.partial-<pid>` and renames it when complete
 REJECT_MARK = ".rejected-"       # this wrapper's own rename of an incomplete selectable file
@@ -63,6 +63,14 @@ REAP_WAIT_SECONDS = 20.0
 # ----------------------------------------------------------------------------------------------------------------
 # kill group
 # ----------------------------------------------------------------------------------------------------------------
+class NotStarted(OSError):
+    """The child did not start running. `no_live_child` is True only when that is confirmed."""
+
+    def __init__(self, message, no_live_child):
+        super().__init__(message)
+        self.no_live_child = bool(no_live_child)
+
+
 class _WindowsJob:
     """A job object holding the child and everything it starts. The child is created suspended, assigned, then
     resumed, so no descendant can be created outside the job."""
@@ -119,14 +127,26 @@ class _WindowsJob:
             raise OSError("SetInformationJobObject failed: %d" % ctypes.get_last_error())
 
     def start(self, argv, cwd):
+        """Start the child inside the job. Every failure raises NotStarted with `no_live_child` saying whether the
+        absence of a live child was CONFIRMED (never created, or killed and waited for while still suspended)."""
         ctypes = self.ct
-        proc = subprocess.Popen(argv, cwd=cwd, creationflags=0x00000004)   # CREATE_SUSPENDED
-        if not self.k.AssignProcessToJobObject(self.job, int(proc._handle)):
-            err = ctypes.get_last_error()
-            proc.kill()
-            proc.wait()
-            raise OSError("AssignProcessToJobObject failed: %d" % err)
-        self._resume(proc.pid)
+        try:
+            proc = subprocess.Popen(argv, cwd=cwd, creationflags=0x00000004)   # CREATE_SUSPENDED
+        except OSError as exc:
+            raise NotStarted("Popen failed: %s" % exc, no_live_child=True) from None
+        try:
+            if not self.k.AssignProcessToJobObject(self.job, int(proc._handle)):
+                raise OSError("AssignProcessToJobObject failed: %d" % ctypes.get_last_error())
+            self._resume(proc.pid)
+        except OSError as exc:
+            gone = False
+            try:
+                proc.kill()
+                proc.wait(timeout=10)
+                gone = proc.returncode is not None
+            except Exception:   # noqa: BLE001 -- not confirmed gone is the answer
+                gone = False
+            raise NotStarted(str(exc), no_live_child=gone) from None
         return proc
 
     def _resume(self, pid):
@@ -193,7 +213,10 @@ class _PosixGroup:
         self.pgid = None
 
     def start(self, argv, cwd):
-        proc = subprocess.Popen(argv, cwd=cwd, start_new_session=True)
+        try:
+            proc = subprocess.Popen(argv, cwd=cwd, start_new_session=True)
+        except OSError as exc:
+            raise NotStarted("Popen failed: %s" % exc, no_live_child=True) from None
         self.pgid = proc.pid
         return proc
 
@@ -377,6 +400,27 @@ def reconcile(bdir, before, stamp):
 # ----------------------------------------------------------------------------------------------------------------
 # run
 # ----------------------------------------------------------------------------------------------------------------
+def refresh_report(bdir, records, continuation):
+    """What was refreshed and what was carried forward, station by station, read from the new complete file's own
+    `_recal_attempts` (RECALIBRATED = refreshed in this run; any other disposition = carried forward or unavailable).
+    When nothing was refreshed, no station was: the list is empty and the prior stays in force."""
+    new_complete = [r["name"] for r in records if r["state"] == "NEW_COMPLETE"]
+    stations = dict(refreshed=[], carried_forward_or_unavailable=[])
+    if continuation.get("refreshed"):
+        for name in new_complete:
+            try:
+                with open(os.path.join(bdir, name), "rb") as fh:
+                    attempts = json.loads(fh.read()).get("_recal_attempts") or []
+            except Exception:   # noqa: BLE001 -- the file was judged complete a moment ago; report what can be read
+                attempts = []
+            for a in attempts:
+                if isinstance(a, dict):
+                    key = "refreshed" if a.get("disposition") == "RECALIBRATED" else "carried_forward_or_unavailable"
+                    stations[key].append(dict(file=name, station=a.get("station"), disposition=a.get("disposition")))
+    return dict(refreshed=bool(continuation.get("refreshed")), new_complete_files=new_complete,
+                calibration_basis=continuation.get("calibration_basis"), stations=stations)
+
+
 def _effective(report):
     """The identity of the baseline a run would use: the scored-day selection when a scored day was given, else the
     newest complete file. (name, sha256) or None."""
@@ -386,18 +430,27 @@ def _effective(report):
     return (pick["name"], pick["sha256"])
 
 
-def classify(outcome, child_status, reaped, records, before_effective, after_effective):
+def classify(outcome, child_status, reaped, records, before_effective, after_effective, no_live_child=None):
     """The continuation decision. Pure: every input is in the receipt, so a reader can recompute it.
 
-    Returns dict(decision, class, checks, reasons). Anything not explicitly classified safe is HALT."""
+    Returns dict(decision, class, checks, reasons, refreshed, calibration_basis). Anything not explicitly classified
+    safe is HALT. r3 (codex c2562ad2f):
+      * a STARTED child (it exited, or the budget was reached) is safe only with reaped is True -- None is not enough;
+      * NOT_STARTED is safe only with no_live_child is True (never created, or killed and waited for);
+      * `refreshed` is True ONLY when the child exited 0 AND at least one new complete baseline file exists. An exit 0
+        with no new complete file is NOT_REFRESHED: the run goes on, on the unchanged prior, and nothing may call it
+        a completed recalibration;
+      * with no dated prior the run goes on only on the runner's existing guarded fallback, and the basis says
+        DEGRADED: it is never called calibrated."""
     pre = [r for r in records if r["state"] in ("UNCHANGED", "PRIOR_FILE_CHANGED", "PRIOR_FILE_MISSING")]
     bytes_ok = all(r["state"] == "UNCHANGED" for r in pre)
     mtime_ok = all(r.get("mtime_unchanged") is True for r in pre if r["state"] == "UNCHANGED")
     new_complete = [r["name"] for r in records if r["state"] == "NEW_COMPLETE"]
-    tree_ok = (outcome == "NOT_STARTED") or (reaped is not False and outcome in ("CHILD_EXITED", "BUDGET_REACHED")
-                                             and (outcome != "BUDGET_REACHED" or reaped is True))
+    tree_ok = ((outcome == "NOT_STARTED" and no_live_child is True)
+               or (outcome in ("CHILD_EXITED", "BUDGET_REACHED") and reaped is True))
     same_effective = before_effective == after_effective
-    completed = outcome == "CHILD_EXITED" and child_status == 0
+    exited_ok = outcome == "CHILD_EXITED" and child_status == 0
+    completed = exited_ok and bool(new_complete)        # a success claim needs actual complete new output
     # a completed recalibration may change the effective baseline, but only to a file it has just written whole
     effective_ok = same_effective or (completed and after_effective is not None and after_effective[0] in new_complete)
     checks = dict(tree_confirmed_gone=bool(tree_ok), preexisting_bytes_unchanged=bool(bytes_ok),
@@ -412,20 +465,26 @@ def classify(outcome, child_status, reaped, records, before_effective, after_eff
         reasons.append("PREEXISTING_FILE_MTIME_CHANGED")
     if not effective_ok:
         reasons.append("EFFECTIVE_BASELINE_CHANGED_WITHOUT_A_COMPLETED_RECALIBRATION")
+    basis = ("NEW_COMPLETE_FILE_WRITTEN" if completed else
+             "CARRIED_FORWARD_PRIOR_NOT_REFRESHED" if after_effective is not None else "DEGRADED_NO_DATED_PRIOR_NOT_CALIBRATED")
+    extra = dict(refreshed=bool(completed), calibration_basis=basis)
     if reasons:
-        return dict(decision="HALT", checks=checks, reasons=reasons, **{"class": reasons[0]})
+        return dict(decision="HALT", checks=checks, reasons=reasons, **{"class": reasons[0]}, **dict(extra, refreshed=False))
     prior = "WITH_DATED_PRIOR" if after_effective is not None else "NO_DATED_PRIOR"
     if outcome == "NOT_STARTED":
-        cls = "NOT_STARTED_KILL_GROUP_UNAVAILABLE_" + prior
+        cls = "NOT_STARTED_NO_LIVE_CHILD_NOT_REFRESHED_" + prior
     elif outcome == "BUDGET_REACHED":
-        cls = "BUDGET_REACHED_TREE_REAPED_" + prior
+        cls = "BUDGET_REACHED_TREE_REAPED_NOT_REFRESHED_" + prior
     elif completed:
-        cls = "COMPLETED_" + prior
+        cls = "COMPLETED_REFRESHED_" + prior
+    elif exited_ok:
+        cls = "NOT_REFRESHED_CHILD_EXIT_0_NO_NEW_COMPLETE_FILE_" + prior
     elif outcome == "CHILD_EXITED":
-        cls = "CHILD_FAILED_IN_TIME_" + prior
+        cls = "CHILD_FAILED_IN_TIME_NOT_REFRESHED_" + prior
     else:   # an outcome this function does not know is never safe
-        return dict(decision="HALT", checks=checks, reasons=["UNCLASSIFIED_OUTCOME"], **{"class": "UNCLASSIFIED_OUTCOME"})
-    return dict(decision="CONTINUE", checks=checks, reasons=[], **{"class": cls})
+        return dict(decision="HALT", checks=checks, reasons=["UNCLASSIFIED_OUTCOME"], **{"class": "UNCLASSIFIED_OUTCOME"},
+                    **dict(extra, refreshed=False))
+    return dict(decision="CONTINUE", checks=checks, reasons=[], **{"class": cls}, **extra)
 
 
 def run_bounded(child_argv, budget_seconds, bdir, now_utc_fn, scored_day=None, cwd=None,
@@ -440,15 +499,16 @@ def run_bounded(child_argv, budget_seconds, bdir, now_utc_fn, scored_day=None, c
     t0 = monotonic()
     outcome, child_status, reaped = None, None, None
     active_at_budget = total_processes = None
-    method, not_started_reason = None, None
+    method, not_started_reason, no_live_child = None, None, None
     group = proc = None
     try:
         group = _group()
         method = group.method
         proc = group.start(list(child_argv), cwd)
     except OSError as exc:
-        # nothing ran: _WindowsJob.start kills a child it could not assign while it is still suspended
+        # no kill group (nothing was created), or start() refused: only NotStarted can confirm no child is alive
         outcome, not_started_reason = "NOT_STARTED", "%s: %s" % (type(exc).__name__, exc)
+        no_live_child = True if group is None else bool(getattr(exc, "no_live_child", False))
         if group is not None:
             group.close()
             group = None
@@ -494,7 +554,8 @@ def run_bounded(child_argv, budget_seconds, bdir, now_utc_fn, scored_day=None, c
     records, prior_changed = reconcile(bdir, before, ended_utc.strftime("%Y%m%dT%H%M%SZ"))
     mtime_changed = any(r["state"] == "UNCHANGED" and r.get("mtime_unchanged") is not True for r in records)
     prior_after = prior_report(bdir, ended_utc, scored_day)
-    continuation = classify(outcome, child_status, reaped, records, _effective(prior_before), _effective(prior_after))
+    continuation = classify(outcome, child_status, reaped, records, _effective(prior_before), _effective(prior_after),
+                            no_live_child=no_live_child)
     if prior_changed or mtime_changed:
         status = EXIT_PRIOR_CHANGED
     elif outcome == "NOT_STARTED":
@@ -511,8 +572,9 @@ def run_bounded(child_argv, budget_seconds, bdir, now_utc_fn, scored_day=None, c
         schema=SCHEMA, run_token=run_token, child_argv=list(child_argv), budget_seconds=budget_seconds,
         elapsed_seconds=elapsed,
         started_utc=started_utc.strftime("%Y-%m-%dT%H:%M:%SZ"), ended_utc=ended_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        outcome=outcome, not_started_reason=not_started_reason, child_exit_status=child_status, exit_status=status,
-        continuation=continuation,
+        outcome=outcome, not_started_reason=not_started_reason, no_live_child_confirmed=no_live_child,
+        child_exit_status=child_status, exit_status=status,
+        continuation=continuation, refresh=refresh_report(bdir, records, continuation),
         kill_group=dict(method=method, active_processes_when_ended=active_at_budget,
                         total_processes_ever=total_processes, tree_reaped=reaped),
         baseline_files=records, prior_file_changed=bool(prior_changed or mtime_changed),

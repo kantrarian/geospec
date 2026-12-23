@@ -797,25 +797,37 @@ class WriterIsAtomic(unittest.TestCase):
 
 
 class RecalCliStatus(unittest.TestCase):
-    """codex c2562ad2f item 2, at the child: the REAL `run_thd_recal` entry, with only the station list stood in (empty,
-    so nothing is fetched). A forced run that writes nothing must not exit 0; a dry run and a cadence skip still do."""
+    """codex c2562ad2f item 2, at the child: the REAL `run_thd_recal` entry. Only the per-station calibration is stood in
+    (it returns no baseline, as a provider outage does) and the baseline directory is a temporary one, so nothing is
+    fetched, no scientific package is needed, and no real baseline is touched. A forced run that writes nothing must
+    not exit 0; a dry run and a cadence skip still do."""
 
-    def cli(self, argv, stub):
-        code = ("import sys\nsys.path.insert(0, %r)\nimport src.run_thd_recal as R\n%s\nsys.argv = ['run_thd_recal'] + %r\n"
-                "rc = R.main()\nsys.exit(0 if rc is None else rc)\n" % (str(HERE.parent), stub, argv))
-        return subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, text=True, cwd=str(HERE.parent), timeout=120)
+    STUB = ("import types\n"
+            "fake = types.ModuleType('calibrate_thd_baselines')\n"
+            "fake.calibrate_station = lambda **kw: dict(mean_thd=None, error='offline-empty')\n"
+            "sys.modules[fake.__name__] = fake\n")
+
+    def cli(self, argv, extra=""):
+        tmp = tempfile.mkdtemp(prefix="thdcli-")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        code = ("import sys\n" + self.STUB + "sys.path.insert(0, %r)\nimport run_thd_recal as R\nfrom pathlib import Path\n"
+                "R.BASELINE_DIR = Path(%r)\n%s\nsys.argv = ['run_thd_recal'] + %r\nrc = R.main()\nsys.exit(0 if rc is None else rc)\n"
+                % (str(HERE), tmp, extra, argv))
+        out = subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, text=True, cwd=str(HERE.parent), timeout=120)
+        return out, sorted(os.listdir(tmp))
 
     def test_forced_run_with_no_station_calibrated_exits_not_refreshed(self):
-        out = self.cli(["--force"], "R._calibratable_stations = lambda: []")
+        out, files = self.cli(["--force", "--stations", "IU.TUC"])
         self.assertEqual(out.returncode, 3, out.stderr[-600:])
         self.assertIn("NOT writing", out.stderr)
         self.assertIn("NOT REFRESHED", out.stderr)
+        self.assertEqual(files, [])
 
     def test_dry_run_and_cadence_skip_still_exit_zero(self):
-        out = self.cli(["--force", "--dry-run"], "R._calibratable_stations = lambda: []")
-        self.assertEqual(out.returncode, 0, out.stderr[-600:])
-        out = self.cli(["--if-due"], "R._calibratable_stations = lambda: []\nR._newest_baseline_age_days = lambda: 1")
-        self.assertEqual(out.returncode, 0, out.stderr[-600:])
+        out, files = self.cli(["--force", "--dry-run", "--stations", "IU.TUC"])
+        self.assertEqual((out.returncode, files), (0, []), out.stderr[-600:])
+        out, files = self.cli(["--if-due", "--stations", "IU.TUC"], "R._newest_baseline_age_days = lambda: 1")
+        self.assertEqual((out.returncode, files), (0, []), out.stderr[-600:])
         self.assertIn("skipped", out.stderr)
 
     def test_entry_point_passes_the_status_to_the_process(self):

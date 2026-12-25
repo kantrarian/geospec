@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "earthquake_events": {
     "anchorage": {
       "bounds": {
@@ -77,7 +77,7 @@
         "time": "2026-12-02T05:09:15.116000",
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026xvdqji"
       },
-      "last_updated": "2026-12-24T12:35:10.906659",
+      "last_updated": "2026-12-25T12:27:25.037564",
       "m65_plus_events": [],
       "most_recent_event": {
         "depth_km": 51.7,
@@ -102,7 +102,7 @@
       "event_count": 0,
       "events": [],
       "largest_event": null,
-      "last_updated": "2026-12-24T12:35:10.220001",
+      "last_updated": "2026-12-25T12:27:24.377970",
       "m65_plus_events": [],
       "most_recent_event": null,
       "region": "campi_flegrei"
@@ -183,7 +183,7 @@
         "time": "2026-11-12T08:17:28.248000",
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000txrk"
       },
-      "last_updated": "2026-12-24T12:35:08.887878",
+      "last_updated": "2026-12-25T12:27:23.003083",
       "m65_plus_events": [],
       "most_recent_event": {
         "depth_km": 10,
@@ -274,7 +274,7 @@
         "time": "2026-10-23T20:58:01.497000",
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4gs"
       },
-      "last_updated": "2026-12-24T12:35:11.565632",
+      "last_updated": "2026-12-25T12:27:25.703908",
       "m65_plus_events": [],
       "most_recent_event": {
         "depth_km": 10,
@@ -299,7 +299,7 @@
       "event_count": 0,
       "events": [],
       "largest_event": null,
-      "last_updated": "2026-12-24T12:35:09.575639",
+      "last_updated": "2026-12-25T12:27:23.708342",
       "m65_plus_events": [],
       "most_recent_event": null,
       "region": "istanbul_marmara"
@@ -347,7 +347,7 @@
         "time": "2026-11-29T04:59:50.328000",
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue9g"
       },
-      "last_updated": "2026-12-24T12:35:10.464470",
+      "last_updated": "2026-12-25T12:27:24.788438",
       "m65_plus_events": [],
       "most_recent_event": {
         "depth_km": 82.215,
@@ -369,7 +369,7 @@
         "minlat": 31.5,
         "minlon": 129.5
       },
-      "event_count": 5,
+      "event_count": 4,
       "events": [
         {
           "depth_km": 10,
@@ -414,17 +414,6 @@
           "place": "46 km ESE of Miyazaki, Japan",
           "time": "2026-10-24T23:59:37.247000",
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000u4qq"
-        },
-        {
-          "depth_km": 10,
-          "event_id": "us6000txqv",
-          "latitude": 32.7176,
-          "longitude": 130.7194,
-          "mag_type": "mwr",
-          "magnitude": 4.4,
-          "place": "6 km NE of Uto, Japan",
-          "time": "2026-09-26T01:31:19.634000",
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000txqv"
         }
       ],
       "largest_event": {
@@ -438,7 +427,7 @@
         "time": "2026-11-18T17:22:23.507000",
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000tz1n"
       },
-      "last_updated": "2026-12-24T12:35:11.312925",
+      "last_updated": "2026-12-25T12:27:25.284316",
       "m65_plus_events": [],
       "most_recent_event": {
         "depth_km": 10,
@@ -529,7 +518,7 @@
         "time": "2026-12-24T07:03:57.071000",
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8a6"
       },
-      "last_updated": "2026-12-24T12:35:11.813959",
+      "last_updated": "2026-12-25T12:27:26.120684",
       "m65_plus_events": [],
       "most_recent_event": {
         "depth_km": 10,
@@ -554,7 +543,7 @@
       "event_count": 0,
       "events": [],
       "largest_event": null,
-      "last_updated": "2026-12-24T12:35:08.626518",
+      "last_updated": "2026-12-25T12:27:22.754939",
       "m65_plus_events": [],
       "most_recent_event": null,
       "region": "norcal_hayward"
@@ -569,7 +558,7 @@
       "event_count": 0,
       "events": [],
       "largest_event": null,
-      "last_updated": "2026-12-24T12:35:07.680995",
+      "last_updated": "2026-12-25T12:27:21.582096",
       "m65_plus_events": [],
       "most_recent_event": null,
       "region": "ridgecrest"
@@ -584,7 +573,7 @@
       "event_count": 0,
       "events": [],
       "largest_event": null,
-      "last_updated": "2026-12-24T12:35:08.375279",
+      "last_updated": "2026-12-25T12:27:22.471856",
       "m65_plus_events": [],
       "most_recent_event": null,
       "region": "socal_saf_coachella"
@@ -599,7 +588,7 @@
       "event_count": 0,
       "events": [],
       "largest_event": null,
-      "last_updated": "2026-12-24T12:35:08.107630",
+      "last_updated": "2026-12-25T12:27:22.009877",
       "m65_plus_events": [],
       "most_recent_event": null,
       "region": "socal_saf_mojave"
@@ -611,8 +600,19 @@
         "minlat": 34.5,
         "minlon": 138.5
       },
-      "event_count": 24,
+      "event_count": 25,
       "events": [
+        {
+          "depth_km": 106.938,
+          "event_id": "us7000u8dl",
+          "latitude": 35.4465,
+          "longitude": 139.4503,
+          "mag_type": "mb",
+          "magnitude": 4.8,
+          "place": "2 km S of Yamato, Japan",
+          "time": "2026-12-24T23:00:23.005000",
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8dl"
+        },
         {
           "depth_km": 42.351,
           "event_id": "us7000u89g",
@@ -656,17 +656,6 @@
           "place": "2 km WNW of Hasaki, Japan",
           "time": "2026-11-12T13:27:18.232000",
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000txsr"
-        },
-        {
-          "depth_km": 28,
-          "event_id": "us7000twrq",
-          "latitude": 36.2184,
-          "longitude": 141.4515,
-          "mag_type": "mww",
-          "magnitude": 5.5,
-          "place": "77 km NE of Hasaki, Japan",
-          "time": "2026-11-07T11:07:42.734000",
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000twrq"
         }
       ],
       "largest_event": {
@@ -680,18 +669,18 @@
         "time": "2026-11-07T11:07:42.734000",
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000twrq"
       },
-      "last_updated": "2026-12-24T12:35:09.347452",
+      "last_updated": "2026-12-25T12:27:23.265306",
       "m65_plus_events": [],
       "most_recent_event": {
-        "depth_km": 42.351,
-        "event_id": "us7000u89g",
-        "latitude": 34.6553,
-        "longitude": 141.0788,
+        "depth_km": 106.938,
+        "event_id": "us7000u8dl",
+        "latitude": 35.4465,
+        "longitude": 139.4503,
         "mag_type": "mb",
-        "magnitude": 5.1,
-        "place": "88 km SE of Shinmachi, Japan",
-        "time": "2026-12-24T04:06:29.632000",
-        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u89g"
+        "magnitude": 4.8,
+        "place": "2 km S of Yamato, Japan",
+        "time": "2026-12-24T23:00:23.005000",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8dl"
       },
       "region": "tokyo_kanto"
     },
@@ -771,7 +760,7 @@
         "time": "2026-10-04T11:43:22.802000",
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000tzip"
       },
-      "last_updated": "2026-12-24T12:35:09.819573",
+      "last_updated": "2026-12-25T12:27:24.133815",
       "m65_plus_events": [],
       "most_recent_event": {
         "depth_km": 10,
@@ -790,7 +779,7 @@
   "regions": {
     "anchorage": {
       "agreement": "single_method",
-      "combined_risk": 0.034396299604115464,
+      "combined_risk": 0.0359049216541948,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -899,7 +888,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "CALIBRATED: n=91, window 2026-08-14..2026-11-12, end 40 d before the scored day",
+            "reason": "CALIBRATED: n=91, window 2026-08-14..2026-11-12, end 41 d before the scored day",
             "rule_version": "calibration-eligibility-v3",
             "status": "calibrated"
           },
@@ -907,12 +896,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=IU.COLA, THD=0.1575, z=-0.52, baseline_mean=0.2433, baseline_std=0.1650, n=91, rate=40Hz",
-          "raw_secondary": 29177.8828034651,
-          "raw_value": 0.1574604435055065,
-          "risk_score": 0.034396299604115464,
+          "notes": "sta=IU.COLA, THD=0.1658, z=-0.47, baseline_mean=0.2433, baseline_std=0.1650, n=91, rate=40Hz",
+          "raw_secondary": 25671.520818999306,
+          "raw_value": 0.16575962484000129,
+          "risk_score": 0.0359049216541948,
           "sample_rate_hz": 40.0,
-          "z_score": -0.5201233465294846
+          "z_score": -0.4698359448601733
         }
       },
       "confidence": 0.5,
@@ -922,7 +911,7 @@
         "segments_defined": 1,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -988,7 +977,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -998,7 +987,7 @@
               "basis": "RETAINED_THD_TRACE_EPOCH",
               "blocking": [],
               "epochs": [
-                "2026-12-21T23:59:59.994538"
+                "2026-12-22T23:59:59.994538"
               ],
               "observation_updates": 1,
               "report_days": 1,
@@ -1015,14 +1004,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "anchorage",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -1046,22 +1035,22 @@
                   "nonfinite_or_masked_handling": "NONE",
                   "nonfinite_or_masked_seconds": 0.0,
                   "overlap_resolution": "MERGE_METHOD_1_LATER_TRACE_KEPT_UNCHANGED",
-                  "overlap_seconds": 6.105461,
+                  "overlap_seconds": 4.430462,
                   "overlaps": 1,
                   "requested_seconds": 90000.0,
                   "sample_period_seconds": 0.025,
                   "status": "FULL"
                 },
                 "epoch": [
-                  "2026-12-20T23:00:00.019538Z",
-                  "2026-12-21T23:59:59.994538Z"
+                  "2026-12-21T23:00:00.019538Z",
+                  "2026-12-22T23:59:59.994538Z"
                 ],
                 "location": "00",
                 "n_samples": 3600000,
                 "nslc_requested": "IU.COLA.00.BHZ",
                 "outcome": "DATA_RETURNED",
                 "provider": "IRIS",
-                "raw_samples_sha256": "cfc4e47869a42f20fe92dbd2ade82fc76b344c021a073b60f25e236860c5b9c5",
+                "raw_samples_sha256": "cbc454b68999b066699ae9df9ce4f2f55e9c4a5ab5721c62f8fcec6faf006e5e",
                 "reason": null,
                 "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
                 "response_epoch": {
@@ -1082,12 +1071,12 @@
                 "traces_before_merge": 2,
                 "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=IU.COLA, THD=0.1575, z=-0.52, baseline_mean=0.2433, baseline_std=0.1650, n=91, rate=40Hz",
+            "reason": "sta=IU.COLA, THD=0.1658, z=-0.47, baseline_mean=0.2433, baseline_std=0.1650, n=91, rate=40Hz",
             "role": "CONFIGURED_PRIMARY",
             "selected": true,
             "station": "IU.COLA"
@@ -1108,7 +1097,7 @@
         "region_configuration_sha256": "ffcc4fc2777b6006c3c850f362549891cfb350cc62ad82f514cc5c3a252145ad",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -1179,8 +1168,8 @@
       "tier_name": "NORMAL"
     },
     "campi_flegrei": {
-      "agreement": "no_data",
-      "combined_risk": 0.0,
+      "agreement": "single_method",
+      "combined_risk": 0.47766107708944516,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -1234,31 +1223,95 @@
           }
         },
         "seismic_thd": {
-          "available": false,
+          "available": true,
+          "baseline": {
+            "mean": 0.182469,
+            "n_samples": 91,
+            "quality": "good",
+            "std": 0.096374,
+            "window": "2026-08-14 to 2026-11-12"
+          },
+          "baseline_provenance": {
+            "baseline_station": "IV.CAFE",
+            "calibration_date": "2026-12-12",
+            "center": 0.182469,
+            "check": {
+              "baseline_convention": "thd-daily-measurement-v1",
+              "baseline_selector": "IV.CAFE..HHZ@100Hz",
+              "baseline_station": "IV.CAFE",
+              "code": "MATCH",
+              "convention": "EQUAL",
+              "declared_selector": "IV.CAFE..HHZ@100Hz",
+              "measured_station": "IV.CAFE",
+              "measurement_convention": "thd-daily-measurement-v1",
+              "selector": "EQUAL",
+              "station": "EQUAL",
+              "version": "thd-baseline-station-check-v1"
+            },
+            "convention": "thd-daily-measurement-v1",
+            "disposition": "SCORED_AGAINST",
+            "estimator": {
+              "center": "median",
+              "legacy_fields": {
+                "mean_thd": "center",
+                "std_thd": "scale"
+              },
+              "name": "thd-robust-estimator-v1",
+              "scale": "mad",
+              "scale_multiplier": 1.4826,
+              "stored_decimals": 6
+            },
+            "measured_station": "IV.CAFE",
+            "measurement_identity": "d2611a2777fbb0c0c9d1180c0f625e31adae25645dc878d7b50e356311b7eba3",
+            "measurement_identity_today": "d2611a2777fbb0c0c9d1180c0f625e31adae25645dc878d7b50e356311b7eba3",
+            "n_samples": 91,
+            "scale": 0.096374,
+            "schema": "thd-baseline-provenance-v1",
+            "selection": "thd-baseline-as-of-v1",
+            "selector": "IV.CAFE..HHZ@100Hz",
+            "source": {
+              "file": "thd_baselines_20261212.json",
+              "kind": "DATED_RECAL_FILE",
+              "sha256": "3d24543f8f9cde493564d45555cdcd5c977daaf44aba9a533ab78090d12bf9d5"
+            },
+            "window_label": "2026-08-14 to 2026-11-12"
+          },
+          "calibration": {
+            "eligible_for_tiering": true,
+            "reason": "CALIBRATED: n=91, window 2026-08-14..2026-11-12, end 41 d before the scored day",
+            "rule_version": "calibration-eligibility-v3",
+            "status": "calibrated"
+          },
           "frozen": false,
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "Insufficient data from IV.CAFE",
-          "raw_secondary": null,
-          "raw_value": 0.0,
-          "risk_score": 0.0
+          "notes": "sta=IV.CAFE, THD=0.4148, z=2.41, baseline_mean=0.1825, baseline_std=0.0964, n=91, rate=100Hz",
+          "raw_secondary": 667732.1290961115,
+          "raw_value": 0.41479243457367276,
+          "risk_score": 0.47766107708944516,
+          "sample_rate_hz": 100.0,
+          "z_score": 2.4106443083577807
         }
       },
-      "confidence": 0.0,
+      "confidence": 0.5,
       "coverage": {
         "coverage_pct": 0.0,
         "segment_names": [],
         "segments_defined": 4,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
-      "effective_weights": {},
+      "date": "2026-12-23T00:00:00",
+      "effective_weights": {
+        "seismic_thd": 1.0
+      },
       "method_set": {
-        "comparability_complete": false,
-        "comparability_key": "NONE|calibration-eligibility-v3|method-comparability-v3|NONE|NONE|NONE",
+        "comparability_complete": true,
+        "comparability_key": "THD|calibration-eligibility-v3|method-comparability-v3|THD:THD_STATION_BASELINE:max_age=50,min_lag=30,convention=thd-daily-measurement-v1|THD:SeismicTHDAnalyzer.analyze_window@9cb122ea13b8+thd_to_risk_with_baseline@06687c9aed44|operator_class=thd-operator-class-v1:fd420772c86ae549|THD=1.0",
         "contract_version": "method-comparability-v3",
-        "effective_weights": {},
+        "effective_weights": {
+          "seismic_thd": 1.0
+        },
         "excluded": {
           "fault_correlation": {
             "code": "NO_ADMISSIBLE_CAPSULE",
@@ -1269,15 +1322,12 @@
             "code": "NO_REGISTERED_FRESHNESS_POLICY",
             "reason": "NO_REGISTERED_FRESHNESS_POLICY: lambda_geo_baselines.json:campi_flegrei: lambda_geo has no registered baseline-age bound; qualification unknown",
             "state": "NOT_QUALIFIED"
-          },
-          "seismic_thd": {
-            "code": null,
-            "reason": null,
-            "state": "UNAVAILABLE"
           }
         },
-        "included": [],
-        "label": "NONE",
+        "included": [
+          "seismic_thd"
+        ],
+        "label": "THD",
         "nominal_weights": {
           "fault_correlation": 0.3,
           "lambda_geo": 0.4,
@@ -1289,62 +1339,129 @@
         "states": {
           "fault_correlation": "UNAVAILABLE",
           "lambda_geo": "NOT_QUALIFIED",
-          "seismic_thd": "UNAVAILABLE"
+          "seismic_thd": "VALID"
         },
-        "support": {},
+        "support": {
+          "seismic_thd": {
+            "calibration_class": "THD_STATION_BASELINE:max_age=50,min_lag=30,convention=thd-daily-measurement-v1",
+            "estimator": "SeismicTHDAnalyzer.analyze_window@9cb122ea13b8+thd_to_risk_with_baseline@06687c9aed44|operator_class=thd-operator-class-v1:fd420772c86ae549",
+            "identity": "IV.CAFE",
+            "independent_of_other_regions": true,
+            "shared_with": [
+              "campi_flegrei"
+            ]
+          }
+        },
         "valid_zero_methods": [],
-        "weighted_coverage": 0.0
+        "weighted_coverage": 0.3
       },
-      "methods_available": 0,
-      "notes": "calibration-eligibility-v3: excluded from tier lambda_geo=missing | Insufficient data: 0 methods available, need >=1",
+      "methods_available": 1,
+      "notes": "calibration-eligibility-v3: excluded from tier lambda_geo=missing",
       "persistence": {
-        "consecutive_days": 0,
-        "current_tier": -1,
+        "consecutive_days": 1,
+        "current_tier": 1,
         "is_confirmed": false,
         "regime": {
           "confirmation_rule": "observation-update-confirmation-v2",
-          "method_set_changed": false,
+          "method_set_changed": true,
           "method_set_history": [
             null,
             null,
-            null,
-            "NONE"
+            "NONE",
+            "THD"
           ],
-          "method_set_label": "NONE",
-          "not_confirmed_reasons": [],
-          "observation_updates": {},
+          "method_set_label": "THD",
+          "not_confirmed_reasons": [
+            "REPORT_DAYS_BELOW_REQUIRED:METHOD_SET_CHANGE"
+          ],
+          "observation_updates": {
+            "seismic_thd": {
+              "basis": "RETAINED_THD_TRACE_EPOCH",
+              "blocking": [],
+              "epochs": [
+                "2026-12-23T00:00:00"
+              ],
+              "observation_updates": 1,
+              "report_days": 1,
+              "revisions": 0,
+              "steps": []
+            }
+          },
           "regime": "calibration-eligibility-v3|method-comparability-v3",
-          "regime_transition": null,
-          "report_days": 0,
+          "regime_transition": {
+            "days_back": 1,
+            "from": "NONE|calibration-eligibility-v3|method-comparability-v3|NONE|NONE|NONE",
+            "kind": "METHOD_SET",
+            "to": "THD|calibration-eligibility-v3|method-comparability-v3|THD:THD_STATION_BASELINE:max_age=50,min_lag=30,convention=thd-daily-measurement-v1|THD:SeismicTHDAnalyzer.analyze_window@9cb122ea13b8+thd_to_risk_with_baseline@06687c9aed44|operator_class=thd-operator-class-v1:fd420772c86ae549|THD=1.0"
+          },
+          "report_days": 1,
           "report_days_met": false,
           "resets_on_method_set_change": true
         },
         "tier_history": [
           null,
           null,
-          null,
-          -1
+          -1,
+          1
         ]
       },
       "region": "campi_flegrei",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
             "measurement_identity": "d2611a2777fbb0c0c9d1180c0f625e31adae25645dc878d7b50e356311b7eba3",
-            "outcome": "NO_DATA",
+            "outcome": "VALUE",
             "providers": [
               {
                 "adapter": "FDSN",
-                "exception_class": "FDSNNoServiceException",
-                "http_status": null,
+                "channel": "HHZ",
+                "coverage": {
+                  "coverage_fraction": 1.0,
+                  "coverage_version": "thd-coverage-facts-v2",
+                  "covered_seconds": 90000.0,
+                  "edge_fill": "NONE",
+                  "extent_seconds": 90000.0,
+                  "fill": "NONE",
+                  "gap_seconds": 0,
+                  "gaps": 0,
+                  "missing_head_seconds": 0.0,
+                  "missing_tail_seconds": 0.0,
+                  "nonfinite_or_masked_handling": "NONE",
+                  "nonfinite_or_masked_seconds": 0.0,
+                  "overlap_resolution": "NONE",
+                  "overlap_seconds": 0.0,
+                  "overlaps": 0,
+                  "requested_seconds": 90000.0,
+                  "sample_period_seconds": 0.01,
+                  "status": "FULL"
+                },
+                "epoch": [
+                  "2026-12-21T23:00:00.000000Z",
+                  "2026-12-23T00:00:00.000000Z"
+                ],
+                "location": "",
+                "n_samples": 9000001,
                 "nslc_requested": "IV.CAFE..HHZ",
-                "outcome": "PROVIDER_ERROR",
+                "outcome": "DATA_RETURNED",
                 "provider": "INGV",
-                "reason": "FDSNNoServiceException: The current client does not have a dataselect service.",
+                "raw_samples_sha256": "885aaa2958ba84f0fb004d281654741ae6d3c9c449ce7b02e4fabd31578becc9",
+                "reason": null,
+                "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
+                "response_epoch": {
+                  "basis": "RETAINED: stationxml_response_20261010/IV.CAFE.HHZ.response.xml sha256 edfcdb9f35f28fbc (cayley 55995dfa, owner-authorized 643dd746); known window = ModuleURI query start through min(query end, Created)",
+                  "known": [
+                    "2025-10-17T00:00:00.000000",
+                    "2026-10-10T16:32:12.000000"
+                  ],
+                  "labels": null,
+                  "status": "NO_COVERING_EPOCH"
+                },
                 "routing": "thd-provider-routing-v1",
+                "sampling_rate": 100.0,
+                "selection": "st[0] after merge(method=1, fill_value=interpolate)",
                 "selector_basis": "DECLARED_CHANNEL IV.CAFE..HHZ@100Hz: RETAINED: grassmann ce29dc72 INGV station metadata (level=channel): IV.CAFE..HHZ 100 Hz and IV.CAFE..HNZ 200 Hz open since 2021-09-24, every BH* epoch closed 2021-09-24, so the configured BHZ request cannot return data; grassmann 10-03 inventory a6af5e32: HHZ 200, BHZ 404",
                 "tls_trust": {
                   "bundle_sha256": "7cef540c6af3bf0a3c7d0070bd3fd7aae34f8aa805b408d1c27a01c8aeb305df",
@@ -1352,16 +1469,19 @@
                   "source": "CERTIFI_BUNDLE",
                   "version": "thd-scoped-tls-trust-v1"
                 },
-                "typed_outcome": "TRANSPORT_ERROR",
+                "trace_id": "IV.CAFE..HHZ",
+                "traces_after_merge": 1,
+                "traces_before_merge": 1,
+                "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "Insufficient data from IV.CAFE",
+            "reason": "sta=IV.CAFE, THD=0.4148, z=2.41, baseline_mean=0.1825, baseline_std=0.0964, n=91, rate=100Hz",
             "role": "CONFIGURED_PRIMARY",
-            "selected": false,
+            "selected": true,
             "station": "IV.CAFE"
           }
         ]
@@ -1371,7 +1491,7 @@
         "region_configuration_sha256": "ec9b366244f277460d5e1415b1d030ea0dfbceac55f7532460163114410042a6",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -1418,12 +1538,12 @@
           "value_eligibility": "thd-value-eligibility-v1"
         }
       },
-      "tier": -1,
-      "tier_name": "DEGRADED"
+      "tier": 1,
+      "tier_name": "WATCH"
     },
     "cascadia": {
       "agreement": "single_method",
-      "combined_risk": 0.03158673260674816,
+      "combined_risk": 0.02894428290723909,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -1532,7 +1652,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "CALIBRATED: n=91, window 2026-08-14..2026-11-12, end 40 d before the scored day",
+            "reason": "CALIBRATED: n=91, window 2026-08-14..2026-11-12, end 41 d before the scored day",
             "rule_version": "calibration-eligibility-v3",
             "status": "calibrated"
           },
@@ -1540,12 +1660,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=IU.COR, THD=0.2600, z=-0.61, baseline_mean=0.3323, baseline_std=0.1177, n=91, rate=40Hz",
-          "raw_secondary": 405.95195367898083,
-          "raw_value": 0.26002053925706625,
-          "risk_score": 0.03158673260674816,
+          "notes": "sta=IU.COR, THD=0.2496, z=-0.70, baseline_mean=0.3323, baseline_std=0.1177, n=91, rate=40Hz",
+          "raw_secondary": 1647.5247238169297,
+          "raw_value": 0.2496490122681498,
+          "risk_score": 0.02894428290723909,
           "sample_rate_hz": 40.0,
-          "z_score": -0.6137755797750616
+          "z_score": -0.7018572364253638
         }
       },
       "confidence": 0.5,
@@ -1555,7 +1675,7 @@
         "segments_defined": 4,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -1621,7 +1741,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -1631,7 +1751,7 @@
               "basis": "RETAINED_THD_TRACE_EPOCH",
               "blocking": [],
               "epochs": [
-                "2026-12-21T23:59:59.994538"
+                "2026-12-22T23:59:59.994538"
               ],
               "observation_updates": 1,
               "report_days": 1,
@@ -1648,14 +1768,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "cascadia",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -1679,22 +1799,22 @@
                   "nonfinite_or_masked_handling": "NONE",
                   "nonfinite_or_masked_seconds": 0.0,
                   "overlap_resolution": "MERGE_METHOD_1_LATER_TRACE_KEPT_UNCHANGED",
-                  "overlap_seconds": 5.855462,
+                  "overlap_seconds": 0.180462,
                   "overlaps": 1,
                   "requested_seconds": 90000.0,
                   "sample_period_seconds": 0.025,
                   "status": "FULL"
                 },
                 "epoch": [
-                  "2026-12-20T23:00:00.019538Z",
-                  "2026-12-21T23:59:59.994538Z"
+                  "2026-12-21T23:00:00.019538Z",
+                  "2026-12-22T23:59:59.994538Z"
                 ],
                 "location": "00",
                 "n_samples": 3600000,
                 "nslc_requested": "IU.COR.00.BHZ",
                 "outcome": "DATA_RETURNED",
                 "provider": "IRIS",
-                "raw_samples_sha256": "458d55ad892242968be9e77a4bd15a60bf2a0152aa1e49731c48461d1aff178a",
+                "raw_samples_sha256": "c1d94140f3c8af501ea37d1e8615fac35f285ab02f1b01748c776c739c8f3c5d",
                 "reason": null,
                 "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
                 "response_epoch": {
@@ -1715,12 +1835,12 @@
                 "traces_before_merge": 2,
                 "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=IU.COR, THD=0.2600, z=-0.61, baseline_mean=0.3323, baseline_std=0.1177, n=91, rate=40Hz",
+            "reason": "sta=IU.COR, THD=0.2496, z=-0.70, baseline_mean=0.3323, baseline_std=0.1177, n=91, rate=40Hz",
             "role": "CONFIGURED_PRIMARY",
             "selected": true,
             "station": "IU.COR"
@@ -1732,7 +1852,7 @@
         "region_configuration_sha256": "f3c0f0d52d6f0671618a678c8cc24efa439febe2a00f29a0d9778c7a0ffb3daa",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -1784,7 +1904,7 @@
     },
     "hualien": {
       "agreement": "single_method",
-      "combined_risk": 0.026917430765510203,
+      "combined_risk": 0.02616729997213382,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -1870,7 +1990,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "CALIBRATED: n=89, window 2026-08-14..2026-11-12, end 40 d before the scored day",
+            "reason": "CALIBRATED: n=89, window 2026-08-14..2026-11-12, end 41 d before the scored day",
             "rule_version": "calibration-eligibility-v3",
             "status": "calibrated"
           },
@@ -1878,12 +1998,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=IU.TATO, THD=0.3364, z=-0.77, baseline_mean=0.3976, baseline_std=0.0537, n=89, rate=40Hz",
-          "raw_secondary": 2421.671638361521,
-          "raw_value": 0.33641495703290725,
-          "risk_score": 0.026917430765510203,
+          "notes": "sta=IU.TATO, THD=0.3344, z=-0.79, baseline_mean=0.3976, baseline_std=0.0537, n=89, rate=40Hz",
+          "raw_secondary": 6336.793752684827,
+          "raw_value": 0.3344266153441362,
+          "risk_score": 0.02616729997213382,
           "sample_rate_hz": 40.0,
-          "z_score": -0.7694189744829933
+          "z_score": -0.7944233342622061
         }
       },
       "confidence": 0.5,
@@ -1893,7 +2013,7 @@
         "segments_defined": 1,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -1959,7 +2079,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -1969,7 +2089,7 @@
               "basis": "RETAINED_THD_TRACE_EPOCH",
               "blocking": [],
               "epochs": [
-                "2026-12-21T23:59:59.994539"
+                "2026-12-22T23:59:59.994538"
               ],
               "observation_updates": 1,
               "report_days": 1,
@@ -1986,14 +2106,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "hualien",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -2006,33 +2126,33 @@
                 "coverage": {
                   "coverage_fraction": 1.0,
                   "coverage_version": "thd-coverage-facts-v2",
-                  "covered_seconds": 89999.980461,
+                  "covered_seconds": 89999.980462,
                   "edge_fill": "NONE",
-                  "extent_seconds": 89999.980461,
+                  "extent_seconds": 89999.980462,
                   "fill": "NONE",
                   "gap_seconds": 0,
                   "gaps": 0,
-                  "missing_head_seconds": 0.019539,
+                  "missing_head_seconds": 0.019538,
                   "missing_tail_seconds": 0.0,
                   "nonfinite_or_masked_handling": "NONE",
                   "nonfinite_or_masked_seconds": 0.0,
                   "overlap_resolution": "MERGE_METHOD_1_LATER_TRACE_KEPT_UNCHANGED",
-                  "overlap_seconds": 3.605462,
+                  "overlap_seconds": 0.305462,
                   "overlaps": 1,
                   "requested_seconds": 90000.0,
                   "sample_period_seconds": 0.025,
                   "status": "FULL"
                 },
                 "epoch": [
-                  "2026-12-20T23:00:00.019539Z",
-                  "2026-12-21T23:59:59.994539Z"
+                  "2026-12-21T23:00:00.019538Z",
+                  "2026-12-22T23:59:59.994538Z"
                 ],
                 "location": "00",
                 "n_samples": 3600000,
                 "nslc_requested": "IU.TATO.00.BHZ",
                 "outcome": "DATA_RETURNED",
                 "provider": "IRIS",
-                "raw_samples_sha256": "84f9dd1e7c81ad28752e3600bbcc2685b23704ed116f5d9172bfdc0d81aabf17",
+                "raw_samples_sha256": "c88b2c1d3f1cc836d0ca57b60e4d76fb483ee46a64fe36840a5f0c732818c119",
                 "reason": null,
                 "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
                 "response_epoch": {
@@ -2053,12 +2173,12 @@
                 "traces_before_merge": 2,
                 "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=IU.TATO, THD=0.3364, z=-0.77, baseline_mean=0.3976, baseline_std=0.0537, n=89, rate=40Hz",
+            "reason": "sta=IU.TATO, THD=0.3344, z=-0.79, baseline_mean=0.3976, baseline_std=0.0537, n=89, rate=40Hz",
             "role": "CONFIGURED_PRIMARY",
             "selected": true,
             "station": "IU.TATO"
@@ -2070,7 +2190,7 @@
         "region_configuration_sha256": "66317875815283c49870d7e42fc62667796e3e64d1257d7783f7c5cfb3dccf86",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -2128,7 +2248,7 @@
           "available": false,
           "calibration": {
             "eligible_for_tiering": false,
-            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-22 past valid_through 2026-09-09 (STALE)",
+            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-23 past valid_through 2026-09-09 (STALE)",
             "rule_version": "calibration-eligibility-v3",
             "status": "expired"
           },
@@ -2136,7 +2256,7 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "fault_correlation",
-          "notes": "calibration unavailable: scored day 2026-12-22 past valid_through 2026-09-09 (STALE)",
+          "notes": "calibration unavailable: scored day 2026-12-23 past valid_through 2026-09-09 (STALE)",
           "raw_secondary": null,
           "raw_value": 0.0,
           "risk_score": 0.0
@@ -2194,7 +2314,7 @@
         "segments_defined": 3,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {},
       "method_set": {
         "comparability_complete": false,
@@ -2204,7 +2324,7 @@
         "excluded": {
           "fault_correlation": {
             "code": "CAPSULE_PAST_VALID_THROUGH",
-            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-22 past valid_through 2026-09-09 (STALE)",
+            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-23 past valid_through 2026-09-09 (STALE)",
             "state": "EXPIRED"
           },
           "lambda_geo": {
@@ -2249,14 +2369,18 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "NONE",
             "NONE"
           ],
           "method_set_label": "NONE",
           "not_confirmed_reasons": [],
           "observation_updates": {},
           "regime": "calibration-eligibility-v3|method-comparability-v3",
-          "regime_transition": null,
+          "regime_transition": {
+            "days_back": 1,
+            "kind": "MEASUREMENT_SUPPORT",
+            "reason": "support unknown or changed; start a new confirmation sequence"
+          },
           "report_days": 0,
           "report_days_met": false,
           "resets_on_method_set_change": true
@@ -2264,14 +2388,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          -1,
           -1
         ]
       },
       "region": "istanbul_marmara",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -2290,8 +2414,8 @@
                 "selector_basis": "PINNED RETAINED: served trace id IU.ANTO.00.BHZ on scored 10-03,10-04,10-05,10-06 (view-2026-10-06 d3_daily_station_attempts; grassmann 3227c6a6 station_pins.json sha256 ef2d6c22401c0d17)",
                 "typed_outcome": "NO_DATA",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
@@ -2307,7 +2431,7 @@
         "region_configuration_sha256": "9fe8cb3ba4f3569a667f414420c5cf826afbdf731ba54b3d415a9041fb888a5f",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -2359,7 +2483,7 @@
     },
     "kaikoura": {
       "agreement": "single_method",
-      "combined_risk": 0.23212193496009073,
+      "combined_risk": 0.20948288663047304,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -2399,9 +2523,9 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "lambda_geo",
-          "notes": "ratio=0.2x",
+          "notes": "ratio=0.1x",
           "raw_secondary": null,
-          "raw_value": 0.21180957412466306,
+          "raw_value": 0.1,
           "risk_score": 0.0,
           "support": {
             "calibration_class": "LG_BASELINE_RATIO:max_age=None,min_lag=None",
@@ -2468,7 +2592,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "CALIBRATED: n=80, window 2026-08-14..2026-11-12, end 40 d before the scored day",
+            "reason": "CALIBRATED: n=80, window 2026-08-14..2026-11-12, end 41 d before the scored day",
             "rule_version": "calibration-eligibility-v3",
             "status": "calibrated"
           },
@@ -2476,12 +2600,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=IU.SNZO, THD=0.5717, z=1.37, baseline_mean=0.3719, baseline_std=0.1463, n=80, rate=40Hz",
-          "raw_secondary": 1074.6825737652682,
-          "raw_value": 0.5716808044172765,
-          "risk_score": 0.23212193496009076,
+          "notes": "sta=IU.SNZO, THD=0.5468, z=1.20, baseline_mean=0.3719, baseline_std=0.1463, n=80, rate=40Hz",
+          "raw_secondary": 4123.284694542599,
+          "raw_value": 0.5468426555305406,
+          "risk_score": 0.20948288663047304,
           "sample_rate_hz": 40.0,
-          "z_score": 1.3659145122006806
+          "z_score": 1.1961216497285476
         }
       },
       "confidence": 0.5,
@@ -2491,7 +2615,7 @@
         "segments_defined": 3,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -2557,7 +2681,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -2586,14 +2710,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "kaikoura",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -2603,8 +2727,8 @@
               {
                 "channel": "BHZ",
                 "epoch": [
-                  "2026-12-20T23:00:00.019538Z",
-                  "2026-12-21T23:59:59.994538Z"
+                  "2026-12-21T23:00:00.019538Z",
+                  "2026-12-22T23:59:59.994538Z"
                 ],
                 "location": "00",
                 "n_samples": 3600000,
@@ -2620,12 +2744,12 @@
                 "traces_after_merge": 1,
                 "traces_before_merge": 2,
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=IU.SNZO, THD=0.5717, z=1.37, baseline_mean=0.3719, baseline_std=0.1463, n=80, rate=40Hz",
+            "reason": "sta=IU.SNZO, THD=0.5468, z=1.20, baseline_mean=0.3719, baseline_std=0.1463, n=80, rate=40Hz",
             "role": "CONFIGURED_PRIMARY",
             "selected": true,
             "station": "IU.SNZO"
@@ -2637,7 +2761,7 @@
         "region_configuration_sha256": "36eb5a05c825ceb5f2bcbda62c9460873eb6b67261801303f072dfa58b1acc8d",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -2688,7 +2812,7 @@
     },
     "kumamoto": {
       "agreement": "single_method",
-      "combined_risk": 0.023186186061138564,
+      "combined_risk": 0.024702564957124553,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -2714,12 +2838,12 @@
             "calibrated_on": "2026-12-02",
             "calibration_sha256": "933c522ad342f0593de6c66984c84f2f59a87229e882fb4d9d72f91e744bbd7f",
             "measurement": {
-              "as_of": "2026-12-22T23:59:59",
-              "data_end_day": "2026-11-07",
-              "input_selection_sha256": "a9b9e3a4322681e53cfee1e504d6571837aaa3159c3fe52d212a0b644d5f5224",
-              "input_sha256": "088bbec863fcd06b89b8f08c1cc1d2521161df2ee5be815832ff8924a0a73cf7",
+              "as_of": "2026-12-23T23:59:59",
+              "data_end_day": "2026-12-12",
+              "input_selection_sha256": "c45859b9c664c19a8d93cbdb330d81be82b428da626cf3ecba8409562f538e32",
+              "input_sha256": "d7a321a57217d95a0c584b794ff68d45087488f63d2600c76e24b830353aaac5",
               "lambda_max": null,
-              "observation_age_days": 61,
+              "observation_age_days": 62,
               "observation_content": {
                 "detail": "FULL_SUPPORT_EPOCH_TOO_OLD",
                 "encoding": "lg-observation-content-c14n-v1",
@@ -2732,84 +2856,79 @@
               "retrieval": {
                 "catalog_mtime_utc": "2026-11-11T16:38:02Z",
                 "files_mtime_utc": {
-                  "AIRA": "2026-12-24T12:25:14Z",
-                  "G040": "2026-12-24T12:25:14Z",
-                  "G060": "2026-12-24T12:25:15Z",
-                  "G061": "2026-12-24T12:25:15Z",
-                  "G062": "2026-12-24T12:25:15Z",
-                  "G063": "2026-12-24T12:25:15Z",
-                  "G064": "2026-12-24T12:25:16Z",
-                  "G065": "2026-12-24T12:25:16Z",
-                  "G067": "2026-12-24T12:25:16Z",
-                  "G068": "2026-12-24T12:25:17Z",
-                  "G069": "2026-12-24T12:25:17Z",
-                  "G070": "2026-12-24T12:25:17Z",
-                  "G071": "2026-12-24T12:25:17Z",
-                  "G074": "2026-12-24T12:25:18Z",
-                  "G075": "2026-12-24T12:25:18Z",
-                  "G076": "2026-12-24T12:25:18Z",
-                  "G077": "2026-12-24T12:25:18Z",
-                  "G078": "2026-12-24T12:25:19Z",
-                  "G079": "2026-12-24T12:25:19Z",
-                  "G080": "2026-12-24T12:25:19Z",
-                  "G081": "2026-12-24T12:25:20Z",
-                  "G082": "2026-12-24T12:25:20Z",
-                  "G083": "2026-12-24T12:25:20Z",
-                  "G084": "2026-12-24T12:25:21Z",
-                  "G085": "2026-12-24T12:25:21Z",
-                  "G086": "2026-12-24T12:25:21Z",
-                  "G087": "2026-12-24T12:25:21Z",
-                  "G088": "2026-12-24T12:25:22Z",
-                  "G089": "2026-12-24T12:25:22Z",
-                  "G090": "2026-12-24T12:25:22Z",
-                  "G091": "2026-12-24T12:25:22Z",
-                  "G092": "2026-12-24T12:25:23Z",
-                  "G093": "2026-12-24T12:25:23Z",
-                  "G133": "2026-12-24T12:25:23Z",
-                  "G137": "2026-12-24T12:25:24Z",
-                  "G168": "2026-12-24T12:25:24Z",
-                  "G211": "2026-12-24T12:25:24Z",
-                  "G225": "2026-12-24T12:25:24Z",
-                  "G237": "2026-12-24T12:25:24Z",
-                  "G252": "2026-12-24T12:25:25Z",
-                  "J079": "2026-12-24T12:25:25Z",
-                  "J086": "2026-12-24T12:25:25Z"
+                  "AIRA": "2026-12-25T12:22:49Z",
+                  "G040": "2026-12-25T12:22:49Z",
+                  "G060": "2026-12-25T12:22:49Z",
+                  "G061": "2026-12-25T12:22:49Z",
+                  "G062": "2026-12-25T12:22:50Z",
+                  "G063": "2026-12-25T12:22:50Z",
+                  "G064": "2026-12-25T12:22:50Z",
+                  "G065": "2026-12-25T12:22:50Z",
+                  "G067": "2026-12-25T12:22:51Z",
+                  "G068": "2026-12-25T12:22:51Z",
+                  "G069": "2026-12-25T12:22:51Z",
+                  "G070": "2026-12-25T12:22:51Z",
+                  "G071": "2026-12-25T12:22:52Z",
+                  "G074": "2026-12-25T12:22:52Z",
+                  "G075": "2026-12-25T12:22:52Z",
+                  "G076": "2026-12-25T12:22:53Z",
+                  "G077": "2026-12-25T12:22:53Z",
+                  "G078": "2026-12-25T12:22:53Z",
+                  "G079": "2026-12-25T12:22:53Z",
+                  "G080": "2026-12-25T12:22:54Z",
+                  "G081": "2026-12-25T12:22:54Z",
+                  "G082": "2026-12-25T12:22:54Z",
+                  "G083": "2026-12-25T12:22:54Z",
+                  "G084": "2026-12-25T12:22:55Z",
+                  "G085": "2026-12-25T12:22:55Z",
+                  "G086": "2026-12-25T12:22:55Z",
+                  "G087": "2026-12-25T12:22:56Z",
+                  "G088": "2026-12-25T12:22:56Z",
+                  "G089": "2026-12-25T12:22:56Z",
+                  "G090": "2026-12-25T12:22:56Z",
+                  "G091": "2026-12-25T12:22:57Z",
+                  "G092": "2026-12-25T12:22:57Z",
+                  "G093": "2026-12-25T12:22:57Z",
+                  "G133": "2026-12-25T12:22:57Z",
+                  "G137": "2026-12-25T12:22:58Z",
+                  "G168": "2026-12-25T12:22:58Z",
+                  "G211": "2026-12-25T12:22:58Z",
+                  "G225": "2026-12-25T12:22:58Z",
+                  "G237": "2026-12-25T12:22:59Z",
+                  "G252": "2026-12-25T12:22:59Z",
+                  "J079": "2026-12-25T12:22:59Z",
+                  "J086": "2026-12-25T12:22:59Z"
                 },
-                "newest_mtime_utc": "2026-12-24T12:25:25Z",
-                "oldest_mtime_utc": "2026-12-24T12:25:14Z"
+                "newest_mtime_utc": "2026-12-25T12:22:59Z",
+                "oldest_mtime_utc": "2026-12-25T12:22:49Z"
               },
-              "selection_reason": "latest full-support epoch is 61 d before the scored day (> 45)",
+              "selection_reason": "latest full-support epoch is 62 d before the scored day (> 45)",
               "selection_status": "FULL_SUPPORT_EPOCH_TOO_OLD",
               "series": [
                 [
-                  "2026-09-24",
-                  0.30510618384014243,
-                  false
-                ],
-                [
                   "2026-09-25",
-                  0.45765927576028304,
+                  0.38004544680392394,
                   false
                 ],
                 [
                   "2026-09-26",
-                  0.7587022033898138,
+                  0.5700681702058812,
                   false
                 ],
                 [
                   "2026-09-27",
-                  0.7858173793205818,
+                  0.8529092041456616,
                   false
                 ],
                 [
                   "2026-09-28",
-                  1.0393658169931728,
+                  0.9903127006441629,
                   false
                 ],
                 [
                   "2026-09-29",
-                  0.9353092770968117,
-                  true
+                  0.8805841218616212,
+                  false
                 ],
                 [
                   "2026-09-30",
@@ -2983,27 +3102,202 @@
                 ],
                 [
                   "2026-11-03",
-                  0.00019874954493611594,
+                  4.698524351762205e-05,
                   false
                 ],
                 [
                   "2026-11-04",
-                  0.00027333502683061345,
+                  0.00017106199307473106,
                   false
                 ],
                 [
                   "2026-11-05",
-                  5.070882130821518e-05,
+                  0.00042395533510066136,
                   false
                 ],
                 [
                   "2026-11-06",
-                  6.983770458883627e-07,
+                  0.0006575193724271881,
                   false
                 ],
                 [
                   "2026-11-07",
-                  4.6558469726784384e-07,
+                  0.0004722599421749762,
+                  false
+                ],
+                [
+                  "2026-11-08",
+                  9.173005922768733e-05,
+                  false
+                ],
+                [
+                  "2026-11-09",
+                  0.00018041749335898994,
+                  false
+                ],
+                [
+                  "2026-11-10",
+                  2.756155207883314e-05,
+                  false
+                ],
+                [
+                  "2026-11-11",
+                  5.7221262979366344e-05,
+                  false
+                ],
+                [
+                  "2026-11-12",
+                  0.0002240868211879955,
+                  false
+                ],
+                [
+                  "2026-11-13",
+                  0.001065384698897047,
+                  false
+                ],
+                [
+                  "2026-11-14",
+                  0.0011402942620150935,
+                  false
+                ],
+                [
+                  "2026-11-15",
+                  0.00041495345239613474,
+                  false
+                ],
+                [
+                  "2026-11-16",
+                  0.00023896315669106076,
+                  false
+                ],
+                [
+                  "2026-11-17",
+                  0.0009026706592165228,
+                  false
+                ],
+                [
+                  "2026-11-18",
+                  0.001312955767403408,
+                  false
+                ],
+                [
+                  "2026-11-19",
+                  0.0002183684402887449,
+                  false
+                ],
+                [
+                  "2026-11-20",
+                  0.0004218720108240899,
+                  false
+                ],
+                [
+                  "2026-11-21",
+                  0.00014802765611718327,
+                  false
+                ],
+                [
+                  "2026-11-22",
+                  2.260669298766555e-06,
+                  false
+                ],
+                [
+                  "2026-11-23",
+                  0.0005236557961661891,
+                  false
+                ],
+                [
+                  "2026-11-24",
+                  0.0017214509402145187,
+                  false
+                ],
+                [
+                  "2026-11-25",
+                  0.0012349109753934757,
+                  false
+                ],
+                [
+                  "2026-11-26",
+                  0.00027051729957725256,
+                  false
+                ],
+                [
+                  "2026-11-27",
+                  0.00033094254455187633,
+                  false
+                ],
+                [
+                  "2026-11-28",
+                  0.0004858904457801374,
+                  false
+                ],
+                [
+                  "2026-11-29",
+                  0.00023507620854869052,
+                  false
+                ],
+                [
+                  "2026-11-30",
+                  0.0015429187206714475,
+                  false
+                ],
+                [
+                  "2026-12-01",
+                  0.0011616836608506226,
+                  false
+                ],
+                [
+                  "2026-12-02",
+                  0.0003647113502668896,
+                  false
+                ],
+                [
+                  "2026-12-03",
+                  0.00024145304711730122,
+                  false
+                ],
+                [
+                  "2026-12-04",
+                  3.463555126971573e-05,
+                  false
+                ],
+                [
+                  "2026-12-05",
+                  0.0004043038626573165,
+                  false
+                ],
+                [
+                  "2026-12-06",
+                  0.00024508623161946535,
+                  false
+                ],
+                [
+                  "2026-12-07",
+                  0.00016414766304634535,
+                  false
+                ],
+                [
+                  "2026-12-08",
+                  0.00015390275608445192,
+                  false
+                ],
+                [
+                  "2026-12-09",
+                  0.00016766398155723138,
+                  false
+                ],
+                [
+                  "2026-12-10",
+                  0.00017906192978882606,
+                  false
+                ],
+                [
+                  "2026-12-11",
+                  0.0001258418307301738,
+                  false
+                ],
+                [
+                  "2026-12-12",
+                  8.389455382009358e-05,
                   false
                 ]
               ],
@@ -3053,13 +3347,13 @@
                   "J079",
                   "J086"
                 ],
-                "latest_file_end_day": "2026-11-07",
+                "latest_file_end_day": "2026-12-12",
                 "rule": "File ends bound possible support; interior gaps and the producer support grid determine the observation.",
-                "scored_day": "2026-12-22",
+                "scored_day": "2026-12-23",
                 "selected_files": {
                   "AIRA": {
                     "file": "AIRA.igs20.tenv",
-                    "sha256": "2e98e0c6984b5cb7b4f72063d85b5cae51d284960ec7f2531ca64440dfa3c9dd"
+                    "sha256": "d48d342b580b677ed83fcd8021723b59c02545b043f0dbf4d490010b6ccd74ba"
                   },
                   "G040": {
                     "file": "G040.igs20.tenv",
@@ -3227,7 +3521,7 @@
                   }
                 },
                 "station_asof_end_day": {
-                  "AIRA": "2026-11-07",
+                  "AIRA": "2026-12-12",
                   "G040": "2026-10-27",
                   "G060": "2026-10-27",
                   "G061": "2026-10-27",
@@ -3271,7 +3565,7 @@
                   "J086": "2026-10-27"
                 },
                 "station_asof_end_upper_bound_day": {
-                  "AIRA": "2026-11-07",
+                  "AIRA": "2026-12-12",
                   "G040": "2026-10-27",
                   "G060": "2026-10-27",
                   "G061": "2026-10-27",
@@ -3315,7 +3609,7 @@
                   "J086": "2026-10-27"
                 },
                 "station_file_end_day": {
-                  "AIRA": "2026-11-07",
+                  "AIRA": "2026-12-12",
                   "G040": "2026-10-27",
                   "G060": "2026-10-27",
                   "G061": "2026-10-27",
@@ -3420,7 +3714,7 @@
           },
           "calibration": {
             "eligible_for_tiering": false,
-            "reason": "FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 61 d before the scored day (> 45)",
+            "reason": "FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 62 d before the scored day (> 45)",
             "rule_version": "lg-integration-candidate-v1",
             "status": "missing"
           },
@@ -3428,7 +3722,7 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "lambda_geo",
-          "notes": "LG candidate unavailable: FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 61 d before the scored day (> 45)",
+          "notes": "LG candidate unavailable: FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 62 d before the scored day (> 45)",
           "raw_secondary": null,
           "raw_value": 0.0,
           "risk_score": 0.0,
@@ -3497,7 +3791,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "SHARED_SUPPORT: calibrated (n=89, window 2026-08-14..2026-11-12, end 40 d) shared by kumamoto,tokyo_kanto",
+            "reason": "SHARED_SUPPORT: calibrated (n=89, window 2026-08-14..2026-11-12, end 41 d) shared by kumamoto,tokyo_kanto",
             "rule_version": "calibration-eligibility-v3",
             "status": "shared_station"
           },
@@ -3505,12 +3799,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=IU.MAJO, THD=0.2945, z=-0.89, baseline_mean=0.3774, baseline_std=0.0928, n=89, rate=40Hz",
-          "raw_secondary": 142343.88653087613,
-          "raw_value": 0.29445246658013213,
-          "risk_score": 0.023186186061138564,
+          "notes": "sta=IU.MAJO, THD=0.2991, z=-0.84, baseline_mean=0.3774, baseline_std=0.0928, n=89, rate=40Hz",
+          "raw_secondary": 314494.8042376555,
+          "raw_value": 0.2991433846948648,
+          "risk_score": 0.024702564957124553,
           "sample_rate_hz": 40.0,
-          "z_score": -0.8937937979620479
+          "z_score": -0.843247834762515
         }
       },
       "confidence": 0.5,
@@ -3520,7 +3814,7 @@
         "segments_defined": 1,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -3539,7 +3833,7 @@
           },
           "lambda_geo": {
             "code": "FULL_SUPPORT_EPOCH_TOO_OLD",
-            "reason": "FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 61 d before the scored day (> 45)",
+            "reason": "FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 62 d before the scored day (> 45)",
             "state": "UNAVAILABLE"
           }
         },
@@ -3587,7 +3881,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -3597,7 +3891,7 @@
               "basis": "RETAINED_THD_TRACE_EPOCH",
               "blocking": [],
               "epochs": [
-                "2026-12-21T23:59:59.994538"
+                "2026-12-22T23:59:59.994536"
               ],
               "observation_updates": 1,
               "report_days": 1,
@@ -3614,14 +3908,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "kumamoto",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -3634,33 +3928,33 @@
                 "coverage": {
                   "coverage_fraction": 1.0,
                   "coverage_version": "thd-coverage-facts-v2",
-                  "covered_seconds": 89999.980462,
+                  "covered_seconds": 89999.980464,
                   "edge_fill": "NONE",
-                  "extent_seconds": 89999.980462,
+                  "extent_seconds": 89999.980464,
                   "fill": "NONE",
                   "gap_seconds": 0,
                   "gaps": 0,
-                  "missing_head_seconds": 0.019538,
+                  "missing_head_seconds": 0.019536,
                   "missing_tail_seconds": 0.0,
                   "nonfinite_or_masked_handling": "NONE",
                   "nonfinite_or_masked_seconds": 0.0,
                   "overlap_resolution": "MERGE_METHOD_1_LATER_TRACE_KEPT_UNCHANGED",
-                  "overlap_seconds": 0.555462,
+                  "overlap_seconds": 4.205462,
                   "overlaps": 1,
                   "requested_seconds": 90000.0,
                   "sample_period_seconds": 0.025,
                   "status": "FULL"
                 },
                 "epoch": [
-                  "2026-12-20T23:00:00.019538Z",
-                  "2026-12-21T23:59:59.994538Z"
+                  "2026-12-21T23:00:00.019536Z",
+                  "2026-12-22T23:59:59.994536Z"
                 ],
                 "location": "00",
                 "n_samples": 3600000,
                 "nslc_requested": "IU.MAJO.00.BHZ",
                 "outcome": "DATA_RETURNED",
                 "provider": "IRIS",
-                "raw_samples_sha256": "17fe235cbe5ef7152274be2e3278a22291a17c6e594b8dfd966d79bb39709eaf",
+                "raw_samples_sha256": "29a9303b5ed67e34995661047774f360191a11da5cab038098c5a54fdf5d7617",
                 "reason": null,
                 "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
                 "response_epoch": {
@@ -3681,12 +3975,12 @@
                 "traces_before_merge": 2,
                 "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=IU.MAJO, THD=0.2945, z=-0.89, baseline_mean=0.3774, baseline_std=0.0928, n=89, rate=40Hz",
+            "reason": "sta=IU.MAJO, THD=0.2991, z=-0.84, baseline_mean=0.3774, baseline_std=0.0928, n=89, rate=40Hz",
             "role": "CONFIGURED_PRIMARY",
             "selected": true,
             "station": "IU.MAJO"
@@ -3698,7 +3992,7 @@
         "region_configuration_sha256": "fd42d7ad51ff7de5b4c1f0a5ba7c79081f1a491fba112a4de17695b73d4c5a63",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -3750,7 +4044,7 @@
     },
     "mexico_guerrero": {
       "agreement": "single_method",
-      "combined_risk": 0.012429729941929223,
+      "combined_risk": 0.026690137634413323,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -3859,7 +4153,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "CALIBRATED: n=91, window 2026-08-14..2026-11-12, end 40 d before the scored day",
+            "reason": "CALIBRATED: n=91, window 2026-08-14..2026-11-12, end 41 d before the scored day",
             "rule_version": "calibration-eligibility-v3",
             "status": "calibrated"
           },
@@ -3867,12 +4161,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=MX.TLIG, THD=0.0600, z=-1.25, baseline_mean=0.1200, baseline_std=0.0479, n=91, rate=20Hz",
-          "raw_secondary": 86045.73171183809,
-          "raw_value": 0.06000872718588505,
-          "risk_score": 0.012429729941929223,
+          "notes": "sta=MX.TLIG, THD=0.0828, z=-0.78, baseline_mean=0.1200, baseline_std=0.0479, n=91, rate=20Hz",
+          "raw_secondary": 166788.58189286303,
+          "raw_value": 0.08279305590308998,
+          "risk_score": 0.026690137634413327,
           "sample_rate_hz": 20.0,
-          "z_score": -1.252342335269026
+          "z_score": -0.7769954121862226
         }
       },
       "confidence": 0.5,
@@ -3882,7 +4176,7 @@
         "segments_defined": 1,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -3948,7 +4242,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -3958,7 +4252,7 @@
               "basis": "RETAINED_THD_TRACE_EPOCH",
               "blocking": [],
               "epochs": [
-                "2026-12-21T23:59:59.963393"
+                "2026-12-22T23:59:59.963393"
               ],
               "observation_updates": 1,
               "report_days": 1,
@@ -3975,14 +4269,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "mexico_guerrero",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -4006,22 +4300,22 @@
                   "nonfinite_or_masked_handling": "NONE",
                   "nonfinite_or_masked_seconds": 0.0,
                   "overlap_resolution": "MERGE_METHOD_1_LATER_TRACE_KEPT_UNCHANGED",
-                  "overlap_seconds": 7.586607,
+                  "overlap_seconds": 11.236607,
                   "overlaps": 1,
                   "requested_seconds": 90000.0,
                   "sample_period_seconds": 0.05,
                   "status": "FULL"
                 },
                 "epoch": [
-                  "2026-12-20T23:00:00.013393Z",
-                  "2026-12-21T23:59:59.963393Z"
+                  "2026-12-21T23:00:00.013393Z",
+                  "2026-12-22T23:59:59.963393Z"
                 ],
                 "location": "",
                 "n_samples": 1800000,
                 "nslc_requested": "MX.TLIG..BHZ",
                 "outcome": "DATA_RETURNED",
                 "provider": "IRIS",
-                "raw_samples_sha256": "26708e4cd2eaf978d24d44dcc009690e4fefb5f69ae8ceff8e04d1693c9df7e6",
+                "raw_samples_sha256": "8933764251631f3c3f9b79c954c32797107640d52a55a502d8af0947b895ef76",
                 "reason": null,
                 "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
                 "response_epoch": {
@@ -4042,12 +4336,12 @@
                 "traces_before_merge": 2,
                 "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=MX.TLIG, THD=0.0600, z=-1.25, baseline_mean=0.1200, baseline_std=0.0479, n=91, rate=20Hz",
+            "reason": "sta=MX.TLIG, THD=0.0828, z=-0.78, baseline_mean=0.1200, baseline_std=0.0479, n=91, rate=20Hz",
             "role": "CONFIGURED_PRIMARY",
             "selected": true,
             "station": "MX.TLIG"
@@ -4068,7 +4362,7 @@
         "region_configuration_sha256": "55ce04700b9cf89d4fee76cb1c636d30fd064fe6b4a2fd6ad5bcbb4cff14c205",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -4140,7 +4434,7 @@
     },
     "norcal_hayward": {
       "agreement": "single_method",
-      "combined_risk": 0.03791471678072771,
+      "combined_risk": 0.022399467518235648,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -4249,7 +4543,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "CALIBRATED: n=91, window 2026-08-14..2026-11-12, end 40 d before the scored day",
+            "reason": "CALIBRATED: n=91, window 2026-08-14..2026-11-12, end 41 d before the scored day",
             "rule_version": "calibration-eligibility-v3",
             "status": "calibrated"
           },
@@ -4257,12 +4551,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=BK.BRK, THD=0.3794, z=-0.40, baseline_mean=0.4477, baseline_std=0.1697, n=91, rate=40Hz",
-          "raw_secondary": 49.32542882214104,
-          "raw_value": 0.37936406938230965,
-          "risk_score": 0.03791471678072771,
+          "notes": "sta=BK.BRK, THD=0.2916, z=-0.92, baseline_mean=0.4477, baseline_std=0.1697, n=91, rate=40Hz",
+          "raw_secondary": 193.28074635218536,
+          "raw_value": 0.29161550847838413,
+          "risk_score": 0.022399467518235648,
           "sample_rate_hz": 40.0,
-          "z_score": -0.4028427739757431
+          "z_score": -0.9200177493921452
         }
       },
       "confidence": 0.5,
@@ -4272,7 +4566,7 @@
         "segments_defined": 4,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -4338,7 +4632,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -4348,7 +4642,7 @@
               "basis": "RETAINED_THD_TRACE_EPOCH",
               "blocking": [],
               "epochs": [
-                "2026-12-21T23:59:59.994538"
+                "2026-12-22T23:59:59.994538"
               ],
               "observation_updates": 1,
               "report_days": 1,
@@ -4365,14 +4659,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "norcal_hayward",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -4403,15 +4697,15 @@
                   "status": "FULL"
                 },
                 "epoch": [
-                  "2026-12-20T23:00:00.019538Z",
-                  "2026-12-21T23:59:59.994538Z"
+                  "2026-12-21T23:00:00.019538Z",
+                  "2026-12-22T23:59:59.994538Z"
                 ],
                 "location": "00",
                 "n_samples": 3600000,
                 "nslc_requested": "BK.BRK.00.BHZ",
                 "outcome": "DATA_RETURNED",
                 "provider": "NCEDC",
-                "raw_samples_sha256": "7aa570f0d22418c7c2672504c7075078a0a703b0548cb6f4ad4b4efd3e5c7ab6",
+                "raw_samples_sha256": "0cfcc473920f5145f1356e8c4d93bd138896b55a5ad5ffc30f930b9fa081db00",
                 "reason": null,
                 "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
                 "response_epoch": {
@@ -4435,15 +4729,15 @@
                 },
                 "trace_id": "BK.BRK.00.BHZ",
                 "traces_after_merge": 1,
-                "traces_before_merge": 1,
+                "traces_before_merge": 2,
                 "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=BK.BRK, THD=0.3794, z=-0.40, baseline_mean=0.4477, baseline_std=0.1697, n=91, rate=40Hz",
+            "reason": "sta=BK.BRK, THD=0.2916, z=-0.92, baseline_mean=0.4477, baseline_std=0.1697, n=91, rate=40Hz",
             "role": "CONFIGURED_PRIMARY",
             "selected": true,
             "station": "BK.BRK"
@@ -4455,7 +4749,7 @@
         "region_configuration_sha256": "e5c0661e0b0b56c316dceab074c242ee930e7bad2768d7d255bdb5622bc7b019",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -4509,7 +4803,7 @@
     },
     "ridgecrest": {
       "agreement": "single_method",
-      "combined_risk": 0.03321587583646223,
+      "combined_risk": 0.02584619053623295,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -4618,7 +4912,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "SHARED_SUPPORT: calibrated (n=91, window 2026-08-14..2026-11-12, end 40 d) shared by ridgecrest,socal_saf_coachella,socal_saf_mojave",
+            "reason": "SHARED_SUPPORT: calibrated (n=91, window 2026-08-14..2026-11-12, end 41 d) shared by ridgecrest,socal_saf_coachella,socal_saf_mojave",
             "rule_version": "calibration-eligibility-v3",
             "status": "shared_station"
           },
@@ -4626,12 +4920,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=IU.TUC, THD=0.3295, z=-0.56, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
-          "raw_secondary": 561785.1552307983,
-          "raw_value": 0.32947838517712746,
-          "risk_score": 0.03321587583646223,
+          "notes": "sta=IU.TUC, THD=0.3113, z=-0.81, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
+          "raw_secondary": 287832.79862760915,
+          "raw_value": 0.31125118818024705,
+          "risk_score": 0.02584619053623295,
           "sample_rate_hz": 40.0,
-          "z_score": -0.559470805451259
+          "z_score": -0.8051269821255685
         }
       },
       "confidence": 0.5,
@@ -4641,7 +4935,7 @@
         "segments_defined": 3,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -4709,7 +5003,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -4719,7 +5013,7 @@
               "basis": "RETAINED_THD_TRACE_EPOCH",
               "blocking": [],
               "epochs": [
-                "2026-12-21T23:59:59.994538"
+                "2026-12-22T23:59:59.994538"
               ],
               "observation_updates": 1,
               "report_days": 1,
@@ -4736,14 +5030,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "ridgecrest",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -4767,22 +5061,22 @@
                   "nonfinite_or_masked_handling": "NONE",
                   "nonfinite_or_masked_seconds": 0.0,
                   "overlap_resolution": "MERGE_METHOD_1_LATER_TRACE_KEPT_UNCHANGED",
-                  "overlap_seconds": 5.405462,
+                  "overlap_seconds": 7.680462,
                   "overlaps": 1,
                   "requested_seconds": 90000.0,
                   "sample_period_seconds": 0.025,
                   "status": "FULL"
                 },
                 "epoch": [
-                  "2026-12-20T23:00:00.019538Z",
-                  "2026-12-21T23:59:59.994538Z"
+                  "2026-12-21T23:00:00.019538Z",
+                  "2026-12-22T23:59:59.994538Z"
                 ],
                 "location": "00",
                 "n_samples": 3600000,
                 "nslc_requested": "IU.TUC.00.BHZ",
                 "outcome": "DATA_RETURNED",
                 "provider": "IRIS",
-                "raw_samples_sha256": "17e0b7777862eaa74207461b19ba76340f73775475a1c026b7ec14cd5bd129a9",
+                "raw_samples_sha256": "10108635d4272a0f3f6a0c3efe514f6c66707980918908a04eece636beb6abc9",
                 "reason": null,
                 "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
                 "response_epoch": {
@@ -4803,12 +5097,12 @@
                 "traces_before_merge": 2,
                 "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=IU.TUC, THD=0.3295, z=-0.56, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
+            "reason": "sta=IU.TUC, THD=0.3113, z=-0.81, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
             "role": "CONFIGURED_PRIMARY",
             "selected": true,
             "station": "IU.TUC"
@@ -4820,7 +5114,7 @@
         "region_configuration_sha256": "701837bbe41a546d16b25ce3c647af6268dec27b99d835394312dd3520213467",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -4872,13 +5166,13 @@
     },
     "socal_saf_coachella": {
       "agreement": "single_method",
-      "combined_risk": 0.03321587583646223,
+      "combined_risk": 0.02584619053623295,
       "components": {
         "fault_correlation": {
           "available": false,
           "calibration": {
             "eligible_for_tiering": false,
-            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-22 past valid_through 2026-09-09 (STALE)",
+            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-23 past valid_through 2026-09-09 (STALE)",
             "rule_version": "calibration-eligibility-v3",
             "status": "expired"
           },
@@ -4886,7 +5180,7 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "fault_correlation",
-          "notes": "calibration unavailable: scored day 2026-12-22 past valid_through 2026-09-09 (STALE)",
+          "notes": "calibration unavailable: scored day 2026-12-23 past valid_through 2026-09-09 (STALE)",
           "raw_secondary": null,
           "raw_value": 0.0,
           "risk_score": 0.0
@@ -4981,7 +5275,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "SHARED_SUPPORT: calibrated (n=91, window 2026-08-14..2026-11-12, end 40 d) shared by ridgecrest,socal_saf_coachella,socal_saf_mojave",
+            "reason": "SHARED_SUPPORT: calibrated (n=91, window 2026-08-14..2026-11-12, end 41 d) shared by ridgecrest,socal_saf_coachella,socal_saf_mojave",
             "rule_version": "calibration-eligibility-v3",
             "status": "shared_station"
           },
@@ -4989,12 +5283,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=IU.TUC, THD=0.3295, z=-0.56, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
-          "raw_secondary": 561785.1552307983,
-          "raw_value": 0.32947838517712746,
-          "risk_score": 0.03321587583646223,
+          "notes": "sta=IU.TUC, THD=0.3113, z=-0.81, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
+          "raw_secondary": 287832.79862760915,
+          "raw_value": 0.31125118818024705,
+          "risk_score": 0.02584619053623295,
           "sample_rate_hz": 40.0,
-          "z_score": -0.559470805451259
+          "z_score": -0.8051269821255685
         }
       },
       "confidence": 0.5,
@@ -5004,7 +5298,7 @@
         "segments_defined": 3,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -5018,7 +5312,7 @@
         "excluded": {
           "fault_correlation": {
             "code": "CAPSULE_PAST_VALID_THROUGH",
-            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-22 past valid_through 2026-09-09 (STALE)",
+            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-23 past valid_through 2026-09-09 (STALE)",
             "state": "EXPIRED"
           },
           "lambda_geo": {
@@ -5072,7 +5366,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -5082,7 +5376,7 @@
               "basis": "RETAINED_THD_TRACE_EPOCH",
               "blocking": [],
               "epochs": [
-                "2026-12-21T23:59:59.994538"
+                "2026-12-22T23:59:59.994538"
               ],
               "observation_updates": 1,
               "report_days": 1,
@@ -5099,14 +5393,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "socal_saf_coachella",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -5130,22 +5424,22 @@
                   "nonfinite_or_masked_handling": "NONE",
                   "nonfinite_or_masked_seconds": 0.0,
                   "overlap_resolution": "MERGE_METHOD_1_LATER_TRACE_KEPT_UNCHANGED",
-                  "overlap_seconds": 5.405462,
+                  "overlap_seconds": 7.680462,
                   "overlaps": 1,
                   "requested_seconds": 90000.0,
                   "sample_period_seconds": 0.025,
                   "status": "FULL"
                 },
                 "epoch": [
-                  "2026-12-20T23:00:00.019538Z",
-                  "2026-12-21T23:59:59.994538Z"
+                  "2026-12-21T23:00:00.019538Z",
+                  "2026-12-22T23:59:59.994538Z"
                 ],
                 "location": "00",
                 "n_samples": 3600000,
                 "nslc_requested": "IU.TUC.00.BHZ",
                 "outcome": "DATA_RETURNED",
                 "provider": "IRIS",
-                "raw_samples_sha256": "17e0b7777862eaa74207461b19ba76340f73775475a1c026b7ec14cd5bd129a9",
+                "raw_samples_sha256": "10108635d4272a0f3f6a0c3efe514f6c66707980918908a04eece636beb6abc9",
                 "reason": null,
                 "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
                 "response_epoch": {
@@ -5166,12 +5460,12 @@
                 "traces_before_merge": 2,
                 "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=IU.TUC, THD=0.3295, z=-0.56, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
+            "reason": "sta=IU.TUC, THD=0.3113, z=-0.81, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
             "role": "CONFIGURED_PRIMARY",
             "selected": true,
             "station": "IU.TUC"
@@ -5183,7 +5477,7 @@
         "region_configuration_sha256": "701837bbe41a546d16b25ce3c647af6268dec27b99d835394312dd3520213467",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -5235,7 +5529,7 @@
     },
     "socal_saf_mojave": {
       "agreement": "single_method",
-      "combined_risk": 0.03321587583646223,
+      "combined_risk": 0.02584619053623295,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -5344,7 +5638,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "SHARED_SUPPORT: calibrated (n=91, window 2026-08-14..2026-11-12, end 40 d) shared by ridgecrest,socal_saf_coachella,socal_saf_mojave",
+            "reason": "SHARED_SUPPORT: calibrated (n=91, window 2026-08-14..2026-11-12, end 41 d) shared by ridgecrest,socal_saf_coachella,socal_saf_mojave",
             "rule_version": "calibration-eligibility-v3",
             "status": "shared_station"
           },
@@ -5352,12 +5646,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=IU.TUC, THD=0.3295, z=-0.56, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
-          "raw_secondary": 561785.1552307983,
-          "raw_value": 0.32947838517712746,
-          "risk_score": 0.03321587583646223,
+          "notes": "sta=IU.TUC, THD=0.3113, z=-0.81, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
+          "raw_secondary": 287832.79862760915,
+          "raw_value": 0.31125118818024705,
+          "risk_score": 0.02584619053623295,
           "sample_rate_hz": 40.0,
-          "z_score": -0.559470805451259
+          "z_score": -0.8051269821255685
         }
       },
       "confidence": 0.5,
@@ -5367,7 +5661,7 @@
         "segments_defined": 4,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -5435,7 +5729,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -5445,7 +5739,7 @@
               "basis": "RETAINED_THD_TRACE_EPOCH",
               "blocking": [],
               "epochs": [
-                "2026-12-21T23:59:59.994538"
+                "2026-12-22T23:59:59.994538"
               ],
               "observation_updates": 1,
               "report_days": 1,
@@ -5462,14 +5756,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "socal_saf_mojave",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -5493,22 +5787,22 @@
                   "nonfinite_or_masked_handling": "NONE",
                   "nonfinite_or_masked_seconds": 0.0,
                   "overlap_resolution": "MERGE_METHOD_1_LATER_TRACE_KEPT_UNCHANGED",
-                  "overlap_seconds": 5.405462,
+                  "overlap_seconds": 7.680462,
                   "overlaps": 1,
                   "requested_seconds": 90000.0,
                   "sample_period_seconds": 0.025,
                   "status": "FULL"
                 },
                 "epoch": [
-                  "2026-12-20T23:00:00.019538Z",
-                  "2026-12-21T23:59:59.994538Z"
+                  "2026-12-21T23:00:00.019538Z",
+                  "2026-12-22T23:59:59.994538Z"
                 ],
                 "location": "00",
                 "n_samples": 3600000,
                 "nslc_requested": "IU.TUC.00.BHZ",
                 "outcome": "DATA_RETURNED",
                 "provider": "IRIS",
-                "raw_samples_sha256": "17e0b7777862eaa74207461b19ba76340f73775475a1c026b7ec14cd5bd129a9",
+                "raw_samples_sha256": "10108635d4272a0f3f6a0c3efe514f6c66707980918908a04eece636beb6abc9",
                 "reason": null,
                 "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
                 "response_epoch": {
@@ -5529,12 +5823,12 @@
                 "traces_before_merge": 2,
                 "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=IU.TUC, THD=0.3295, z=-0.56, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
+            "reason": "sta=IU.TUC, THD=0.3113, z=-0.81, baseline_mean=0.3710, baseline_std=0.0655, n=91, rate=40Hz",
             "role": "CONFIGURED_PRIMARY",
             "selected": true,
             "station": "IU.TUC"
@@ -5546,7 +5840,7 @@
         "region_configuration_sha256": "701837bbe41a546d16b25ce3c647af6268dec27b99d835394312dd3520213467",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -5598,7 +5892,7 @@
     },
     "tokyo_kanto": {
       "agreement": "single_method",
-      "combined_risk": 0.023186186061138564,
+      "combined_risk": 0.024702564957124553,
       "components": {
         "fault_correlation": {
           "available": false,
@@ -5624,12 +5918,12 @@
             "calibrated_on": "2026-12-02",
             "calibration_sha256": "933c522ad342f0593de6c66984c84f2f59a87229e882fb4d9d72f91e744bbd7f",
             "measurement": {
-              "as_of": "2026-12-22T23:59:59",
+              "as_of": "2026-12-23T23:59:59",
               "data_end_day": "2026-10-28",
-              "input_selection_sha256": "17a1fc8bbc438ccd814324267091cab5248b73a6ca9e49d9bd396c4c38b2cc61",
-              "input_sha256": "d13eb9c85920c0176b0cf6e2b9ce15ff2cadceb918d36ecfdead944d68c2bc15",
+              "input_selection_sha256": "06ac6a39ce240fd2932f01c9a74be5b5d1fe1d749f23f7e458bdc4e3e47ef82b",
+              "input_sha256": "5697e9218cc9c51e60a551ec025a279a8c64aef37187e7eb944de6a94a8fcdf0",
               "lambda_max": null,
-              "observation_age_days": 61,
+              "observation_age_days": 62,
               "observation_content": {
                 "detail": "FULL_SUPPORT_EPOCH_TOO_OLD",
                 "encoding": "lg-observation-content-c14n-v1",
@@ -5642,80 +5936,75 @@
               "retrieval": {
                 "catalog_mtime_utc": "2026-11-11T16:38:02Z",
                 "files_mtime_utc": {
-                  "G100": "2026-12-19T12:03:39Z",
-                  "G114": "2026-12-24T12:25:01Z",
-                  "G115": "2026-12-24T12:25:01Z",
-                  "G144": "2026-12-24T12:25:01Z",
-                  "G163": "2026-12-24T12:25:02Z",
-                  "G171": "2026-12-24T12:25:02Z",
-                  "G178": "2026-12-24T12:25:02Z",
-                  "G183": "2026-12-24T12:25:02Z",
-                  "G194": "2026-12-24T12:25:03Z",
-                  "G206": "2026-12-24T12:25:03Z",
-                  "G222": "2026-12-24T12:25:03Z",
-                  "G223": "2026-12-24T12:25:03Z",
-                  "G224": "2026-12-24T12:25:03Z",
-                  "G229": "2026-12-24T12:25:03Z",
-                  "G231": "2026-12-24T12:25:04Z",
-                  "G248": "2026-12-24T12:25:04Z",
-                  "G250": "2026-12-24T12:25:04Z",
-                  "G251": "2026-12-24T12:25:04Z",
-                  "H023": "2026-12-24T12:25:04Z",
-                  "I001": "2026-12-24T12:25:05Z",
-                  "I002": "2026-12-24T12:25:05Z",
-                  "I003": "2026-12-24T12:25:05Z",
-                  "I005": "2026-12-24T12:25:06Z",
-                  "I006": "2026-12-24T12:25:06Z",
-                  "I007": "2026-12-24T12:25:06Z",
-                  "I010": "2026-12-24T12:25:07Z",
-                  "I011": "2026-12-24T12:25:07Z",
-                  "I012": "2026-12-24T12:25:07Z",
-                  "I013": "2026-12-24T12:25:08Z",
-                  "I014": "2026-12-24T12:25:08Z",
-                  "I015": "2026-12-24T12:25:09Z",
-                  "I016": "2026-12-24T12:25:09Z",
-                  "I018": "2026-12-24T12:25:09Z",
-                  "I019": "2026-12-24T12:25:10Z",
-                  "I020": "2026-12-24T12:25:10Z",
-                  "I021": "2026-12-24T12:25:10Z",
-                  "I022": "2026-12-24T12:25:11Z",
-                  "I023": "2026-12-24T12:25:11Z"
+                  "G100": "2026-12-25T12:22:35Z",
+                  "G114": "2026-12-25T12:22:36Z",
+                  "G115": "2026-12-25T12:22:36Z",
+                  "G144": "2026-12-25T12:22:36Z",
+                  "G163": "2026-12-25T12:22:37Z",
+                  "G171": "2026-12-25T12:22:37Z",
+                  "G178": "2026-12-25T12:22:37Z",
+                  "G183": "2026-12-25T12:22:37Z",
+                  "G194": "2026-12-25T12:22:37Z",
+                  "G206": "2026-12-25T12:22:38Z",
+                  "G222": "2026-12-25T12:22:38Z",
+                  "G223": "2026-12-25T12:22:38Z",
+                  "G224": "2026-12-25T12:22:38Z",
+                  "G229": "2026-12-25T12:22:38Z",
+                  "G231": "2026-12-25T12:22:38Z",
+                  "G248": "2026-12-25T12:22:39Z",
+                  "G250": "2026-12-25T12:22:39Z",
+                  "G251": "2026-12-25T12:22:39Z",
+                  "H023": "2026-12-25T12:22:39Z",
+                  "I001": "2026-12-25T12:22:39Z",
+                  "I002": "2026-12-25T12:22:40Z",
+                  "I003": "2026-12-25T12:22:40Z",
+                  "I005": "2026-12-25T12:22:40Z",
+                  "I006": "2026-12-25T12:22:41Z",
+                  "I007": "2026-12-25T12:22:41Z",
+                  "I010": "2026-12-25T12:22:41Z",
+                  "I011": "2026-12-25T12:22:42Z",
+                  "I012": "2026-12-25T12:22:42Z",
+                  "I013": "2026-12-25T12:22:42Z",
+                  "I014": "2026-12-25T12:22:43Z",
+                  "I015": "2026-12-25T12:22:43Z",
+                  "I016": "2026-12-25T12:22:43Z",
+                  "I018": "2026-12-25T12:22:44Z",
+                  "I019": "2026-12-25T12:22:44Z",
+                  "I020": "2026-12-25T12:22:45Z",
+                  "I021": "2026-12-25T12:22:45Z",
+                  "I022": "2026-12-25T12:22:45Z",
+                  "I023": "2026-12-25T12:22:46Z"
                 },
-                "newest_mtime_utc": "2026-12-24T12:25:11Z",
-                "oldest_mtime_utc": "2026-12-19T12:03:39Z"
+                "newest_mtime_utc": "2026-12-25T12:22:46Z",
+                "oldest_mtime_utc": "2026-12-25T12:22:35Z"
               },
-              "selection_reason": "latest full-support epoch is 61 d before the scored day (> 45)",
+              "selection_reason": "latest full-support epoch is 62 d before the scored day (> 45)",
               "selection_status": "FULL_SUPPORT_EPOCH_TOO_OLD",
               "series": [
                 [
-                  "2026-09-24",
-                  0.002046804005988955,
-                  false
-                ],
-                [
                   "2026-09-25",
-                  0.003070206008979813,
+                  0.004445254779590442,
                   false
                 ],
                 [
                   "2026-09-26",
-                  0.00741696845093771,
+                  0.006667882169383886,
                   false
                 ],
                 [
                   "2026-09-27",
-                  0.00936485443178847,
+                  0.008436638065181995,
                   false
                 ],
                 [
                   "2026-09-28",
-                  0.009563151363918523,
+                  0.009649474293030515,
                   false
                 ],
                 [
                   "2026-09-29",
-                  0.010951693680709336,
-                  true
+                  0.008727426824666196,
+                  false
                 ],
                 [
                   "2026-09-30",
@@ -5906,7 +6195,7 @@
                 ],
                 "latest_file_end_day": "2026-10-28",
                 "rule": "File ends bound possible support; interior gaps and the producer support grid determine the observation.",
-                "scored_day": "2026-12-22",
+                "scored_day": "2026-12-23",
                 "selected_files": {
                   "G100": {
                     "file": "G100.igs20.tenv",
@@ -6239,7 +6528,7 @@
           },
           "calibration": {
             "eligible_for_tiering": false,
-            "reason": "FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 61 d before the scored day (> 45)",
+            "reason": "FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 62 d before the scored day (> 45)",
             "rule_version": "lg-integration-candidate-v1",
             "status": "missing"
           },
@@ -6247,7 +6536,7 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "lambda_geo",
-          "notes": "LG candidate unavailable: FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 61 d before the scored day (> 45)",
+          "notes": "LG candidate unavailable: FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 62 d before the scored day (> 45)",
           "raw_secondary": null,
           "raw_value": 0.0,
           "risk_score": 0.0,
@@ -6316,7 +6605,7 @@
           },
           "calibration": {
             "eligible_for_tiering": true,
-            "reason": "SHARED_SUPPORT: calibrated (n=89, window 2026-08-14..2026-11-12, end 40 d) shared by kumamoto,tokyo_kanto",
+            "reason": "SHARED_SUPPORT: calibrated (n=89, window 2026-08-14..2026-11-12, end 41 d) shared by kumamoto,tokyo_kanto",
             "rule_version": "calibration-eligibility-v3",
             "status": "shared_station"
           },
@@ -6324,12 +6613,12 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "seismic_thd",
-          "notes": "sta=IU.MAJO, THD=0.2945, z=-0.89, baseline_mean=0.3774, baseline_std=0.0928, n=89, rate=40Hz",
-          "raw_secondary": 142343.88653087613,
-          "raw_value": 0.29445246658013213,
-          "risk_score": 0.023186186061138564,
+          "notes": "sta=IU.MAJO, THD=0.2991, z=-0.84, baseline_mean=0.3774, baseline_std=0.0928, n=89, rate=40Hz",
+          "raw_secondary": 314494.8042376555,
+          "raw_value": 0.2991433846948648,
+          "risk_score": 0.024702564957124553,
           "sample_rate_hz": 40.0,
-          "z_score": -0.8937937979620479
+          "z_score": -0.843247834762515
         }
       },
       "confidence": 0.5,
@@ -6339,7 +6628,7 @@
         "segments_defined": 0,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {
         "seismic_thd": 1.0
       },
@@ -6358,7 +6647,7 @@
           },
           "lambda_geo": {
             "code": "FULL_SUPPORT_EPOCH_TOO_OLD",
-            "reason": "FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 61 d before the scored day (> 45)",
+            "reason": "FULL_SUPPORT_EPOCH_TOO_OLD: latest full-support epoch is 62 d before the scored day (> 45)",
             "state": "UNAVAILABLE"
           }
         },
@@ -6406,7 +6695,7 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "THD",
             "THD"
           ],
           "method_set_label": "THD",
@@ -6416,7 +6705,7 @@
               "basis": "RETAINED_THD_TRACE_EPOCH",
               "blocking": [],
               "epochs": [
-                "2026-12-21T23:59:59.994538"
+                "2026-12-22T23:59:59.994536"
               ],
               "observation_updates": 1,
               "report_days": 1,
@@ -6433,14 +6722,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          0,
           0
         ]
       },
       "region": "tokyo_kanto",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -6459,8 +6748,8 @@
                 "selector_basis": "WILDCARD_LOCATION_NOT_PINNED",
                 "typed_outcome": "AUTH_REQUIRED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
@@ -6480,33 +6769,33 @@
                 "coverage": {
                   "coverage_fraction": 1.0,
                   "coverage_version": "thd-coverage-facts-v2",
-                  "covered_seconds": 89999.980462,
+                  "covered_seconds": 89999.980464,
                   "edge_fill": "NONE",
-                  "extent_seconds": 89999.980462,
+                  "extent_seconds": 89999.980464,
                   "fill": "NONE",
                   "gap_seconds": 0,
                   "gaps": 0,
-                  "missing_head_seconds": 0.019538,
+                  "missing_head_seconds": 0.019536,
                   "missing_tail_seconds": 0.0,
                   "nonfinite_or_masked_handling": "NONE",
                   "nonfinite_or_masked_seconds": 0.0,
                   "overlap_resolution": "MERGE_METHOD_1_LATER_TRACE_KEPT_UNCHANGED",
-                  "overlap_seconds": 0.555462,
+                  "overlap_seconds": 4.205462,
                   "overlaps": 1,
                   "requested_seconds": 90000.0,
                   "sample_period_seconds": 0.025,
                   "status": "FULL"
                 },
                 "epoch": [
-                  "2026-12-20T23:00:00.019538Z",
-                  "2026-12-21T23:59:59.994538Z"
+                  "2026-12-21T23:00:00.019536Z",
+                  "2026-12-22T23:59:59.994536Z"
                 ],
                 "location": "00",
                 "n_samples": 3600000,
                 "nslc_requested": "IU.MAJO.00.BHZ",
                 "outcome": "DATA_RETURNED",
                 "provider": "IRIS",
-                "raw_samples_sha256": "17fe235cbe5ef7152274be2e3278a22291a17c6e594b8dfd966d79bb39709eaf",
+                "raw_samples_sha256": "29a9303b5ed67e34995661047774f360191a11da5cab038098c5a54fdf5d7617",
                 "reason": null,
                 "response": "NOT_REMOVED (raw counts; demean and linear detrend only)",
                 "response_epoch": {
@@ -6527,12 +6816,12 @@
                 "traces_before_merge": 2,
                 "typed_outcome": "DATA_RETURNED",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
-            "reason": "sta=IU.MAJO, THD=0.2945, z=-0.89, baseline_mean=0.3774, baseline_std=0.0928, n=89, rate=40Hz",
+            "reason": "sta=IU.MAJO, THD=0.2991, z=-0.84, baseline_mean=0.3774, baseline_std=0.0928, n=89, rate=40Hz",
             "role": "CONFIGURED_FALLBACK",
             "selected": true,
             "station": "IU.MAJO"
@@ -6544,7 +6833,7 @@
         "region_configuration_sha256": "a51daaf7e659b7c024c84f031d4d12ab4e26c352e3e9b77289a45bcf57ddeafc",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -6622,7 +6911,7 @@
           "available": false,
           "calibration": {
             "eligible_for_tiering": false,
-            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-22 past valid_through 2026-09-09 (STALE)",
+            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-23 past valid_through 2026-09-09 (STALE)",
             "rule_version": "calibration-eligibility-v3",
             "status": "expired"
           },
@@ -6630,7 +6919,7 @@
           "is_critical": false,
           "is_elevated": false,
           "name": "fault_correlation",
-          "notes": "calibration unavailable: scored day 2026-12-22 past valid_through 2026-09-09 (STALE)",
+          "notes": "calibration unavailable: scored day 2026-12-23 past valid_through 2026-09-09 (STALE)",
           "raw_secondary": null,
           "raw_value": 0.0,
           "risk_score": 0.0
@@ -6665,7 +6954,7 @@
         "segments_defined": 3,
         "segments_working": 0
       },
-      "date": "2026-12-22T00:00:00",
+      "date": "2026-12-23T00:00:00",
       "effective_weights": {},
       "method_set": {
         "comparability_complete": false,
@@ -6675,7 +6964,7 @@
         "excluded": {
           "fault_correlation": {
             "code": "CAPSULE_PAST_VALID_THROUGH",
-            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-22 past valid_through 2026-09-09 (STALE)",
+            "reason": "CAPSULE_PAST_VALID_THROUGH: scored day 2026-12-23 past valid_through 2026-09-09 (STALE)",
             "state": "EXPIRED"
           },
           "lambda_geo": {
@@ -6720,14 +7009,18 @@
           "method_set_history": [
             null,
             null,
-            null,
+            "NONE",
             "NONE"
           ],
           "method_set_label": "NONE",
           "not_confirmed_reasons": [],
           "observation_updates": {},
           "regime": "calibration-eligibility-v3|method-comparability-v3",
-          "regime_transition": null,
+          "regime_transition": {
+            "days_back": 1,
+            "kind": "MEASUREMENT_SUPPORT",
+            "reason": "support unknown or changed; start a new confirmation sequence"
+          },
           "report_days": 0,
           "report_days_met": false,
           "resets_on_method_set_change": true
@@ -6735,14 +7028,14 @@
         "tier_history": [
           null,
           null,
-          null,
+          -1,
           -1
         ]
       },
       "region": "turkey_kahramanmaras",
       "thd_attempts": {
         "schema": "thd-station-attempts-v3",
-        "scored_day": "2026-12-22",
+        "scored_day": "2026-12-23",
         "stations": [
           {
             "attempted": true,
@@ -6761,8 +7054,8 @@
                 "selector_basis": "PINNED RETAINED: served trace id IU.ANTO.00.BHZ on scored 10-03,10-04,10-05,10-06 (view-2026-10-06 d3_daily_station_attempts; grassmann 3227c6a6 station_pins.json sha256 ef2d6c22401c0d17)",
                 "typed_outcome": "NO_DATA",
                 "window_requested": [
-                  "2026-12-20T23:00:00",
-                  "2026-12-22T00:00:00"
+                  "2026-12-21T23:00:00",
+                  "2026-12-23T00:00:00"
                 ]
               }
             ],
@@ -6778,7 +7071,7 @@
         "region_configuration_sha256": "9fe8cb3ba4f3569a667f414420c5cf826afbdf731ba54b3d415a9041fb888a5f",
         "schema": "thd-station-configuration-v1",
         "source": {
-          "commit": "e23d1978a8b9bbcd0e659bb5a5a4be3440703048",
+          "commit": "7f925e86809ad3751914680e5f8586dd9cb82198",
           "commit_status": "HEAD_CLEAN",
           "files": {
             "monitoring/src/run_ensemble_daily.py": "0a3e4d297e6e3cfd2d95f8a91cfbbcc027e7c7542bec270eedabd611f120010c",
@@ -6830,8 +7123,8 @@
     }
   },
   "revision": {
-    "date": "2026-12-22",
-    "fired_utc": "2026-12-24T12:35:35.297923Z",
+    "date": "2026-12-23",
+    "fired_utc": "2026-12-25T12:27:48.939535Z",
     "inputs": {
       "entries": [
         {
@@ -6934,18 +7227,33 @@
           "sha256": "6728d1e59366333cc65889cb8ef1041097259fd31ca15a74fcdc0b9f0f4f0188"
         },
         {
-          "byte_length": 42,
+          "byte_length": 274093,
           "data_day": "2026-12-22",
-          "identity": "2026-12-22",
+          "identity": "20261224T123535297923Z-f4814b05",
+          "keyset": null,
+          "kind": "prior_revision",
+          "sha256": "fd7836cc00b16c0955d478e0eb64f7663d41ffbfef3e86c2f70300545d24aa4f"
+        },
+        {
+          "byte_length": 42,
+          "data_day": "2026-12-23",
+          "identity": "2026-12-23",
           "keyset": null,
           "kind": "scored_day",
-          "sha256": "2650caa4d4c58406f6609f4df478229ee1f87bf5f950a85b14647ea39f8a4657"
+          "sha256": "1a081d25e4a8e8e2b7e1ba590590a48d4135ca37b6303f780f1bb3d6b3ea1463"
         }
       ],
       "schema": "geospec-ensemble-inputs-capsule-v1"
     },
-    "inputs_sha256": "85a16954de07dd1445881b4cc8478098b38e5dcb57ca40a70b2d1249662f09e8",
+    "inputs_sha256": "f48380a1d9e5f93a383327e0eb8a783929c4da59f87d609d4fd519188648cf92",
     "persistence_inputs": [
+      {
+        "date": "2026-12-22",
+        "kind": "revision",
+        "legacy": null,
+        "run_id": "20261224T123535297923Z-f4814b05",
+        "sha256": "fd7836cc00b16c0955d478e0eb64f7663d41ffbfef3e86c2f70300545d24aa4f"
+      },
       {
         "date": "2026-12-21",
         "kind": "hole",
@@ -6959,22 +7267,15 @@
         "legacy": null,
         "run_id": null,
         "sha256": null
-      },
-      {
-        "date": "2026-12-19",
-        "kind": "hole",
-        "legacy": null,
-        "run_id": null,
-        "sha256": null
       }
     ],
     "reason": null,
-    "run_id": "20261224T123535297923Z-f4814b05",
+    "run_id": "20261225T122748939535Z-bd1cb3b3",
     "schema": "geospec-ensemble-revision-v1",
-    "scored_day_utc": "2026-12-22",
+    "scored_day_utc": "2026-12-23",
     "source_index": {
-      "entry_count": 107,
-      "prefix_sha256": "c6321c3d2f2ea6c411087512db38a8f403f3610985ac587fbf91f3dbc7cd9068"
+      "entry_count": 108,
+      "prefix_sha256": "3757a61a2dbd5958307ecd19203d2be6bcc0df04e21cb717bced28b7d8d3fd09"
     },
     "supersedes": null
   },
@@ -6985,10 +7286,10 @@
       "groups": {
         "THD|calibration-eligibility-v3|method-comparability-v3|THD:THD_STATION_BASELINE:max_age=50,min_lag=30,convention=thd-daily-measurement-v1|THD:SeismicTHDAnalyzer.analyze_window@9cb122ea13b8+thd_to_risk_with_baseline@06687c9aed44|operator_class=thd-operator-class-v1:b236fd4a9c010bfb|THD=1.0": {
           "label": "THD",
-          "max_risk": 0.03791471678072771,
-          "max_risk_region": "norcal_hayward",
+          "max_risk": 0.0359049216541948,
+          "max_risk_region": "anchorage",
           "max_risk_regions": [
-            "norcal_hayward"
+            "anchorage"
           ],
           "maximum_basis": "DESCRIPTIVE_METHOD_SCORE_WITHIN_ONE_COMPARABLE_GROUP_NOT_CALIBRATED_REGIONAL_RISK",
           "regions": [
@@ -7005,7 +7306,7 @@
         },
         "THD|calibration-eligibility-v3|method-comparability-v3|THD:THD_STATION_BASELINE:max_age=50,min_lag=30,convention=thd-daily-measurement-v1|THD:SeismicTHDAnalyzer.analyze_window@9cb122ea13b8+thd_to_risk_with_baseline@06687c9aed44|operator_class=thd-operator-class-v1:b40910ec2a5ae805|THD=1.0": {
           "label": "THD",
-          "max_risk": 0.012429729941929223,
+          "max_risk": 0.026690137634413323,
           "max_risk_region": "mexico_guerrero",
           "max_risk_regions": [
             "mexico_guerrero"
@@ -7015,9 +7316,21 @@
             "mexico_guerrero"
           ]
         },
+        "THD|calibration-eligibility-v3|method-comparability-v3|THD:THD_STATION_BASELINE:max_age=50,min_lag=30,convention=thd-daily-measurement-v1|THD:SeismicTHDAnalyzer.analyze_window@9cb122ea13b8+thd_to_risk_with_baseline@06687c9aed44|operator_class=thd-operator-class-v1:fd420772c86ae549|THD=1.0": {
+          "label": "THD",
+          "max_risk": 0.47766107708944516,
+          "max_risk_region": "campi_flegrei",
+          "max_risk_regions": [
+            "campi_flegrei"
+          ],
+          "maximum_basis": "DESCRIPTIVE_METHOD_SCORE_WITHIN_ONE_COMPARABLE_GROUP_NOT_CALIBRATED_REGIONAL_RISK",
+          "regions": [
+            "campi_flegrei"
+          ]
+        },
         "THD|calibration-eligibility-v3|method-comparability-v3|THD:THD_STATION_BASELINE:max_age=50,min_lag=30|THD:SeismicTHDAnalyzer.analyze_window@9cb122ea13b8+thd_to_risk_with_baseline@06687c9aed44|daily_operator=13d395c54e2a7e20898c090176cec0866fc310cdc4e1279cad5a08853aadc132|daily_measurement@d38f700bbe29+fetch_bound@edd7daf77c28+stitch_window@4856b33b274c|THD=1.0": {
           "label": "THD",
-          "max_risk": 0.23212193496009073,
+          "max_risk": 0.20948288663047304,
           "max_risk_region": "kaikoura",
           "max_risk_regions": [
             "kaikoura"
@@ -7033,19 +7346,19 @@
       "risk_basis": "CONDITIONAL_MEAN_OVER_INCLUDED_METHODS"
     },
     "confirmed_watch_count": 0,
-    "degraded_count": 3,
+    "degraded_count": 2,
     "max_risk": null,
     "max_risk_region": null,
-    "max_risk_withheld": "regions span 3 comparability groups; the maximum is reported per group (summary.comparison.groups)",
-    "preliminary_watch_count": 0,
+    "max_risk_withheld": "regions span 4 comparability groups; the maximum is reported per group (summary.comparison.groups)",
+    "preliminary_watch_count": 1,
     "tier_counts": {
-      "-1": 3,
+      "-1": 2,
       "0": 11,
-      "1": 0,
+      "1": 1,
       "2": 0,
       "3": 0
     },
     "total_regions": 14
   },
-  "timestamp": "2026-12-24T12:35:11.814959+00:00"
+  "timestamp": "2026-12-25T12:27:26.122683+00:00"
 }

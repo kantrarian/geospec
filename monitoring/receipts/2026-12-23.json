@@ -1,0 +1,20 @@
+{
+  "artifact_hashes": {
+    "docs/data.csv": "c182ed2a0a5492c839af68525ad1a92bfb3f281740ae86ba1e92c9f4ad73d9f5",
+    "docs/ensemble_latest.json": "ffe27ef84573ae3506968e065f1a1bcb050f3cf23e2b9c67dd984b893d130609"
+  },
+  "availability_utc": "2026-12-25T12:29:56Z",
+  "built_utc": "2026-12-25T12:30:25Z",
+  "commit_sha": "1f270230d17497e9e7a371da95bddd0e5d0261fc",
+  "day": "2026-12-23",
+  "deployment": {
+    "api_url": "https://api.github.com/repos/kantrarian/geospec/pages/builds/1503397503",
+    "created_at": "2026-12-25T12:29:17Z",
+    "error": "",
+    "id": "1503397503",
+    "source": "github-pages-build",
+    "status": "built",
+    "updated_at": "2026-12-25T12:29:56Z"
+  },
+  "schema": "geospec-publication-receipt-v2"
+}

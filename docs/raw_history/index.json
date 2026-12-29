@@ -1,34 +1,34 @@
 {
  "build": {
   "mode": "STAGED_FOR_THE_NEXT_COMMIT",
-  "parent_commit": "c564d6d1660a0071ed543ffc1b7b7c9b01e5a263"
+  "parent_commit": "f1384e051167de768fd7d58ee2805403dcb45571"
  },
  "dates": {
   "first": "2025-10-18",
-  "last": "2026-12-26"
+  "last": "2026-12-27"
  },
  "documentation": "docs/JSON_SCHEMA.md (meanings only; reports record no unit)",
  "files": {
-  "anchorage.json": "1f54a6d4fba0fb4325200b85e90e20a7f7856885a3f0245e7998da458aeb4719",
-  "campi_flegrei.json": "29c04e66f0e0c5f6a1cd5ca67be6a1ed02a303fbbb07df370bd57d3f6d62e759",
-  "cascadia.json": "26038829f83961069d5a38628b5a0db30b396a6f1188e2a999c636024a129af3",
-  "hualien.json": "979bdba4b3f46fbd0be497d1dfdec240612f8a6b9c0c96d1aeb1f907aa23b6ce",
-  "istanbul_marmara.json": "ed42928e81fc550034a0d736f96f7b818f57be56f6180f84323dc77d9205363a",
-  "kaikoura.json": "3d2b7bae3db677a93c0b0a63fc091fe169bb003d1bd8c9460c3b9a0d56c7f30c",
-  "kumamoto.json": "2ffef7042591f174dd779c6df034d7d0924780088e45e28eecb9575a9b6eecb5",
-  "mexico_guerrero.json": "ad5c3ac33ab0c140158d035f9ced90742e937fad020bfe318e71b3fb5b62cf66",
-  "norcal_hayward.json": "92f48720678037798c082d70a7fbe08df4f48a59681c4e2a146708d888967b38",
-  "ridgecrest.json": "0db506b091788c8146f7d40a31b8eb23166f464c74795f1663ebf2a2add85066",
-  "socal_saf_coachella.json": "9d5b6622887d5f6ebd098802282af6e987dcbbebb4e81bb87103394598b2e464",
-  "socal_saf_mojave.json": "d20bee60e43edccb58edbcb788a8d400c5b0308980792c565c97738b3301f6cf",
-  "tokyo_kanto.json": "c2b1bc779ac3e440b2ea66c5a392308a67ec07b676c037b5b1506d2bf94f446c",
-  "turkey_kahramanmaras.json": "2675d196758fa831aaf464a1cd849cf8eb76ea36f5af27be39971a5ef39981a8"
+  "anchorage.json": "9384f635c759b5e9520f3e4ac3fdf6d2c46f7a9a9b606911fbd8b4aa816b1115",
+  "campi_flegrei.json": "f3153f545e4100c12e83ab6d5af4b4c949a4fc45677f1fb0a0cb52c39f45e7bd",
+  "cascadia.json": "3eed4d92868544210c0c4992b16a188307cbaa891bf755e3b051ed46c7bea7f3",
+  "hualien.json": "4f59ecf2bdb90d9427a3271edc5774e59370f55b1937ad53b252801147e6ee7a",
+  "istanbul_marmara.json": "66cb0171c0db12a01d3bef9fa6b386a9857137899fcd626fab653b5303772d15",
+  "kaikoura.json": "eebc198943595ecb79be20b60dbe388da0158935969112fcf54249d2430d24f1",
+  "kumamoto.json": "02a6ece6aa7b92b0413abdeee0782900e67555211d98740c4de319a8af22097f",
+  "mexico_guerrero.json": "a98024e845a570296b3fdd163c4d9cc1fb4945470be3a0fb0df8f1f2a0fb2424",
+  "norcal_hayward.json": "df1bf18a0c1c26fed13610af39daa1c93c0e813cf9a6acb99e45db7dc3bfc0f5",
+  "ridgecrest.json": "01b835773ec50ccba53312c9a9d0230f0e4dd602407d0a1f2e3399e971117a5e",
+  "socal_saf_coachella.json": "26a677a5f882fd47d72256f56c5279840d96091f05a46c6a1069ab25d3a0967d",
+  "socal_saf_mojave.json": "a79318b1e20c4959194b989305875a7d98d0bb1576fd91a3dea0a896c3011368",
+  "tokyo_kanto.json": "bbdf95a2c3e3bca759a89d86768959093c86f9d68920316e2169ad1b1c0c795d",
+  "turkey_kahramanmaras.json": "24f150a2ca848edaa6750a3a8d6eb93f2d68e6704ef8f4fe7ae2b63b05ec3ebd"
  },
  "inputs": {
   "capsule_sha256": "a4f61f64379d7b8b2cb18f54c74ca40548bd3cd94ef463ec60ba870b3cf26d4e",
-  "data_csv_sha256": "b16c322efd1d5e44059ed9b51d4365b1f502d094bb05f00e6ecc2cd29a5055c8",
-  "journal_entries": 112,
-  "journal_sha256": "346be31245b645f603bcc7d6808064089e66cbfbb5cc96c1ac456c50b4e2169b",
+  "data_csv_sha256": "c222f71493c730fb1b2181e4000a43cde03dc6f5c6e279576591b808d02b0d92",
+  "journal_entries": 113,
+  "journal_sha256": "850d789a152d35e85568aaf6df0a3bf054dcf5053836ccbbc4da613e88ec9410",
   "undated_unparseable_capsule_records": [
    {
     "byte_length": 0,
@@ -57,8 +57,8 @@
   }
  },
  "preservation": {
-  "compared": 4606,
-  "equal": 4294,
+  "compared": 4620,
+  "equal": 4308,
   "mismatch_reasons": {
    "CSV_EQUALS_A_SUPERSEDED_REVISION": 45,
    "CSV_EQUALS_NO_RETAINED_REVISION": 36,
@@ -7158,6 +7158,66 @@
       "reason": null,
       "run_id": "20261228T123155443997Z-702922e8",
       "sha256": "8218f4a3bea549d81fa9c421ede77155d60b7c856635c9b51fe4ec612cc1c0ef",
+      "supersedes": null
+     },
+     "state": "RETROSPECTIVE_RECONSTRUCTION_NOT_ISSUED",
+     "value": 0.0
+    },
+    {
+     "components": {
+      "lambda_geo": {
+       "admission": {
+        "basis": "METHOD_SET",
+        "code": "NO_REGISTERED_FRESHNESS_POLICY",
+        "included": false,
+        "reason": "NO_REGISTERED_FRESHNESS_POLICY: lambda_geo_baselines.json:istanbul_marmara: lambda_geo has no registered baseline-age bound; qualification unknown",
+        "state": "NOT_QUALIFIED",
+        "weight": null
+       },
+       "base_weight": 0.4,
+       "calibration": {
+        "baseline_provenance": {
+         "calibrated_on": "2026-12-27",
+         "calibration_sha256": "6eb6ad5641c70c14305d277acce1da48800765fc3aff84e2c56736d50ffeb525",
+         "n_days": 90,
+         "quality": "good",
+         "source": "lambda_geo_baselines.json:istanbul_marmara",
+         "window_end": "2026-11-27",
+         "window_start": "2026-08-29"
+        },
+        "calibration": {
+         "eligible_for_tiering": false,
+         "reason": "NO_REGISTERED_FRESHNESS_POLICY: lambda_geo_baselines.json:istanbul_marmara: lambda_geo has no registered baseline-age bound; qualification unknown",
+         "rule_version": "calibration-eligibility-v3",
+         "status": "missing"
+        }
+       },
+       "effective_weight": 1.0,
+       "raw_value": 0.1,
+       "recorded_score": 0.0,
+       "station": null,
+       "warnings": [
+        "CALIBRATION_MISSING",
+        "NOT_ADMITTED_NOT_QUALIFIED",
+        "REPEATS_PREVIOUS_MEASURED_VALUE"
+       ]
+      }
+     },
+     "csv": {
+      "agreement": "no_data",
+      "methods": "0",
+      "risk": "0.0000",
+      "tier": "-1"
+     },
+     "date": "2026-12-27",
+     "original_state": "NO_QUALIFIED_METHOD",
+     "rule": "retained-component-weighted-mean-v1",
+     "source": {
+      "kind": "REVISION_CURRENT",
+      "path": "docs/ensemble/2026-12-27/20261229T123133649503Z-ada42ac4.json",
+      "reason": null,
+      "run_id": "20261229T123133649503Z-ada42ac4",
+      "sha256": "6c665854b3ec24c3bd17365662430b92cb491d711f83b634bc4bf371cd81ba58",
       "supersedes": null
      },
      "state": "RETROSPECTIVE_RECONSTRUCTION_NOT_ISSUED",

@@ -1,34 +1,34 @@
 {
  "build": {
   "mode": "STAGED_FOR_THE_NEXT_COMMIT",
-  "parent_commit": "aab4e1e2a5ea770bcddafbbb0f7c105b9a19a089"
+  "parent_commit": "3235f5dc89b272eb41aaa9f6613bec2c8cbf1f0e"
  },
  "dates": {
   "first": "2025-10-18",
-  "last": "2026-12-28"
+  "last": "2026-12-29"
  },
  "documentation": "docs/JSON_SCHEMA.md (meanings only; reports record no unit)",
  "files": {
-  "anchorage.json": "062c50e91260cca2f1e423f793b61844960a4bc946ebed535a11c053c1fe1044",
-  "campi_flegrei.json": "290baace240c48ffe696c5373d71ae9c908b7e1d57d31768224fc5a4505a8b4f",
-  "cascadia.json": "0a21d559cecd6af2b08d60d20847fb911076219aa5bc9614f7c478bfc47a86fe",
-  "hualien.json": "57a7bd88d33362e3490a909c13d602142abf1da4eb5db01b74c214532367955c",
-  "istanbul_marmara.json": "a717546e59c97c9cc562e01423392289fdc5b3bcea178789b69e132605b5553a",
-  "kaikoura.json": "9573ec99f0b81b6315f0e94baef385fb7f1a40f2c581e825cb362a492f71e5fa",
-  "kumamoto.json": "64a94e64471308244dfec81121872277edb21bc402d1a9810ca5447060c02523",
-  "mexico_guerrero.json": "31781a773a3ddbd0b03277e639316296080ade4070e305516cfa56f7e77fafcd",
-  "norcal_hayward.json": "04640237333eab5b6e3f9b374de3c1b5b1c8837e48715c907d1dc8cc5818c1ac",
-  "ridgecrest.json": "ac91c5f7daea606ed219ceb970904508ea16e64ce46bce3b4b69f60f7e7d5cff",
-  "socal_saf_coachella.json": "649dbdcc89ca40368005746c3a4266e3152e4e71dd2fbe8483975532014f9138",
-  "socal_saf_mojave.json": "eac95c29f714de9cf9136556b434a957fbcda27a38e2ed916833a9142a297d9c",
-  "tokyo_kanto.json": "4a4f10b7b6602e82b915ad595557a7d42829f3def22abe821deedf4641cbb57f",
-  "turkey_kahramanmaras.json": "94b61568e024fea1d1fab898316741f6d0c8eecbcdadc9e419bf825969036157"
+  "anchorage.json": "8224a341a18af1ff1bd5899858aba71614b2708c2df9bab83fccaa28ff048f63",
+  "campi_flegrei.json": "10459b584fcbb415934fb64a2b28e903766d26403d194be1bc3d0145d3d2c2b2",
+  "cascadia.json": "750e451598d0ee6e49c229f8928572268b0797766c42bcb4de026efeda8f43be",
+  "hualien.json": "6f6487fd95b32f7136503a0c93f6c53953886b4ba80c22c497cd8f085ff49f2e",
+  "istanbul_marmara.json": "a7d4fa2e722156ca1a0deccb5441451d1c605c3614669890818742d84f486f20",
+  "kaikoura.json": "9ac59f0b3ce2c046b7437871a18228aab988f3c01de0662c8c004eb20a8f5cd1",
+  "kumamoto.json": "dbc71fcbbb78614151c8a46f722af3b1ce84faf1d9daf8ca5be901d69bd19e63",
+  "mexico_guerrero.json": "e3fbd130c8c4d9716b8ba36581464366421658bace0bdb05c549cc3695280c1b",
+  "norcal_hayward.json": "8d4e86f60d97198d625ec12cbe19e08e3528111ad9329ac6b37c226a2591c689",
+  "ridgecrest.json": "791ee98703d1819cc90318bb82ac85d783c64cc4cc49cc5f2ee9c0a45cf889b1",
+  "socal_saf_coachella.json": "962a66126772fb528604e8ed971091bd949f36dac840b745add10a8016ba48b0",
+  "socal_saf_mojave.json": "571d5fd7316f23bcda7b6767b61c3967abe80c75acd97f12b701797468aaf599",
+  "tokyo_kanto.json": "70a12b6a767da8423c7445238d51064e52902d3cfdf839dbcd5bd25c1939834a",
+  "turkey_kahramanmaras.json": "45719c5e8f38815b3ce5686c5c71def71ef57ae8d81e0192c61ba39fe4a20c9e"
  },
  "inputs": {
   "capsule_sha256": "a4f61f64379d7b8b2cb18f54c74ca40548bd3cd94ef463ec60ba870b3cf26d4e",
-  "data_csv_sha256": "08d8d22a02d15b9c71a062a823b5c94cdf05953feaa0543326e243ce939a5ac4",
-  "journal_entries": 114,
-  "journal_sha256": "77cecc66b9d8061441ed73a9ed07d301b8f418277a9771b0eced2405683a6c0c",
+  "data_csv_sha256": "e92697b80c33829cebffc7d8d0d86bdc18f7bea52dfa3d8c217804631d738e9e",
+  "journal_entries": 115,
+  "journal_sha256": "57cf0390e305edb1c5355f0b09976073b8d8d94003aa4d5d5e100f610e4cb603",
   "undated_unparseable_capsule_records": [
    {
     "byte_length": 0,
@@ -57,8 +57,8 @@
   }
  },
  "preservation": {
-  "compared": 4634,
-  "equal": 4322,
+  "compared": 4648,
+  "equal": 4336,
   "mismatch_reasons": {
    "CSV_EQUALS_A_SUPERSEDED_REVISION": 45,
    "CSV_EQUALS_NO_RETAINED_REVISION": 36,
@@ -6656,6 +6656,66 @@
      },
      "state": "RETROSPECTIVE_RECONSTRUCTION_NOT_ISSUED",
      "value": 0.045794503905940906
+    },
+    {
+     "components": {
+      "lambda_geo": {
+       "admission": {
+        "basis": "METHOD_SET",
+        "code": "NO_REGISTERED_FRESHNESS_POLICY",
+        "included": false,
+        "reason": "NO_REGISTERED_FRESHNESS_POLICY: lambda_geo_baselines.json:cascadia: lambda_geo has no registered baseline-age bound; qualification unknown",
+        "state": "NOT_QUALIFIED",
+        "weight": null
+       },
+       "base_weight": 0.4,
+       "calibration": {
+        "baseline_provenance": {
+         "calibrated_on": "2026-12-27",
+         "calibration_sha256": "6eb6ad5641c70c14305d277acce1da48800765fc3aff84e2c56736d50ffeb525",
+         "n_days": 90,
+         "quality": "good",
+         "source": "lambda_geo_baselines.json:cascadia",
+         "window_end": "2026-11-27",
+         "window_start": "2026-08-29"
+        },
+        "calibration": {
+         "eligible_for_tiering": false,
+         "reason": "NO_REGISTERED_FRESHNESS_POLICY: lambda_geo_baselines.json:cascadia: lambda_geo has no registered baseline-age bound; qualification unknown",
+         "rule_version": "calibration-eligibility-v3",
+         "status": "missing"
+        }
+       },
+       "effective_weight": 1.0,
+       "raw_value": 0.5485786044365484,
+       "recorded_score": 0.0,
+       "station": null,
+       "warnings": [
+        "CALIBRATION_MISSING",
+        "NOT_ADMITTED_NOT_QUALIFIED",
+        "REPEATS_PREVIOUS_MEASURED_VALUE"
+       ]
+      }
+     },
+     "csv": {
+      "agreement": "no_data",
+      "methods": "0",
+      "risk": "0.0000",
+      "tier": "-1"
+     },
+     "date": "2026-12-29",
+     "original_state": "NO_QUALIFIED_METHOD",
+     "rule": "retained-component-weighted-mean-v1",
+     "source": {
+      "kind": "REVISION_CURRENT",
+      "path": "docs/ensemble/2026-12-29/20261231T121647445355Z-332f03e0.json",
+      "reason": null,
+      "run_id": "20261231T121647445355Z-332f03e0",
+      "sha256": "79c311d2f27a5fe74a14f1388b0a8d5a42b790a0cb2dfd933086d27d8ffd21c1",
+      "supersedes": null
+     },
+     "state": "RETROSPECTIVE_RECONSTRUCTION_NOT_ISSUED",
+     "value": 0.0
     }
    ],
    "hualien": [
@@ -7278,6 +7338,66 @@
       "reason": null,
       "run_id": "20261230T122819112417Z-737e011c",
       "sha256": "ccfc497eba429118f47973aaf0e90a5319476b896027c0ce20fe78aceaed352d",
+      "supersedes": null
+     },
+     "state": "RETROSPECTIVE_RECONSTRUCTION_NOT_ISSUED",
+     "value": 0.0
+    },
+    {
+     "components": {
+      "lambda_geo": {
+       "admission": {
+        "basis": "METHOD_SET",
+        "code": "NO_REGISTERED_FRESHNESS_POLICY",
+        "included": false,
+        "reason": "NO_REGISTERED_FRESHNESS_POLICY: lambda_geo_baselines.json:istanbul_marmara: lambda_geo has no registered baseline-age bound; qualification unknown",
+        "state": "NOT_QUALIFIED",
+        "weight": null
+       },
+       "base_weight": 0.4,
+       "calibration": {
+        "baseline_provenance": {
+         "calibrated_on": "2026-12-27",
+         "calibration_sha256": "6eb6ad5641c70c14305d277acce1da48800765fc3aff84e2c56736d50ffeb525",
+         "n_days": 90,
+         "quality": "good",
+         "source": "lambda_geo_baselines.json:istanbul_marmara",
+         "window_end": "2026-11-27",
+         "window_start": "2026-08-29"
+        },
+        "calibration": {
+         "eligible_for_tiering": false,
+         "reason": "NO_REGISTERED_FRESHNESS_POLICY: lambda_geo_baselines.json:istanbul_marmara: lambda_geo has no registered baseline-age bound; qualification unknown",
+         "rule_version": "calibration-eligibility-v3",
+         "status": "missing"
+        }
+       },
+       "effective_weight": 1.0,
+       "raw_value": 0.1,
+       "recorded_score": 0.0,
+       "station": null,
+       "warnings": [
+        "CALIBRATION_MISSING",
+        "NOT_ADMITTED_NOT_QUALIFIED",
+        "REPEATS_PREVIOUS_MEASURED_VALUE"
+       ]
+      }
+     },
+     "csv": {
+      "agreement": "no_data",
+      "methods": "0",
+      "risk": "0.0000",
+      "tier": "-1"
+     },
+     "date": "2026-12-29",
+     "original_state": "NO_QUALIFIED_METHOD",
+     "rule": "retained-component-weighted-mean-v1",
+     "source": {
+      "kind": "REVISION_CURRENT",
+      "path": "docs/ensemble/2026-12-29/20261231T121647445355Z-332f03e0.json",
+      "reason": null,
+      "run_id": "20261231T121647445355Z-332f03e0",
+      "sha256": "79c311d2f27a5fe74a14f1388b0a8d5a42b790a0cb2dfd933086d27d8ffd21c1",
       "supersedes": null
      },
      "state": "RETROSPECTIVE_RECONSTRUCTION_NOT_ISSUED",
